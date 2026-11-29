@@ -1,16 +1,1 @@
-{
- "debut": "2026-11-29T09:40:36Z",
- "niveau": "choc",
- "issue": 13,
- "lien": "https://github.com/Rom1cmoi/veille-cig-france/issues/13",
- "deja": [
-  "choc 2026-11-29T09:35:00Z"
- ],
- "max_prevu": 5.2,
- "max_mesure": 4.3,
- "rang": 1.5,
- "cap": [
-  "rom1cmoi.github.io/veille-cig-france/#cig,veille-cig-france.20261129T094036Z.alert,2026-11-29T09:40:36-00:00"
- ],
- "dernier_signal": "2026-11-29T09:40:36Z"
-}
+{}
