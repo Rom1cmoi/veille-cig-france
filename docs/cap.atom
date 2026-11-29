@@ -1,188 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Veille CIG France : alertes CAP (démonstrateur)</title>
-  <id>https://rom1cmoi.github.io/veille-cig-france/cap.atom</id>
-  <link rel="self" href="https://rom1cmoi.github.io/veille-cig-france/cap.atom"/>
-  <updated>2026-11-07T04:45:28Z</updated>
+  <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap.atom</id>
+  <link rel="self" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap.atom"/>
+  <updated>2026-11-29T09:40:36Z</updated>
   <author><name>Veille CIG France</name></author>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261107T044528Z.cancel.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261129T094036Z.alert.xml</id>
+    <title>Choc détecté à L1, arrivée sur Terre vers 10 h 28 UTC (Alert)</title>
+    <updated>2026-11-29T09:40:36Z</updated>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261129T094036Z.alert.xml"/>
+  </entry>
+  <entry>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261107T044528Z.cancel.xml</id>
     <title>Fin de l'épisode : aucun signal depuis 3 h (Cancel)</title>
     <updated>2026-11-07T04:45:28Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261107T044528Z.cancel.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261107T044528Z.cancel.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261107T014528Z.alert.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261107T014528Z.alert.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 02 h 34 UTC (Alert)</title>
     <updated>2026-11-07T01:45:28Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261107T014528Z.alert.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261107T014528Z.alert.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261102T101031Z.cancel.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261102T101031Z.cancel.xml</id>
     <title>Fin de l'épisode : aucun signal depuis 3 h (Cancel)</title>
     <updated>2026-11-02T10:10:31Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261102T101031Z.cancel.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261102T101031Z.cancel.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261102T030106Z.alert.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261102T030106Z.alert.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 03 h 35 UTC (Alert)</title>
     <updated>2026-11-02T03:01:06Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261102T030106Z.alert.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261102T030106Z.alert.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261012T032520Z.cancel.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261012T032520Z.cancel.xml</id>
     <title>Fin de l'épisode : aucun signal depuis 3 h (Cancel)</title>
     <updated>2026-10-12T03:25:20Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261012T032520Z.cancel.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261012T032520Z.cancel.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261012T002025Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261012T002025Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 01 h 01 UTC (Update)</title>
     <updated>2026-10-12T00:20:25Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261012T002025Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261012T002025Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T221528Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T221528Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 22 h 55 UTC (Update)</title>
     <updated>2026-10-11T22:15:28Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T221528Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T221528Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T215023Z.alert.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T215023Z.alert.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 22 h 29 UTC (Alert)</title>
     <updated>2026-10-11T21:50:23Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T215023Z.alert.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T215023Z.alert.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T190054Z.cancel.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T190054Z.cancel.xml</id>
     <title>Fin de l'épisode : aucun signal depuis 3 h (Cancel)</title>
     <updated>2026-10-11T19:00:54Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T190054Z.cancel.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T190054Z.cancel.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T160053Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T160053Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 16 h 36 UTC (Update)</title>
     <updated>2026-10-11T16:00:53Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T160053Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T160053Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T154026Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T154026Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 16 h 16 UTC (Update)</title>
     <updated>2026-10-11T15:40:26Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T154026Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T154026Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T141526Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T141526Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 14 h 50 UTC (Update)</title>
     <updated>2026-10-11T14:15:26Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T141526Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T141526Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T140052Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T140052Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 14 h 35 UTC (Update)</title>
     <updated>2026-10-11T14:00:52Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T140052Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T140052Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T133041Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T133041Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 14 h 05 UTC (Update)</title>
     <updated>2026-10-11T13:30:41Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T133041Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T133041Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T124023Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T124023Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 13 h 14 UTC (Update)</title>
     <updated>2026-10-11T12:40:23Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T124023Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T124023Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T114024Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T114024Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 12 h 13 UTC (Update)</title>
     <updated>2026-10-11T11:40:24Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T114024Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T114024Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T104526Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T104526Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 11 h 18 UTC (Update)</title>
     <updated>2026-10-11T10:45:26Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T104526Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T104526Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T103040Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T103040Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 11 h 03 UTC (Update)</title>
     <updated>2026-10-11T10:30:40Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T103040Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T103040Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T102518Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T102518Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 10 h 58 UTC (Update)</title>
     <updated>2026-10-11T10:25:18Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T102518Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T102518Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T101022Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T101022Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 10 h 43 UTC (Update)</title>
     <updated>2026-10-11T10:10:22Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T101022Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T101022Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T093042Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T093042Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 10 h 03 UTC (Update)</title>
     <updated>2026-10-11T09:30:42Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T093042Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T093042Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T083520Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T083520Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 09 h 08 UTC (Update)</title>
     <updated>2026-10-11T08:35:20Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T083520Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T083520Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T081527Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T081527Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 08 h 48 UTC (Update)</title>
     <updated>2026-10-11T08:15:27Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T081527Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T081527Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T080054Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T080054Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 08 h 32 UTC (Update)</title>
     <updated>2026-10-11T08:00:54Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T080054Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T080054Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T074023Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T074023Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 08 h 12 UTC (Update)</title>
     <updated>2026-10-11T07:40:23Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T074023Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T074023Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T061024Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T061024Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 06 h 41 UTC (Update)</title>
     <updated>2026-10-11T06:10:24Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T061024Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T061024Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T052022Z.update.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T052022Z.update.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 05 h 51 UTC (Update)</title>
     <updated>2026-10-11T05:20:22Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T052022Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T052022Z.update.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T050052Z.alert.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T050052Z.alert.xml</id>
     <title>Choc détecté à L1, arrivée sur Terre vers 05 h 31 UTC (Alert)</title>
     <updated>2026-10-11T05:00:52Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T050052Z.alert.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T050052Z.alert.xml"/>
   </entry>
   <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T035517Z.cancel.xml</id>
+    <id>https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T035517Z.cancel.xml</id>
     <title>Fin de l'épisode : aucun signal depuis 3 h (Cancel)</title>
     <updated>2026-10-11T03:55:17Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T035517Z.cancel.xml"/>
-  </entry>
-  <entry>
-    <id>https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T005023Z.update.xml</id>
-    <title>Choc détecté à L1, arrivée sur Terre vers 01 h 19 UTC (Update)</title>
-    <updated>2026-10-11T00:50:23Z</updated>
-    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/cap/veille-cig-france.20261011T005023Z.update.xml"/>
+    <link rel="alternate" type="application/cap+xml" href="https://rom1cmoi.github.io/veille-cig-france/#cig/cap/veille-cig-france.20261011T035517Z.cancel.xml"/>
   </entry>
 </feed>
