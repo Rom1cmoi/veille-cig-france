@@ -21,6 +21,16 @@ nav button[aria-selected="true"]{background:var(--accent-soft);border-color:var(
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 iframe[hidden]{display:none}
+/* Bandeau « état global » : une pastille par partie, cliquable */
+.etat{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 18px;background:var(--surface);border-bottom:1px solid var(--line);font-size:.85rem}
+.etat .t{color:var(--muted);margin-right:2px}
+.etat button{display:inline-flex;align-items:center;gap:7px;font:inherit;padding:4px 12px 4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.etat button:hover{border-color:var(--muted)}
+.etat i{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.etat b{font-weight:600}
+.etat .maj{margin-left:auto;color:var(--muted)}
+.n-vert i{background:#2E9E44}.n-jaune i{background:#E0A800}.n-orange i{background:#E8772E}.n-rouge i{background:#D03B3B}
+@media (max-width:560px){.etat .maj{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -33,6 +43,13 @@ iframe[hidden]{display:none}
   </nav>
   <span class="open">Ouvrir seule : <a href="soleil.html">Soleil</a> · <a href="telecom.html">Télécoms</a> · <a href="cig.html">CIG France</a></span>
 </header>
+<div class="etat" aria-live="polite">
+  <span class="t">En ce moment :</span>
+  <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
+  <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
+  <button type="button" id="e-cig" data-v="cig"><i></i><span>Réseau électrique : <b>…</b></span></button>
+  <span class="maj" id="e-maj"></span>
+</div>
 <main>
   <iframe id="f-soleil" title="État du Soleil" data-src="soleil.html" hidden></iframe>
   <iframe id="f-telecom" title="Veille SWx Télécoms" data-src="telecom.html" hidden></iframe>
@@ -57,7 +74,85 @@ iframe[hidden]{display:none}
   });
   window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
   show(location.hash.slice(1));
+  document.querySelectorAll(".etat button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
+  });
 })();
+
+/* ---------------------------------------------------------------- bandeau « état global »
+   Une ligne pour les trois parties, avec les mêmes sources que les pages :
+   - Soleil : classe du flux X du satellite GOES (NOAA), comme la légende de la page Soleil
+     (nominal sous M1, élevé de M1 à X1, inhabituel à partir de X1) ;
+   - Télécoms : échelles R, S, G de la NOAA (0 = rien à signaler, 5 = extrême) ;
+   - Réseau électrique : niveau de vigilance publié par le collecteur de la page CIG. */
+var NOAA = "https://services.swpc.noaa.gov";
+var BRUT = "https://raw.githubusercontent.com/Rom1cmoi/veille-cig-france/main/docs/";
+var COULEUR = {vert: "vert", jaune: "jaune", orange: "orange", rouge: "rouge"};
+
+function lire(url){
+  return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), {cache: "no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+}
+function pastille(id, texte, niveau, detail){
+  var b = document.getElementById(id);
+  b.className = niveau ? "n-" + niveau : "";
+  b.querySelector("b").textContent = texte;
+  b.title = detail || "";
+}
+function classeX(flux){                      // 3,2e-6 W/m² -> « C3.2 »
+  var lettres = [["X", 1e-4], ["M", 1e-5], ["C", 1e-6], ["B", 1e-7], ["A", 1e-8]];
+  for (var i = 0; i < lettres.length; i++)
+    if (flux >= lettres[i][1]) return lettres[i][0] + (flux / lettres[i][1]).toFixed(1);
+  return "A0.0";
+}
+
+function etatSoleil(){
+  return lire(NOAA + "/json/goes/primary/xrays-6-hour.json").then(function(d){
+    var x = (d || []).filter(function(e){ return e.energy === "0.1-0.8nm" && e.flux > 0; });
+    if (!x.length) return pastille("e-soleil", "indisponible", null, "Flux X de la NOAA illisible");
+    var f = x[x.length - 1].flux;
+    var niv = f >= 1e-4 ? ["inhabituel", "rouge"] : f >= 1e-5 ? ["élevé", "orange"] : ["calme", "vert"];
+    pastille("e-soleil", niv[0] + " (" + classeX(f) + ")", niv[1],
+             "Flux X du satellite GOES (NOAA) : classe " + classeX(f));
+  });
+}
+
+function etatTelecom(){
+  return lire(NOAA + "/products/noaa-scales.json").then(function(d){
+    var c = d && d["0"];
+    if (!c) return pastille("e-telecom", "indisponible", null, "Échelles de la NOAA illisibles");
+    var n = function(k){ return parseInt((c[k] || {}).Scale, 10) || 0; };
+    var pire = Math.max(n("R"), n("S"), n("G"));
+    var niv = pire >= 4 ? "rouge" : pire === 3 ? "orange" : pire >= 1 ? "jaune" : "vert";
+    pastille("e-telecom", "R" + n("R") + " S" + n("S") + " G" + n("G"), niv,
+             "Échelles NOAA : R blackout radio, S tempête de radiation, G orage géomagnétique (0 à 5)");
+  });
+}
+
+function etatCig(){
+  var age = function(e){ return e && e.genere ? (Date.now() - Date.parse(e.genere)) / 6e4 : 1e9; };
+  return lire("etat_courant.json").then(function(e){
+    if (age(e) <= 15) return e;
+    return lire(BRUT + "etat_courant.json").then(function(r){ return age(r) < age(e) ? r : e; });
+  }).then(function(e){
+    var b = e && e.bulletins;
+    if (!b || !b.niveau || age(e) > 60)
+      return pastille("e-cig", "indisponible", null, "Pas de données récentes du collecteur");
+    var accord = function(n){ return n === "vert" ? "verte" : n; };   // « vigilance verte », « jaune »…
+    var texte = "vigilance " + accord(b.niveau);
+    if (b.niveau_defavorable && b.niveau_defavorable !== b.niveau) texte += " (à surveiller : " + b.niveau_defavorable + ")";
+    pastille("e-cig", texte, COULEUR[b.niveau] || null, "Courants induits dans le réseau 400 kV, page CIG France");
+  });
+}
+
+function etat(){
+  Promise.all([etatSoleil(), etatTelecom(), etatCig()]).then(function(){
+    var h = new Date().toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris"});
+    document.getElementById("e-maj").textContent = "mis à jour à " + h;
+  });
+}
+etat();
+setInterval(etat, 5 * 60 * 1000);
 </script>
 </body>
 </html>
