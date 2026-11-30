@@ -9299,7 +9299,7 @@
 "prevu_med": 1.0,
 "prevu_p90": 2.5,
 "prevu_med_brut": 2.0,
-"observe": null,
+"observe": 0.6,
 "emise_min": 1
 },
 "2026-11-30T01:00:00Z": {
