@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="commun.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>État du Soleil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -73,16 +74,31 @@ p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
 .j0 i:nth-child(1){background:var(--green)}.j1 i:nth-child(2){background:var(--sun)}.j2 i:nth-child(3){background:var(--red)}
 /* panneaux : le titre en tête, séparé par un filet */
 .two>.card>small:first-child,#cy>.card>small:first-child{margin:-18px -20px 14px;padding:10px 20px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+.hero{display:block}.hero .lead{margin:0}
+[data-partie] h2{margin:36px 0 14px}
+[data-partie]>section:first-child h2,.mt-g>section:first-child h2{margin-top:0}
+.mt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:32px;align-items:start}
+.mt-d .disk{max-width:360px;margin:0 auto 20px}
+@media(max-width:860px){.mt{grid-template-columns:1fr}.mt-d{order:-1}}
+#cmes table{min-width:640px}
 </style>
 </head>
 <body>
 <div class="w">
-
-<section class="hero">
-  <div>
-    <h1>Le Soleil,<br><span>en direct</span></h1>
-    <p class="lead">Image réelle du Soleil prise par le satellite SDO de la NASA, avec les mesures du jour : éruptions, vent solaire, alertes et cycle d’activité.</p>
-    <div class="pills mode" id="mode">
+<section class="hero"><div><h1>Le Soleil,<br><span>en direct</span></h1><p class="lead">Image réelle du Soleil prise par le satellite SDO de la NASA, avec les mesures du jour : éruptions, vent solaire, alertes et cycle d’activité.</p></div></section>
+<nav class="parties" aria-label="Parties de la page"><button type="button" data-p="maintenant">Maintenant</button><button type="button" data-p="previsions">Prévisions</button><button type="button" data-p="historique">Historique</button><button type="button" data-p="comprendre">Comprendre</button></nav>
+<div data-partie="maintenant">
+<div class="mt">
+<div class="mt-g"><section id="s-meas" hidden>
+  <h2>Mesures actuelles</h2>
+  <div class="grid" id="meas"></div>
+  <p class="n" id="upd"></p>
+</section>
+<section id="s-al" hidden>
+  <h2>Alertes et éruptions récentes</h2>
+  <div class="two" id="alfl"></div>
+</section></div>
+<div class="mt-d"><div class="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"></div><div class="pills mode" id="mode">
       <button data-m="live" class="on">Direct</button>
       <button data-m="h24">Dernières 24 h</button>
     </div>
@@ -91,17 +107,30 @@ p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
       <button id="play">▶ Lecture</button>
       <input id="sl" type="range" min="0" max="24" value="24">
     </div>
-    <div class="stamp" id="stamp"></div>
-  </div>
-  <div class="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"></div>
-</section>
+    <div class="stamp" id="stamp"></div></div>
+</div>
+</div>
 
-<section id="s-meas" hidden>
-  <h2>Mesures actuelles</h2>
-  <div class="grid" id="meas"></div>
-  <p class="n" id="upd"></p>
+<div data-partie="previsions" hidden>
+<section><h2>CME en route vers la Terre</h2>
+<div class="card scroll" id="cmes"><p class="n" style="margin:0">Chargement…</p></div>
+<p class="n">Arrivées estimées par les simulations WSA-ENLIL de la NASA (base DONKI), relevées toutes les 5 minutes par le collecteur du site.</p>
 </section>
+<p class="renvoi">Ce que ça change sur Terre : <a href="./#telecom/previsions" target="_top">Télécoms › Prévisions</a><a href="./#cig/previsions" target="_top">Réseau électrique › Prévisions</a></p>
+</div>
 
+<div data-partie="historique" hidden>
+<section id="s-24" hidden>
+  <h2>Dernières 24 heures</h2>
+  <div class="two" id="c24"></div>
+</section>
+<section id="s-cy" hidden>
+  <h2>Cycle solaire</h2>
+  <div id="cy"></div>
+</section>
+</div>
+
+<div data-partie="comprendre" hidden>
 <section id="s-leg">
   <h2>Légende des couleurs</h2>
   <div class="card scroll">
@@ -115,22 +144,6 @@ p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
     </table>
   </div>
 </section>
-
-<section id="s-24" hidden>
-  <h2>Dernières 24 heures</h2>
-  <div class="two" id="c24"></div>
-</section>
-
-<section id="s-cy" hidden>
-  <h2>Cycle solaire</h2>
-  <div id="cy"></div>
-</section>
-
-<section id="s-al" hidden>
-  <h2>Alertes et éruptions</h2>
-  <div class="two" id="alfl"></div>
-</section>
-
 <h2>Comportement du Soleil</h2>
 <div class="two">
   <div class="card"><small>Ce qu’on surveille</small>
@@ -154,7 +167,6 @@ p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
       <tr><td>Cycle d’activité</td><td>≈ 11 ans</td><td>NASA / NOAA</td></tr>
     </table></div>
 </div>
-
 <h2>Sources et actualisation</h2>
 <div class="card scroll">
   <table class="src">
@@ -172,6 +184,8 @@ p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
 </div>
 <p class="n">Règle de la page : une mesure qui ne peut pas être récupérée chez la source n’est pas affichée (la carte disparaît). Aucune valeur n’est estimée ni remplacée.</p>
 
+<p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p>
+</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -325,5 +339,24 @@ setInterval(loadAl,3e5);
 try{if(window.Lenis){const l=new Lenis();(function r(t){l.raf(t);requestAnimationFrame(r)})(0)}
 if(window.gsap)gsap.from(".disk",{opacity:0,y:24,duration:.7,ease:"power2.out"})}catch(e){}
 </script>
+<script>
+(function(){
+  var box=document.getElementById('cmes');
+  var utc=function(x){return x.slice(8,10)+'/'+x.slice(5,7)+' '+x.slice(11,16)+' UTC'};
+  var vide=function(t){box.innerHTML='<p class="n" style="margin:0">'+t+'</p>'};
+  fetch('../etat_courant.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(e){
+    if(!e||!e.cme)return vide('Données du collecteur indisponibles pour le moment.');
+    var L=e.cme.attendues||[];
+    if(!L.length)return vide('Aucune CME dirigée vers la Terre dans les simulations en cours.');
+    box.innerHTML='<table class="src"><tr><th>Départ du Soleil</th><th>Vitesse</th><th>Arrivée estimée</th><th>Dans</th><th>Type</th><th>Simulation</th></tr>'+L.map(function(c){
+      var h=Math.round((Date.parse(c.arrivee)-Date.now())/36e5), cm=c.cmes||[];
+      var lien=/^https:\/\/ccmc\.gsfc\.nasa\.gov\//.test(c.lien||'')?'<a href="'+c.lien+'" target="_blank" rel="noopener">DONKI</a>':'—';
+      return '<tr><td>'+cm.map(function(x){return utc(x.depart)}).join('<br>')+'</td><td>'+cm.map(function(x){return Math.round(x.vitesse)+' km/s'}).join('<br>')
+        +'</td><td>'+utc(c.arrivee)+' ± '+c.erreur_h+' h</td><td>'+(h>0?'≈ '+h+' h':'en cours ou passée')+'</td><td>'
+        +(c.effleurement?'effleurement':c.impact_mineur?'impact mineur':'impact')+'</td><td>'+lien+'</td></tr>'}).join('')+'</table>';
+  });
+})();
+</script>
+<script src="commun.js"></script>
 </body>
 </html>

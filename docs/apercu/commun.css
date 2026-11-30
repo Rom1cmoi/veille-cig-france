@@ -1,0 +1,21 @@
+/* Trame commune des trois pages (aperçu).
+   Chaque page est découpée en quatre parties, toujours dans le même ordre et avec les mêmes mots :
+   Maintenant · Prévisions · Historique · Comprendre. Un menu identique en haut de chaque page permet
+   de passer de l'une à l'autre ; une seule partie est affichée à la fois. */
+
+html nav.parties{position:sticky;top:0;z-index:30;display:flex;gap:2px;overflow-x:auto;
+  margin:8px 0 28px;padding:0;background:#FBF7EF;border-bottom:1px solid #E4DACA;
+  font-family:Inter,system-ui,sans-serif}
+/* « html nav.parties » : plus précis que les styles de boutons propres à chaque page, qui ne s'appliquent pas ici */
+html nav.parties button{font:inherit;font-size:15px;font-weight:500;min-height:46px;padding:0 16px;border:0;
+  border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#6B7280;cursor:pointer;
+  white-space:nowrap;border-radius:0;box-shadow:none;transform:none}
+html nav.parties button:hover{color:#1D2630;background:none}
+html nav.parties button[aria-selected="true"]{color:#1D2630;font-weight:600;border-bottom-color:#1D2630}
+html nav.parties button:focus-visible{outline:2px solid #2563EB;outline-offset:-2px}
+[data-partie][hidden]{display:none!important}
+
+/* titre de bloc à l'intérieur d'une partie */
+.bloc-t{font:600 1.15rem/1.3 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 12px;color:#1D2630}
+.renvoi{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;font-size:.9rem;color:#6B7280}
+.renvoi a{color:#2563EB;font-weight:500}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="commun.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body>
@@ -208,6 +209,12 @@ details.valid summary{font-weight:600;cursor:pointer}
 .chip.l1,.cme-or .l1{border-top-color:var(--y)}.chip.l2,.cme-or .l2{border-top-color:var(--o)}.chip.l3,.cme-or .l3{border-top-color:var(--r)}
 h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.04;letter-spacing:-.02em}
 h1 span{color:var(--accent)}
+.wrap>.parties{margin:0}
+/* grand public, partie Prévisions : seulement les CME à venir (la carte et le verdict sont ceux de « Maintenant ») */
+body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pub"][data-partie-ouverte="previsions"] #mode-hint{display:none!important}
+.ctrl .cme,.ctrl .renvoi{flex-basis:100%}
+.ctrl .renvoi{margin:0}
+.cme:empty{display:none}
 </style>
 
 <div class="wrap">
@@ -225,19 +232,24 @@ h1 span{color:var(--accent)}
     </div>
   </header>
 
-  <nav class="modes" aria-label="Mode">
-    <button type="button" class="livebtn" id="m-live" aria-pressed="true"><span class="pulse" aria-hidden="true"></span>Direct</button>
+  <button type="button" class="livebtn" id="m-live" aria-pressed="true" style="display:none">Direct</button>
+<nav class="parties" aria-label="Parties de la page"><button type="button" data-p="maintenant">Maintenant</button><button type="button" data-p="previsions">Prévisions</button><button type="button" data-p="historique">Historique</button><button type="button" data-p="comprendre">Comprendre</button></nav>
+  <div class="modes ctrl" data-partie="previsions">
+    <div class="cme" id="live-cme"></div>
     <span class="grp" data-aud="pre exp"><span class="grp-l">Simuler</span>
       <button type="button" id="m-prev" aria-pressed="false">Depuis l'espace</button>
       <button type="button" id="m-scen" aria-pressed="false">Perturbation au sol</button></span>
-    <span class="grp"><span class="grp-l">Rejouer</span>
+    <p class="renvoi">D'où ça vient : <a href="./#soleil/previsions" target="_top">Soleil › Prévisions</a>Même orage, autre effet : <a href="./#telecom/previsions" target="_top">Télécoms › Prévisions</a></p>
+  </div>
+  <div class="modes ctrl" data-partie="historique">
+    <span class="grp"><span class="grp-l">Rejouer une tempête</span>
       <button type="button" id="m-2024" aria-pressed="false">Mai 2024</button>
       <button type="button" id="m-2003" aria-pressed="false">Oct. 2003</button>
       <button type="button" id="m-2026" aria-pressed="false">Oct. 2026</button></span>
-    <p class="hint" id="mode-hint"></p>
-  </nav>
+  </div>
+  <p class="hint" id="mode-hint" data-partie="maintenant previsions historique"></p>
 
-  <div class="layout">
+  <div class="layout" data-partie="maintenant previsions historique">
     <section class="etat" aria-label="Situation">
       <div class="verdict" aria-live="polite">
         <div class="badge" id="badge">—</div>
@@ -253,14 +265,13 @@ h1 span{color:var(--accent)}
       <div class="live hidden" id="livebox" aria-live="polite">
         <div class="banner hidden" id="live-banner"></div>
         <div class="alert hidden" id="live-choc"></div>
-        <details class="repli" id="live-det"><summary>Le détail : maintenant, dans l'heure, 24 heures, éruptions solaires</summary><div>
+        <details class="repli" id="live-det"><summary>Le détail : maintenant, dans l'heure, 24 heures</summary><div>
         <div class="tiles" role="group" aria-label="Horizon affiché sur la carte">
           <button type="button" class="tile" id="tile-clf" aria-pressed="false"></button>
           <button type="button" class="tile" id="tile-l1" aria-pressed="true"></button>
           <button type="button" class="tile" id="tile-kp" aria-pressed="false"></button>
         </div>
         <p class="hint" data-aud="pre exp">Touchez une case pour afficher cet horizon sur la carte.</p>
-        <div class="cme" id="live-cme"></div>
         <div class="cme" id="live-ap30" data-aud="exp"></div>
         <p class="hint" id="live-maj"></p>
         </div></details>
@@ -375,7 +386,8 @@ h1 span{color:var(--accent)}
   </div>
 
   <div class="details">
-    <div class="live-extra hidden" id="live-extra" data-aud="pre exp">
+    <div class="panel" data-partie="historique" data-aud="pre exp"><h2>Fiabilité : chaque heure, la prévision comparée à la mesure</h2><div id="valid"></div></div>
+    <div class="live-extra hidden" id="live-extra" data-aud="pre exp" data-partie="maintenant">
       <div class="panel">
         <h2>Mesures des 6 dernières heures</h2>
         <div class="charts">
@@ -387,11 +399,11 @@ h1 span{color:var(--accent)}
           <ul class="src" id="sources"></ul>
           <p class="hint">Vent solaire à L1 : NOAA SWPC. Kp prévu : NOAA, 3 jours. CME : NASA CCMC (DONKI, WSA-ENLIL). Champ au sol : Chambon-la-Forêt, INTERMAGNET (données provisoires). Mise à jour toutes les 5 minutes. Alertes aussi au format CAP 1.2 (statut « Exercise ») : <a href="../cap.atom" target="_blank" rel="noopener">flux cap.atom</a>.</p>
         </div>
-        <details class="valid"><summary>Fiabilité : chaque heure, la prévision comparée à la mesure</summary><div id="valid"></div></details>
+        
       </div>
     </div>
 
-    <div data-aud="pre exp">
+    <div data-aud="pre exp" data-partie="maintenant">
       <div class="cards">
         <div class="card">
           <h2>Par région (vue Météo-France)</h2>
@@ -406,7 +418,7 @@ h1 span{color:var(--accent)}
       </div>
     </div>
 
-    <div data-aud="exp">
+    <div data-aud="exp" data-partie="maintenant">
       <div class="tablebox">
         <h2>Vue exploitant : les 12 postes les plus chargés</h2>
         <div class="tscroll">
@@ -419,7 +431,7 @@ h1 span{color:var(--accent)}
       </div>
     </div>
 
-    <details class="how">
+    <details class="how" open data-partie="comprendre">
       <summary>Les mots de la page</summary>
       <dl class="mots">
         <dt>Tempête solaire</dt><dd>Le Soleil projette un nuage de matière (éruption, ou CME) qui met 1 à 4 jours à atteindre la Terre et secoue son champ magnétique.</dd>
@@ -429,7 +441,7 @@ h1 span{color:var(--accent)}
       </dl>
     </details>
 
-    <details class="how">
+    <details class="how" open data-partie="comprendre">
       <summary>En savoir plus : comment ça marche, ce que l'outil suppose</summary>
       <ol class="chain">
           <li><b>Vent solaire à L1</b>Vitesse, densité et champ magnétique mesurés par DSCOVR/ACE, 1,5 million de km en amont : 20 à 60 min d'avance.</li>
@@ -456,7 +468,7 @@ h1 span{color:var(--accent)}
       </div>
     </details>
 
-    <details class="how" data-aud="exp">
+    <details class="how" data-aud="exp" data-partie="comprendre">
       <summary>Réglages : seuils de vigilance électrique (A par phase)</summary>
       <div class="field" style="margin-top:10px">
         <div class="thr">
@@ -467,6 +479,7 @@ h1 span{color:var(--accent)}
         <p class="hint">1 A : début de saturation (calcul T1). 10 A : borne proposée, à calibrer. 75 A : seuil d'étude thermique NERC TPL-007-4. Gazoducs : 2 / 10 / 30 V de potentiel tube-sol, seuils provisoires.</p>
       </div>
     </details>
+    <div data-partie="comprendre"><p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p></div>
   </div>
 </div>
 
@@ -897,5 +910,15 @@ h1 span{color:var(--accent)}
 })();
 </script>
 
+<script>
+window.surPartie=function(p){
+  var b=function(id){return document.getElementById(id)}, actif=function(id){return b(id).getAttribute('aria-pressed')==='true'};
+  var rejeu=actif('m-2024')||actif('m-2003')||actif('m-2026'), simu=actif('m-prev')||actif('m-scen'), pub=document.body.dataset.aud==='pub';
+  if(p==='maintenant'&&!actif('m-live')) b('m-live').click();
+  if(p==='previsions'){ if(!pub&&!simu) b('m-prev').click(); if(pub&&!actif('m-live')) b('m-live').click(); }
+  if(p==='historique'&&!rejeu) b('m-2024').click();
+};
+</script>
+<script src="commun.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><link rel="stylesheet" href="commun.css"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Badges modes d'acquisition de données */
 .mode-pill {
   display: inline-flex;
@@ -186,19 +186,19 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       <p>Effets de la météo de l'espace sur les liaisons HF, SATCOM et GNSS</p>
     </div>
   </div>
-  <div class="scales" id="scales" aria-label="Échelles NOAA actuelles"></div>
   <div class="status"><span class="chip"><span class="dot" id="srcdot"></span><span id="srctxt">Chargement…</span></span><button class="btn" id="btnLive" type="button">Revenir au direct</button></div>
 </header>
 
-<nav class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-tab="carte" id="tab-carte">Carte &amp; alertes</button>
-  <button role="tab" aria-selected="false" data-tab="prevision" id="tab-prevision">Prévision</button>
+<nav class="tabs parties" role="tablist" aria-label="Parties de la page">
+  <button role="tab" aria-selected="true" data-tab="carte" id="tab-carte">Maintenant</button>
+  <button role="tab" aria-selected="false" data-tab="prevision" id="tab-prevision">Prévisions</button>
   <button role="tab" aria-selected="false" data-tab="historique" id="tab-historique">Historique</button>
-  <button role="tab" aria-selected="false" data-tab="exigences" id="tab-exigences">Exigences &amp; sources</button>
+  <button role="tab" aria-selected="false" data-tab="exigences" id="tab-exigences">Comprendre</button>
 </nav>
 
 <!-- ============ CARTE ============ -->
 <section id="pane-carte" role="tabpanel">
+<div class="scales bande" id="scales" aria-label="Échelles NOAA actuelles"></div>
 <div class="mapgrid">
   <div class="panel" style="min-width:0">
     <div class="toolbar">
@@ -351,6 +351,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </div>
     </div>
   </div>
+<p class="renvoi">D'où ça vient : <a href="./#soleil/previsions" target="_top">Soleil › Prévisions</a>Même orage, autre effet : <a href="./#cig/previsions" target="_top">Réseau électrique › Prévisions</a></p>
 </section>
 
 <!-- ============ HISTORIQUE ============ -->
@@ -579,6 +580,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </ul>
     </div>
   </div>
+<p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p>
 </section>
 
 <footer class="foot">
@@ -1436,5 +1438,10 @@ nav.tabs button{font-weight:500}
 .chip,.pill,.mode-pill{border-radius:4px}
 .alert{grid-template-columns:3px minmax(0,1fr)}
 .wrap{max-width:1180px;padding-inline:20px}
+/* les échelles R, S, G deviennent la bande « Maintenant », comme les mesures de la page Soleil */
+#scales.bande{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 16px}
+#scales.bande .scale{border:0;border-radius:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line);padding:14px 18px;min-width:0;grid-template-columns:auto minmax(0,1fr);gap:0 12px}
+#scales.bande .scale b{font-size:2rem!important;font-weight:700!important}
 </style>
+<script src="commun.js"></script>
 </body></html>
