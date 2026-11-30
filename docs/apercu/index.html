@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Veille météo spatiale France · aperçu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- Aperçu de l'habillage commun « base Soleil ». Le site en service reste à la racine (../index.html) ;
+     ce dossier ne contient que des copies des trois pages (fabriquées par un script) et cette coquille. -->
+<style>
+:root{--bg:#FBF7EF;--card:#fff;--ink:#1D2630;--mut:#6B7280;--line:#EDE3CC;
+      --vert:#16A34A;--ambre:#F59E0B;--orange:#EA580C;--rouge:#DC2626}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.essai{background:var(--ink);color:#fff;font-size:12.5px;padding:5px 20px;text-align:center}
+.essai a{color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.nom{font-weight:700;font-size:15px;padding:12px 0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{font:inherit;font-size:14.5px;font-weight:500;min-height:48px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.etat{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:13px;color:var(--mut);padding:8px 0}
+.etat button{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:var(--mut);cursor:pointer}
+.etat button:hover{color:var(--ink)}
+.etat i{width:8px;height:8px;background:var(--line);flex:none}
+.etat b{font-weight:600;color:var(--ink)}
+.n-vert i{background:var(--vert)}.n-jaune i{background:var(--ambre)}.n-orange i{background:var(--orange)}.n-rouge i{background:var(--rouge)}
+main{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+iframe[hidden]{display:none}
+@media (max-width:720px){.etat{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="essai">Aperçu de l'habillage commun, pour en discuter. Le site en service : <a href="../">rom1cmoi.github.io/veille-cig-france</a></div>
+<header>
+  <div class="in">
+    <span class="nom">Veille météo spatiale France</span>
+    <nav role="tablist" aria-label="Parties du site">
+      <button role="tab" id="t-soleil" data-v="soleil" aria-selected="true">Soleil</button>
+      <button role="tab" id="t-telecom" data-v="telecom" aria-selected="false">Télécoms</button>
+      <button role="tab" id="t-cig" data-v="cig" aria-selected="false">Réseau électrique</button>
+    </nav>
+    <div class="etat" aria-live="polite">
+      <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
+      <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
+      <button type="button" id="e-cig" data-v="cig"><i></i><span>Réseau : <b>…</b></span></button>
+      <span id="e-kp" title="Indice Kp planétaire, le même pour les trois parties">Kp …</span>
+    </div>
+  </div>
+</header>
+<main>
+  <iframe id="f-soleil" title="État du Soleil" data-src="soleil.html" hidden></iframe>
+  <iframe id="f-telecom" title="Veille télécoms" data-src="telecom.html" hidden></iframe>
+  <iframe id="f-cig" title="Veille réseau électrique" data-src="cig.html" hidden></iframe>
+</main>
+<script>
+(function(){
+  var views = ["soleil","telecom","cig"];
+  function show(v){
+    if (views.indexOf(v) < 0) v = "soleil";
+    views.forEach(function(k){
+      var f = document.getElementById("f-" + k), b = document.getElementById("t-" + k);
+      var on = k === v;
+      if (on && !f.src) f.src = f.getAttribute("data-src");
+      f.hidden = !on;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    try { history.replaceState(null, "", "#" + v); } catch (e) {}
+  }
+  document.querySelectorAll("nav button, .etat button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
+  });
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+
+/* État des trois parties, mêmes sources et mêmes seuils que les pages :
+   - Soleil : flux X GOES, légende de la page Soleil (nominal sous M1, élevé de M1 à X1, inhabituel dès X1) ;
+   - Télécoms : échelles NOAA R, S, G (0 vert, 1-2 ambre, 3 orange, 4-5 rouge) ;
+   - Réseau : vigilance publiée par le collecteur (etat_courant.json, un dossier plus haut).
+   Kp : le dernier Kp observé que lit le collecteur (NOAA), affiché une seule fois pour tout le site. */
+var NOAA = "https://services.swpc.noaa.gov";
+var BRUT = "https://raw.githubusercontent.com/Rom1cmoi/veille-cig-france/main/docs/";
+
+function lire(url){
+  return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), {cache: "no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+}
+function pastille(id, texte, niveau, detail){
+  var b = document.getElementById(id);
+  b.className = niveau ? "n-" + niveau : "";
+  b.querySelector("b").textContent = texte;
+  b.title = detail || "";
+}
+function classeX(flux){
+  var l = [["X", 1e-4], ["M", 1e-5], ["C", 1e-6], ["B", 1e-7], ["A", 1e-8]];
+  for (var i = 0; i < l.length; i++) if (flux >= l[i][1]) return l[i][0] + (flux / l[i][1]).toFixed(1);
+  return "A0.0";
+}
+function texteKp(x){                       // 1,67 -> « 2− », 1,33 -> « 1+ », 2 -> « 2 »
+  var n = Math.round(x * 3) / 3, e = Math.round(n), r = n - e;
+  return e + (r > 0.1 ? "+" : r < -0.1 ? "−" : "");
+}
+
+function etatSoleil(){
+  return lire(NOAA + "/json/goes/primary/xrays-6-hour.json").then(function(d){
+    var x = (d || []).filter(function(e){ return e.energy === "0.1-0.8nm" && e.flux > 0; });
+    if (!x.length) return pastille("e-soleil", "indisponible", null, "Flux X de la NOAA illisible");
+    var f = x[x.length - 1].flux;
+    var niv = f >= 1e-4 ? ["inhabituel", "rouge"] : f >= 1e-5 ? ["élevé", "jaune"] : ["nominal", "vert"];
+    pastille("e-soleil", niv[0] + " (" + classeX(f) + ")", niv[1], "Flux X du satellite GOES (NOAA)");
+  });
+}
+function etatTelecom(){
+  return lire(NOAA + "/products/noaa-scales.json").then(function(d){
+    var c = d && d["0"];
+    if (!c) return pastille("e-telecom", "indisponible", null, "Échelles de la NOAA illisibles");
+    var n = function(k){ return parseInt((c[k] || {}).Scale, 10) || 0; };
+    var pire = Math.max(n("R"), n("S"), n("G"));
+    var niv = pire >= 4 ? "rouge" : pire === 3 ? "orange" : pire >= 1 ? "jaune" : "vert";
+    pastille("e-telecom", "R" + n("R") + " S" + n("S") + " G" + n("G"), niv, "Échelles NOAA R, S, G (0 à 5)");
+  });
+}
+function etatCig(){
+  var age = function(e){ return e && e.genere ? (Date.now() - Date.parse(e.genere)) / 6e4 : 1e9; };
+  return lire("../etat_courant.json").then(function(e){
+    if (age(e) <= 15) return e;
+    return lire(BRUT + "etat_courant.json").then(function(r){ return age(r) < age(e) ? r : e; });
+  }).then(function(e){
+    var kp = e && e.kp && e.kp.observe;
+    document.getElementById("e-kp").textContent = kp
+      ? "Kp " + texteKp(kp.kp) + " · NOAA · " + kp.t.slice(11, 13) + " h UTC" : "Kp indisponible";
+    var b = e && e.bulletins;
+    if (!b || !b.niveau || age(e) > 60)
+      return pastille("e-cig", "indisponible", null, "Pas de données récentes du collecteur");
+    var accord = function(n){ return n === "vert" ? "verte" : n; };
+    pastille("e-cig", "vigilance " + accord(b.niveau), b.niveau, "Courants induits dans le réseau 400 kV");
+  });
+}
+function etat(){ etatSoleil(); etatTelecom(); etatCig(); }
+etat();
+setInterval(etat, 5 * 60 * 1000);
+</script>
+</body>
+</html>
