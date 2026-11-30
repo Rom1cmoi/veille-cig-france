@@ -1,0 +1,8 @@
+Diagnostic du 2026-11-30 15:17 UTC
+VAL Valentia, Eire (51.933, 349.75) : embargo 0 h ; 3792 minutes valides depuis 2026-11-28 ; dernière 2026-11-30T15:11 (retard 6 min)
+ESK Eskdalemuir, United Kingdom : embargo 240 h ; aucune donnée depuis 2026-11-28 (réponse vide)
+LER Lerwick, United Kingdom : embargo 240 h ; aucune donnée depuis 2026-11-28 (réponse vide)
+STT Sao Teotonio, Portugal : embargo 0 h ; aucune donnée depuis 2026-11-28 (réponse vide)
+DOU Dourbes, Belgium (50.1, 4.6) : embargo 0 h ; 3790 minutes valides depuis 2026-11-28 ; dernière 2026-11-30T15:09 (retard 8 min)
+CLF Chambon la Foret, France (48.025, 2.26) : embargo 0 h ; 3780 minutes valides depuis 2026-11-28 ; dernière 2026-11-30T14:59 (retard 18 min)
+HAD Hartland, United Kingdom : embargo 240 h ; aucune donnée depuis 2026-11-28 (réponse vide)
