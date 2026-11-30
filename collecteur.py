@@ -68,6 +68,9 @@ Z90 = 1.2816                           # quantile 90 % de la loi normale
 SEUIL_CHOC = 0.6                       # saut de sqrt(P) sur 10 min (nPa^0.5) qui signale un choc
 SEUIL_CHOC_V = 20.0                    # ... confirmé par un saut de vitesse (km/s), critère usuel des catalogues
                                        # de chocs : une pointe de densité isolée (bruit) ne fait pas sauter V
+SEUIL_CHOC_B = 1.2                     # ... et par un champ magnétique au moins 1,2 fois plus fort, autre critère des
+                                       # catalogues : un défaut du plasma (instrument séparé) ne touche pas le champ
+BORD_MIN = 2                           # dernières minutes reçues, provisoires, ignorées pour les sauts (voir analyse_l1)
 # Domaine d'ajustement du modèle L1 (231 heures d'orage, calc/t3_heures.csv) : on n'extrapole pas au-delà.
 # Sans cette borne, une pression de 200 nPa (bruit de mesure le 10/10/2026) donnait 1 200 nT/min au P90.
 MAX_RACINE_P, MAX_SAUT, MAX_NEWELL = 7.1, 3.8, 1.3e5
@@ -176,8 +179,15 @@ def analyse_l1(mag, vent):
     phi = {t: newell(V[t], by[t], bz[t]) for t in communes}
 
     # Prédicteurs du rapport, calculés sur des moyennes de 5 min (comme OMNI)
-    P5, phi5, V5 = blocs_5min(P), blocs_5min(phi), blocs_5min(V)
-    sqP5 = {t: math.sqrt(p) for t, p in P5.items()}
+    P5, phi5 = blocs_5min(P), blocs_5min(phi)
+    # Les sauts se mesurent sans les BORD_MIN dernières minutes. En bout de série, la médiane glissante ne voit
+    # que le passé et laisse passer une pointe de 2 minutes ; or ces minutes sont encore provisoires. Le 29/11/2026
+    # à 09 h 40 UTC, elles portaient une pression de 1,4 nPa au lieu de 0,4, corrigée par la NOAA 5 minutes plus
+    # tard : l'outil a annoncé un choc qui n'existait pas. Coût : un vrai saut est vu 2 minutes plus tard.
+    stables = [t for t in communes if t <= t_fin - timedelta(minutes=BORD_MIN)]
+    sqP5 = {t: math.sqrt(p) for t, p in blocs_5min({t: P[t] for t in stables}).items()}
+    V5 = blocs_5min({t: V[t] for t in stables})
+    B5 = blocs_5min({t: m[t].get("bt") or math.hypot(m[t].get("bx_gsm") or 0.0, by[t], bz[t]) for t in stables})
     fen2h = [v for t, v in phi5.items() if t > t_fin - timedelta(hours=2)]
     fen1h = [v for t, v in sqP5.items() if t > t_fin - timedelta(hours=1)]
     sauts = []                                                              # saut de sqrt(P) sur ~10 min
@@ -187,9 +197,15 @@ def analyse_l1(mag, vent):
         # valeur de référence : le bloc le plus récent situé 5 à 20 min avant (tolère les trous de données)
         avant = [tb for tb in sqP5 if t - timedelta(minutes=20) <= tb <= t - timedelta(minutes=5)]
         if avant:
-            dV = V5[t] - V5[avant[-1]] if t in V5 and avant[-1] in V5 else 0.0
-            sauts.append((v - sqP5[avant[-1]], t, dV))
-    saut, t_saut, saut_V = max(sauts) if sauts else (0.0, None, 0.0)
+            ref = avant[-1]
+            dV = V5[t] - V5[ref] if t in V5 and ref in V5 else 0.0
+            # champ : plus fort du bloc et du suivant / plus faible des 20 min d'avant (les deux instruments ne
+            # tombent pas toujours dans le même bloc de 5 min)
+            B_avant = [B5[tb] for tb in B5 if t - timedelta(minutes=20) <= tb <= t - timedelta(minutes=5)]
+            B_apres = [B5[tb] for tb in (t, t + timedelta(minutes=5)) if tb in B5]
+            rB = max(B_apres) / min(B_avant) if B_avant and B_apres and min(B_avant) > 0 else 0.0
+            sauts.append((v - sqP5[ref], t, dV, rB))
+    saut, t_saut, saut_V, saut_B = max(sauts) if sauts else (0.0, None, 0.0, 0.0)
     phi_moy = max(100.0, moyenne(fen2h))
     hors_domaine = phi_moy > MAX_NEWELL or saut > MAX_SAUT or moyenne(fen1h) > MAX_RACINE_P
     mu = (COEF_L1[0] + COEF_L1[1] * math.log10(min(phi_moy, MAX_NEWELL)) + COEF_L1[2] * min(max(0.0, saut), MAX_SAUT)
@@ -199,9 +215,10 @@ def analyse_l1(mag, vent):
     V30 = moyenne([v for t, v in V.items() if t > t_fin - timedelta(minutes=30)])
     delai = min(60.0, max(15.0, 1.4e6 / V30 / 60))
     choc = None
-    if saut >= SEUIL_CHOC and saut_V >= SEUIL_CHOC_V:
+    if saut >= SEUIL_CHOC and saut_V >= SEUIL_CHOC_V and saut_B >= SEUIL_CHOC_B:
         choc = {"vu_a_L1": iso(t_saut), "arrivee_estimee": iso(t_saut + timedelta(minutes=delai)),
-                "saut_racine_P": arrondi(saut), "saut_V": arrondi(saut_V, 0)}
+                "saut_racine_P": arrondi(saut), "saut_V": arrondi(saut_V, 0),
+                "rapport_B": arrondi(saut_B, 2)}
 
     derniere = m[t_fin]
     serie = [{"t": iso(t), "V": arrondi(V[t], 0), "n": arrondi(n[t], 1), "Bz": arrondi(bz[t], 1),
