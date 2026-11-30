@@ -7,6 +7,7 @@ on:
       - "diagnostic/observatoires.py"
       - "diagnostic/acces.py"
       - "diagnostic/bcmt_api.py"
+      - "diagnostic/remplacant_had.py"
       - ".github/workflows/diagnostic.yml"
   workflow_dispatch:
 
@@ -23,6 +24,7 @@ jobs:
           ref: main
       - run: python diagnostic/observatoires.py
       - run: python diagnostic/bcmt_api.py || true
+      - run: python diagnostic/remplacant_had.py || true
       - name: Enregistrement
         run: |
           git config user.name "veille-cig-robot"
