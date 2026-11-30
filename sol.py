@@ -11,7 +11,7 @@ Méthode (filtres préparés une fois par calc/filtres_sol.py, fichier filtres_s
 
 Données manquantes : plusieurs observatoires publient avec des heures, voire des jours de retard. Pour chaque minute
 où un observatoire n'a pas de mesure, on prend la variation (B(t) - B(t-1)) de l'observatoire disponible le plus
-proche, y compris WNG (Wingst) et SFS (San Fernando), qui publient vite. La part de minutes réellement mesurées par
+proche, y compris WNG (Wingst), SFS (San Fernando) et VAL (Valentia, à la place de Hartland), qui publient vite. La part de minutes réellement mesurées par
 observatoire est indiquée dans la sortie.
 
 Bibliothèque standard uniquement.
@@ -27,7 +27,13 @@ ICI = Path(__file__).resolve().parent
 URL = ("https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002"
        "&observatoryIagaCode={o}&samplesPerDay=minute&dataStartDate={debut}&dataDuration=1"
        "&publicationState=best-avail&orientation=native")
-REMPLACANTS = {"WNG": (53.743, 9.073), "SFS": (36.665, -6.209)}   # ne servent qu'à combler les trous
+# Remplaçants : ne servent qu'à combler les trous. Valentia (VAL, Irlande, publié sans embargo, ~6 min de retard)
+# est le plus proche de Hartland, que le service public du BGS ne diffuse qu'après 10 jours : en direct, c'est donc
+# lui qui tient la place de Hartland. Rejoué sur les données définitives (diagnostic/valentia_tempetes.txt), il
+# retrouve le pic du nord-ouest que Chambon manquait : 10/05/2024 23 h, 13,3 A à Brest (réel 11,8 A ; avec Chambon
+# à la place de Hartland, 9,4 A et le maximum déplacé à Cruas) ; 30/10/2003 21 h 30, 9,3 A à Brest (réel 9,8 A ;
+# avec Chambon, 5,6 A à Strasbourg).
+REMPLACANTS = {"WNG": (53.743, 9.073), "SFS": (36.665, -6.209), "VAL": (51.933, -10.25)}
 FENETRE = 60                                                      # minutes : maximum sur la dernière heure
 CACHE_MIN = 10                                                    # on ne recalcule que toutes les 10 min
 
