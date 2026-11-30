@@ -32,7 +32,7 @@ Chambon ───────┘     (toutes les 5 min)   docs/historique.json
 | `demo/` | Les données qui ont servi à fabriquer la démonstration (`python collecteur.py --demo`). |
 | `validation.py` | Bilan de la prévision L1 en conditions réelles (mêmes indicateurs que le rapport). |
 | `bulletins.py` | Bulletins grand public, prévisionniste et exploitant. |
-| `sol.py` + `filtres_sol.json` | Courant induit « maintenant » dans chaque poste, d'après 6 magnétomètres (voir plus bas). |
+| `sol.py` + `filtres_sol.json` | Courant induit « maintenant » dans chaque poste, d'après 6 magnétomètres, dont 5 au mieux en direct (voir plus bas). |
 | `cap.py` | Messages d'alerte au format CAP 1.2 et flux Atom. |
 | `alertes.py` | Décide s'il faut prévenir et envoie les alertes (issue GitHub, ntfy). |
 | `.github/workflows/collecte.yml` | La tâche planifiée de GitHub : lance le collecteur toutes les 5 minutes. |
@@ -142,13 +142,13 @@ Depuis le 12 octobre 2026, le collecteur corrige donc seulement les faibles pré
 - **Traçabilité :** la prévision brute reste enregistrée (`dbdt_med_brut`, `prevu_med_brut`). Les heures de `docs/historique.json` antérieures au calibrage ont été recalculées avec le même calibrage (`calibre_apres_coup`), pour que la validation en direct compare des prévisions homogènes.
 - La prévision par l'indice Kp n'est pas modifiée.
 
-## « Maintenant » : 6 magnétomètres
+## « Maintenant » : 6 magnétomètres, dont 5 au mieux en direct
 
 La case « Maintenant » utilise le même calcul que les rejeux de mai 2024 et d'octobre 2003. Les champs mesurés à Hartland, Dourbes, Chambon-la-Forêt, Fürstenfeldbruck, Ebre et San Pablo-Toledo sont pondérés sur chaque tronçon de ligne, puis on passe par le sol EURHOM, les lignes 400 kV et la loi des nœuds. Toute cette chaîne est linéaire : elle se réduit à un filtre par poste, par observatoire et par composante (X, Y), long de 4 h, préparé une fois pour toutes (`calc/filtres_sol.py` dans le dossier du projet, résultat dans `filtres_sol.json`). Le collecteur (`sol.py`) applique ces filtres aux 5 dernières heures de mesures toutes les 10 min, en Python standard (moins d'une seconde).
 
 Les filtres sont **causaux** : ils n'utilisent que le passé, ce qui permet de les appliquer en direct. Le calcul des rejeux, lui, travaille par FFT sur toute la tempête. Sur le 10 mai 2024, les deux suivent les mêmes variations (corrélation 0,97 sur des séries lissées sur 5 min), mais le maximum national est 0,8 fois plus faible avec les filtres. L'écart vient des variations de 1 à 2 min, que les deux méthodes ne traitent pas de la même façon.
 
-Plusieurs observatoires publient avec des heures, voire des jours de retard. Pour chaque minute manquante, on prend la variation de l'observatoire disponible le plus proche ; Wingst (WNG) et San Fernando (SFS) servent de relais. La page indique quels observatoires étaient à jour, et `journal/sol_AAAA-MM.csv` le garde à chaque calcul. Il faut savoir qu'**il manque alors surtout le nord-ouest** (Hartland, Dourbes) : sur le 10 mai 2024, les remplacer par Chambon fait passer le maximum national de 11,8 à 8,8 A et le déplace de Brest à la vallée du Rhône.
+Plusieurs observatoires publient avec des heures, voire des jours de retard. Pour chaque minute manquante, on prend la variation de l'observatoire disponible le plus proche ; Wingst (WNG) et San Fernando (SFS) servent de relais. La page indique quels observatoires étaient à jour, et `journal/sol_AAAA-MM.csv` le garde à chaque calcul. **Hartland n'est jamais disponible en direct** : le service public du BGS ne le diffuse qu'après 10 jours (embargo de 240 h, `DataEmbargoHours` dans `GetCapabilities`). En direct, il est donc toujours remplacé, et le calcul repose au mieux sur 5 magnétomètres mesurés sur 6. Il faut savoir qu'**il manque alors surtout le nord-ouest** (Hartland, et Dourbes quand il est en retard) : sur le 10 mai 2024, les remplacer par Chambon fait passer le maximum national de 11,8 à 8,8 A et le déplace de Brest à la vallée du Rhône.
 
 ## Lecture ap30 pour l'exploitant
 
@@ -226,7 +226,7 @@ Sur ton ordinateur (`en_continu.py`), rien n'est envoyé : les alertes sont seul
 
 ## Sources en panne et constat de secours
 
-Du 21/10/2026 au 03/11/2026, le serveur INTERMAGNET du BGS n'a plus publié Chambon-la-Forêt (ni San Pablo-Toledo, San Fernando, Ebre ; Hartland depuis le 24/10), et personne ne l'a vu pendant 13 jours. Diagnostic : `diagnostic/observatoires.py` (même requête pour chaque observatoire : Dourbes, Fürstenfeldbruck et Wingst répondaient, les autres non). Deux protections depuis :
+Du 21/10/2026 au 03/11/2026, le serveur INTERMAGNET du BGS n'a plus publié Chambon-la-Forêt (ni San Pablo-Toledo, San Fernando, Ebre ; Hartland, lui, n'est jamais diffusé en direct), et personne ne l'a vu pendant 13 jours. Diagnostic : `diagnostic/observatoires.py` (même requête pour chaque observatoire : Dourbes, Fürstenfeldbruck et Wingst répondaient, les autres non). Deux protections depuis :
 
 - **Alerte « source en panne »** (`sante.py`) : à chaque collecte, l'instant de la dernière donnée valide de chaque source est noté dans `docs/sources.json`. Au-delà du délai, une issue « [SOURCE] … » s'ouvre (donc un e-mail), une seule fois, et se ferme quand la source revient. Délais : vent solaire 1 h, Chambon 6 h, ap30 6 h, Kp 12 h, CME 24 h, magnétomètres voisins 24 h avec moins de 3 sur 6 à jour. Ces issues ne comptent pas comme des épisodes de tempête.
 - **Constat de secours** : si Chambon n'a rien publié depuis plus d'une heure, le constat se fait sur l'observatoire à jour le plus proche (Dourbes, puis Fürstenfeldbruck, puis Wingst), signalé sur la page, dans les bulletins et dans le titre des alertes. Ces observatoires, plus au nord, mesurent en général un dB/dt un peu plus fort : l'erreur va dans le sens prudent. La validation horaire de la prévision, ajustée sur Chambon, est suspendue pendant ce temps.
