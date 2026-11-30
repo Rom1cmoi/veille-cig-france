@@ -200,6 +200,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
 <section id="pane-carte" role="tabpanel">
 <div class="scales bande" id="scales" aria-label="Échelles NOAA actuelles"></div>
 <div class="mapgrid">
+  <div class="gauche">
   <div class="panel" style="min-width:0">
     <div class="toolbar">
       <div class="field"><span>Vue</span>
@@ -248,6 +249,11 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
     </details>
   </div>
 
+    <section class="panel" aria-labelledby="hAlerts">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><h3 id="hAlerts">Alertes au site</h3><span class="mono small muted" id="alertWhen"></span></div>
+      <div class="alerts" id="alerts"></div>
+    </section>
+  </div>
   <aside class="side">
     <details class="sec" open>
       <summary><h3>Profil client</h3><span class="label" id="cliSum"></span></summary>
@@ -284,10 +290,6 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </div>
     </details>
 
-    <section class="panel" aria-labelledby="hAlerts">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><h3 id="hAlerts">Alertes au site</h3><span class="mono small muted" id="alertWhen"></span></div>
-      <div class="alerts" id="alerts"></div>
-    </section>
 
     <details class="sec" open>
       <summary><h3>Conditions spatiales</h3><span class="label" id="modeLbl"></span></summary>
@@ -1442,6 +1444,8 @@ nav.tabs button{font-weight:500}
 #scales.bande{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 16px}
 #scales.bande .scale{border:0;border-radius:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line);padding:14px 18px;min-width:0;grid-template-columns:auto minmax(0,1fr);gap:0 12px}
 #scales.bande .scale b{font-size:2rem!important;font-weight:700!important}
+.gauche{display:flex;flex-direction:column;gap:16px;min-width:0}
+.gauche .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:start}
 </style>
 <script src="commun.js"></script>
 </body></html>
