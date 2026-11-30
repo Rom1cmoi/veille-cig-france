@@ -38,6 +38,23 @@
       if (nav.getBoundingClientRect().top < 0 || window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
     });
   });
+  // Profil commun (« Je suis » de l'en-tête du site) : grand public, prévisionniste ou exploitant.
+  // Mémorisé sous la même clé que la page CIG ; les blocs marqués data-aud="pre exp" sont cachés au grand public.
+  // Une page peut fournir sa propre fonction choisirProfil (la page CIG le fait) ; sinon celle-ci suffit.
+  var PROFILS = ["pub", "pre", "exp"];
+  if (typeof window.choisirProfil !== "function") {
+    window.choisirProfil = function (a) {
+      if (PROFILS.indexOf(a) < 0) a = "pub";
+      document.body.setAttribute("data-aud", a);
+      try { localStorage.setItem("veille-aud", a); } catch (e) {}
+      // pas de redessin si la page est cachée (onglet non affiché) : ses graphiques ont une largeur nulle
+      if (document.documentElement.clientWidth > 0) window.dispatchEvent(new Event("resize"));
+    };
+    var lu = "pub";
+    try { lu = localStorage.getItem("veille-aud") || "pub"; } catch (e) {}
+    window.choisirProfil(lu);
+  }
+
   window.addEventListener("hashchange", function () { ouvrir(location.hash.slice(1), true); });
   window.ouvrirPartie = ouvrir;
   // au chargement : la partie demandée dans l'adresse, sinon « Maintenant »

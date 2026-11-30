@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="commun.css">
+<script>function hUP(d){d=new Date(d);return d.toISOString().slice(11,16)+" UTC ("+d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ").replace(" h 00"," h")+" à Paris)"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>État du Soleil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -205,7 +206,7 @@ function live(){
   const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${CH[ch][1]}.jpg`, base="SDO / NASA · "+CH[ch][0]+" · image renouvelée toutes les 15 min";
   $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base);
   fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{const lm=r.headers.get("last-modified");
-    if(lm&&mode==="live")stamp(base+" · fichier mis en ligne à "+new Date(lm).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" (heure locale), "+ago(Date.parse(lm)))}).catch(()=>{});
+    if(lm&&mode==="live")stamp(base+" · fichier mis en ligne à "+hUP(lm)+", "+ago(Date.parse(lm)))}).catch(()=>{});
 }
 function loadH24(){
   clearInterval(tmr);tmr=null;$("#play").textContent="▶ Lecture";
@@ -214,7 +215,7 @@ function loadH24(){
   let ok=0;frames.forEach((d,i)=>{const im=new Image();im.onload=()=>{ok++;stamp(`Chargement ${ok}/25…`);if(ok===25)stamp("25 images, une par heure, "+CH[ch][0]+" · Helioviewer (données SDO).")};im.src=hv(d,CH[ch][2]);frames[i]={d,src:im.src}});
   $("#sl").value=24;show(24)
 }
-function show(i){const f=frames[i];if(!f)return;$("#sun").src=f.src;stamp(f.d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+" (heure locale) · "+CH[ch][0])}
+function show(i){const f=frames[i];if(!f)return;$("#sun").src=f.src;stamp(f.d.toISOString().slice(8,10)+"/"+f.d.toISOString().slice(5,7)+" "+hUP(f.d)+" · "+CH[ch][0])}
 document.getElementById("ch").innerHTML=Object.keys(CH).map(k=>`<button data-c="${k}" class="${k===ch?"on":""}">${CH[k][0]}</button>`).join("");
 $("#ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;ch=c;document.querySelectorAll("#ch button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));mode==="live"?live():loadH24()};
 $("#mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#ctl").hidden=m==="live";clearInterval(tmr);tmr=null;m==="live"?live():loadH24()};
@@ -295,7 +296,7 @@ function loadWind(){
       bands:[[-5,1e9,"ok"],[-10,-5,"warn"],[-1e9,-10,"bad"]],bn:["Nominal : > −5 nT","Élevé : −5 à −10 nT","Inhabituel : ≤ −10 nT"],
       x0,x1,xt:ticks24(x0,x1),ymin:Math.min(...v,-10),ymax:Math.max(...v,5),xtitle:"Heure (UTC), 24 dernières heures",ytitle:"Bz (nT)",fmt:q=>hhmm(q[0])+" UTC · "+q[1].toFixed(1)+" nT"}));
   }).catch(()=>{drop("meas","m-bz");drop("c24","g-bz")});
-  $("#upd").textContent="Dernière interrogation : "+new Date().toLocaleTimeString("fr-FR")+" (heure locale) · actualisation toutes les 60 s · heures des mesures en UTC";
+  $("#upd").textContent="Dernière interrogation : "+hUP(new Date())+" · actualisation toutes les 60 s · heures en UTC";
 }
 
 /* ---------- Cycle solaire (valeurs mensuelles NOAA SWPC) ---------- */
@@ -352,7 +353,7 @@ if(window.gsap)gsap.from(".disk",{opacity:0,y:24,duration:.7,ease:"power2.out"})
       var h=Math.round((Date.parse(c.arrivee)-Date.now())/36e5), cm=c.cmes||[];
       var lien=/^https:\/\/ccmc\.gsfc\.nasa\.gov\//.test(c.lien||'')?'<a href="'+c.lien+'" target="_blank" rel="noopener">DONKI</a>':'—';
       return '<tr><td>'+cm.map(function(x){return utc(x.depart)}).join('<br>')+'</td><td>'+cm.map(function(x){return Math.round(x.vitesse)+' km/s'}).join('<br>')
-        +'</td><td>'+utc(c.arrivee)+' ± '+c.erreur_h+' h</td><td>'+(h>0?'≈ '+h+' h':'en cours ou passée')+'</td><td>'
+        +'</td><td>'+c.arrivee.slice(8,10)+'/'+c.arrivee.slice(5,7)+' '+hUP(c.arrivee)+' ± '+c.erreur_h+' h</td><td>'+(h>0?'≈ '+h+' h':'en cours ou passée')+'</td><td>'
         +(c.effleurement?'effleurement':c.impact_mineur?'impact mineur':'impact')+'</td><td>'+lien+'</td></tr>'}).join('')+'</table>';
   });
 })();

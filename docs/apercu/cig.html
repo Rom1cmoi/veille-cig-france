@@ -210,6 +210,7 @@ details.valid summary{font-weight:600;cursor:pointer}
 h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.04;letter-spacing:-.02em}
 h1 span{color:var(--accent)}
 .wrap>.parties{margin:0}
+.top .aud{display:none}
 /* grand public, partie Prévisions : seulement les CME à venir (la carte et le verdict sont ceux de « Maintenant ») */
 body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pub"][data-partie-ouverte="previsions"] #mode-hint{display:none!important}
 .ctrl .cme,.ctrl .renvoi{flex-basis:100%}
@@ -530,8 +531,9 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
   const isReplay=()=>mode==='2024'||mode==='2003'||mode==='2026';
   let LIVE=null, liveH='l1', liveTimer=null;
   // heure de Paris, « 14 h 05 »
-  const hm=t=>t?new Date(t).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':',' h '):'—';
-  const jourParis=t=>new Date(t).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',weekday:'short',day:'numeric',month:'numeric'});
+  // convention commune : UTC ; pour le grand public, heure de Paris entre parenthèses
+  const hm=t=>{if(!t)return '—';const d=new Date(t),u=d.toISOString().slice(11,16)+' UTC';return document.body.dataset.aud==='pub'?u+' ('+d.toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(' h 00',' h')+' à Paris)':u;};
+  const jourParis=t=>new Date(t).toLocaleDateString('fr-FR',{timeZone:'UTC',weekday:'short',day:'numeric',month:'numeric'});
   let aud='pub';
   try{const a=localStorage.getItem('veille-aud'); if(['pub','pre','exp'].includes(a)) aud=a;}catch(e){}
   document.body.dataset.aud=aud;
@@ -619,7 +621,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     svg.onpointerleave=()=>{sur.setAttribute('visibility','hidden');pt.setAttribute('visibility','hidden');tip.style.display='none';};
     if(!svg.__ro&&window.ResizeObserver){let w0=W;svg.__ro=new ResizeObserver(()=>{const w=Math.round(svg.parentElement.clientWidth);if(w&&Math.abs(w-w0)>4){w0=w;trace(svg,svg.__o);}});svg.__ro.observe(svg.parentElement);}
   }
-  const hParis=t=>new Date(t).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(' h 00',' h');
+  const hParis=t=>new Date(t).toISOString().slice(11,16)+' UTC';
   const hUTC=t=>{const d=new Date(t);return `${String(d.getUTCHours()).padStart(2,'0')} h${d.getUTCMinutes()?' '+String(d.getUTCMinutes()).padStart(2,'0'):''}`;};
   function chart(id,serie,key,unit){
     const pts=(serie||[]).filter(r=>r[key]!=null);
@@ -658,7 +660,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     const d=H.dernier, c=H.classe, s=H.serie||[];
     const nt=v=>fmt(v,v>=10?0:1), pc=v=>v>0&&v<1?'< 1 %':fmt(v,0)+' %';
     const rows=(H.table||[]).map(r=>`<tr${r.ap30_min===c.ap30_min?' class="on"':''}><td>${r.ap30_max?r.ap30_min+'–'+(r.ap30_max-1):'≥ '+r.ap30_min}</td><td>${r.hp30.replace('Hp30 ','')}</td><td class="mono">${nt(r.dbdt_med)} (${nt(r.dbdt_p90)})</td><td class="mono">${pc(r.pct_jaune)}</td><td class="mono">${pc(r.pct_orange)}</td></tr>`).join('');
-    el.innerHTML=head+`<div class="ap-v"><b>ap30 ${fmt(d.ap30,0)}</b><span>Hp30 ${fmt(d.Hp30,1)}</span><span class="hint">demi-heure de ${hm(d.t)} (heure de Paris), publiée avec ${H.retard_min} min de retard</span></div>`+
+    el.innerHTML=head+`<div class="ap-v"><b>ap30 ${fmt(d.ap30,0)}</b><span>Hp30 ${fmt(d.Hp30,1)}</span><span class="hint">demi-heure de ${hm(d.t)}, publiée avec ${H.retard_min} min de retard</span></div>`+
       `<div class="graphe"><svg id="ap30-g" role="img" aria-label="ap30 des dernières 24 heures"></svg></div>`+
       `<p class="hint">ap30 par demi-heure sur les dernières 24 h ; les lignes de repère (132 = Hp30 7, 300 = Hp30 9) apparaissent quand l'activité les approche. En tempête, une demi-heure de cette classe donne à Chambon ${nt(c.dbdt_med)} nT/min en médiane, jusqu'à ${nt(c.dbdt_p90)} au P90.</p>`+
       `<div class="tscroll"><table class="ap-t"><thead><tr><th>ap30</th><th>Hp30</th><th>nT/min</th><th>jaune</th><th>orange</th></tr></thead><tbody>${rows}</tbody></table></div>`+
@@ -736,7 +738,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     const med=src==='l1'?calib(Math.pow(10,mu)):Math.pow(10,mu), p90=med*Math.pow(10,1.2816*sig);
     $('fc-med').textContent=fmt(med,0); $('fc-p90').textContent=fmt(p90,0);
     $('fc-win').textContent=src==='kp'?'max sur la fenêtre de 3 h':'max sur l\'heure qui commence';
-    const now=new Date(), hm=d=>d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    const now=new Date(), hm=d=>d.toISOString().slice(11,16)+' UTC';
     if(src==='l1'){const V=Math.max(200,+$('v').value||0), dl=Math.round(1.4e6/V/60);
       $('frise').innerHTML=`<div>Mesure à L1<b>${hm(now)}</b></div><div>Arrivée sur Terre<b>≈ ${hm(new Date(now.getTime()+dl*6e4))}</b>+${dl} min à ${Math.round(V)} km/s</div><div>Heure prévue<b>${hm(now)}–${hm(new Date(now.getTime()+36e5))}</b>maximum de dB/dt</div>`;}
     else $('frise').innerHTML=`<div>CME détectée<b>J0</b>au coronographe</div><div>Arrivée<b>14 h à 3,5 j</b>incertaine de plusieurs heures</div><div>Fenêtre Kp<b>3 h</b>maximum de dB/dt</div>`;
@@ -911,6 +913,8 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
 </script>
 
 <script>
+// le « Je suis » est dans l'en-tête du site : la page applique le profil choisi
+window.choisirProfil=function(a){var b=document.querySelector('.aud [data-a="'+a+'"]');if(b)b.click();};
 window.surPartie=function(p){
   var b=function(id){return document.getElementById(id)}, actif=function(id){return b(id).getAttribute('aria-pressed')==='true'};
   var rejeu=actif('m-2024')||actif('m-2003')||actif('m-2026'), simu=actif('m-prev')||actif('m-scen'), pub=document.body.dataset.aud==='pub';

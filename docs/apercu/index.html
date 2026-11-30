@@ -23,7 +23,23 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{font:inherit;font-size:14.5px;font-weight:500;min-height:48px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);cursor:pointer}
 nav button:hover{color:var(--ink)}
 nav button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-.etat{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:13px;color:var(--mut);padding:8px 0}
+.profil{margin-left:auto;display:flex;align-items:center;gap:0;font-size:13px;padding:8px 0}
+.profil>span{color:var(--mut);margin-right:10px}
+.profil button{font:inherit;min-height:34px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.profil button+button{border-left:0}
+.profil button:first-of-type{border-radius:6px 0 0 6px}.profil button:last-of-type{border-radius:0 6px 6px 0}
+.profil button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.etat{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:13px;color:var(--mut);padding:7px 0;border-top:1px solid var(--line)}
+.etat #e-kp{margin-left:auto}
+.alerte{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;font-size:14px;border-bottom:1px solid}
+.alerte[hidden]{display:none}
+.alerte .in2{max-width:1180px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.alerte b{font-weight:700}
+.alerte button{font:inherit;font-weight:600;min-height:34px;padding:0 12px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.alerte.n-orange{background:#FFF1E6;border-color:#F3C9A8;color:#7C2D12}
+.alerte.n-rouge{background:#FDECEC;border-color:#F2B8B8;color:#7F1D1D}
+.alerte .carre{width:10px;height:10px;flex:none}
+.alerte.n-orange .carre{background:var(--orange)}.alerte.n-rouge .carre{background:var(--rouge)}
 .etat button{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:var(--mut);cursor:pointer}
 .etat button:hover{color:var(--ink)}
 .etat i{width:8px;height:8px;background:var(--line);flex:none}
@@ -32,7 +48,7 @@ nav button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 iframe[hidden]{display:none}
-@media (max-width:720px){.etat{margin-left:0}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav button{white-space:nowrap}}
+@media (max-width:720px){.profil{margin-left:0}.etat #e-kp{margin-left:0}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav button{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -46,6 +62,12 @@ iframe[hidden]{display:none}
       <button role="tab" id="t-cig" data-v="cig" aria-selected="false">Réseau électrique</button>
       <button role="tab" id="t-glossaire" data-v="glossaire" aria-selected="false">Glossaire et sources</button>
     </nav>
+    <div class="profil" role="group" aria-label="Je suis">
+      <span>Je suis</span>
+      <button type="button" data-a="pub" aria-pressed="true">Grand public</button>
+      <button type="button" data-a="pre" aria-pressed="false">Prévisionniste</button>
+      <button type="button" data-a="exp" aria-pressed="false">Exploitant</button>
+    </div>
     <div class="etat" aria-live="polite">
       <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
       <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
@@ -54,6 +76,7 @@ iframe[hidden]{display:none}
     </div>
   </div>
 </header>
+<div class="alerte" id="alerte" role="alert" hidden><div class="in2"></div></div>
 <main>
   <iframe id="f-soleil" title="État du Soleil" data-src="soleil.html" hidden></iframe>
   <iframe id="f-telecom" title="Veille télécoms" data-src="telecom.html" hidden></iframe>
@@ -79,6 +102,22 @@ iframe[hidden]{display:none}
     });
     try { history.replaceState(null, "", "#" + v + (partie ? "/" + partie : "")); } catch (e) {}
   }
+  window.montrer = show;
+  var PROFILS = ["pub","pre","exp"], profil = "pub";
+  try { var lu = localStorage.getItem("veille-aud"); if (PROFILS.indexOf(lu) >= 0) profil = lu; } catch (e) {}
+  function choisirProfil(a){
+    profil = a;
+    try { localStorage.setItem("veille-aud", a); } catch (e) {}
+    document.querySelectorAll(".profil [data-a]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-a") === a)); });
+    views.forEach(function(k){                       // les pages déjà ouvertes changent tout de suite
+      var f = document.getElementById("f-" + k);
+      try { if (f.src && f.contentWindow.choisirProfil) f.contentWindow.choisirProfil(a); } catch (e) {}
+    });
+  }
+  document.querySelectorAll(".profil [data-a]").forEach(function(b){
+    b.addEventListener("click", function(){ choisirProfil(b.getAttribute("data-a")); });
+  });
+  choisirProfil(profil);
   document.querySelectorAll("nav button, .etat button").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
   });
@@ -98,7 +137,31 @@ function lire(url){
   return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), {cache: "no-store"})
     .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
 }
+var NIV = {};                              // dernier état connu de chaque partie
+var NOMS = {"e-soleil": ["Soleil", "soleil"], "e-telecom": ["Télécoms", "telecom"], "e-cig": ["Réseau électrique", "cig"]};
+// ?demo=orange ou ?demo=rouge : montre le bandeau tel qu'il apparaîtrait pendant une tempête (pour une présentation)
+var DEMO = (location.search.match(/[?&]demo=(orange|rouge)/) || [])[1];
+function majAlerte(){
+  var liste = Object.keys(NIV).filter(function(id){ return NIV[id].niveau === "orange" || NIV[id].niveau === "rouge"; });
+  if (DEMO) liste = ["demo"];
+  var bandeau = document.getElementById("alerte"), zone = bandeau.querySelector(".in2");
+  if (!liste.length) { bandeau.hidden = true; return; }
+  var pire = DEMO || (liste.some(function(id){ return NIV[id].niveau === "rouge"; }) ? "rouge" : "orange");
+  bandeau.className = "alerte n-" + pire;
+  zone.textContent = "";
+  var carre = document.createElement("span"); carre.className = "carre"; zone.appendChild(carre);
+  var titre = document.createElement("b"); titre.textContent = pire === "rouge" ? "Alerte rouge" : "Vigilance orange"; zone.appendChild(titre);
+  (DEMO ? [{ nom: "Réseau électrique", texte: "vigilance " + DEMO + " (démonstration, données fictives)", v: "cig" }]
+        : liste.map(function(id){ return { nom: NOMS[id][0], texte: NIV[id].texte, v: NOMS[id][1] }; })
+  ).forEach(function(x){
+    var t = document.createElement("span"); t.textContent = x.nom + " : " + x.texte; zone.appendChild(t);
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Voir " + x.nom;
+    b.addEventListener("click", function(){ window.montrer(x.v + "/maintenant"); }); zone.appendChild(b);
+  });
+  bandeau.hidden = false;
+}
 function pastille(id, texte, niveau, detail){
+  NIV[id] = { niveau: niveau, texte: texte }; majAlerte();
   var b = document.getElementById(id);
   b.className = niveau ? "n-" + niveau : "";
   b.querySelector("b").textContent = texte;
