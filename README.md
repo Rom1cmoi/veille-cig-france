@@ -196,7 +196,7 @@ Le collecteur prévient tout seul quand il se passe quelque chose (fichier `aler
 | Signal | Condition |
 |---|---|
 | CME en route | Simulation WSA-ENLIL : Kp « plein sud » qui donnerait l'orange (Kp 8 ou plus) |
-| Choc à L1 | Saut brutal de pression ET de vitesse (≥ 20 km/s) du vent solaire : arrivée sur Terre dans 15 à 60 min |
+| Choc à L1 | Saut brutal de pression ET de vitesse (≥ 20 km/s) du vent solaire, avec un champ magnétique au moins 1,2 fois plus fort : arrivée sur Terre dans 15 à 60 min |
 | Veille, Pré-alerte ou Constat orange | dB/dt (P90 prévu, ou mesuré) ≥ 68 nT/min, soit 10 A par phase au poste le plus exposé |
 | Rouge | dB/dt ≥ 509 nT/min, soit 75 A |
 
@@ -223,6 +223,8 @@ En mai 2024, la pré-alerte « possible » est partie 32 min avant le premier d�
 Sur ton ordinateur (`en_continu.py`), rien n'est envoyé : les alertes sont seulement affichées dans le terminal.
 
 **Contre le bruit des satellites.** Le plasma de SOLAR-1 donne des minutes isolées fausses (densité ×2 à ×6, vitesse qui saute en même temps). Le collecteur passe donc vitesse et densité dans une médiane glissante de 5 minutes, qui efface une minute isolée mais garde un vrai choc ; et il borne les entrées du modèle L1 au domaine où il a été ajusté (√P ≤ 7,1 nPa^½, saut ≤ 3,8, Newell ≤ 1,3·10⁵). Pendant un épisode, un nouveau choc qui n'aggrave pas le niveau n'envoie plus de message : il est compté dans le bilan de fin. Rejouée avec ces règles, la tempête du 10-11 octobre 2026 donne 2 épisodes et 4 messages au lieu de 5 épisodes et 38 messages.
+
+**Faux choc du 29/11/2026.** À 09 h 40 UTC, l'outil a annoncé un choc qui n'existait pas : les deux dernières minutes reçues de SOLAR-1, encore provisoires, portaient une pression de 1,4 nPa au lieu de 0,4, corrigée par la NOAA cinq minutes plus tard. En bout de série, la médiane ne voit que le passé et ne pouvait pas l'effacer. Deux règles depuis : les 2 dernières minutes ne servent pas à mesurer un saut (un vrai saut est vu 2 minutes plus tard), et un choc doit aussi faire monter le champ magnétique d'au moins 20 % (critère des catalogues de chocs ; le champ est mesuré par un autre instrument que le plasma, qui ne se trompe pas en même temps). Effet mesuré : sur l'archive temps réel d'octobre-novembre 2026, 2 chocs annoncés au lieu de 6 (le vrai choc du 10 octobre est gardé) ; sur 2024 rejouée, les 5 chocs détectés le restent, les fausses détections passent de 21 à 8 (0,7 par mois au lieu de 1,8) et les épisodes d'alerte de 43 à 35, sans changement pour les dépassements orange ; le préavis de choc perd 5 à 10 minutes sur certains épisodes au-dessus de 30 nT/min.
 
 ## Sources en panne et constat de secours
 
