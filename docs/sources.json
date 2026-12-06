@@ -1,22 +1,22 @@
 {
  "clf": {
-  "derniere": "2026-12-06T10:59:00Z",
+  "derniere": "2026-12-06T11:09:00Z",
   "issue": null
  },
  "magnetometres": {
-  "derniere": "2026-12-06T11:10:29Z",
+  "derniere": "2026-12-06T11:15:31Z",
   "issue": null
  },
  "l1": {
-  "derniere": "2026-12-06T11:05:00Z",
+  "derniere": "2026-12-06T11:11:00Z",
   "issue": null
  },
  "kp": {
-  "derniere": "2026-12-06T06:00:00Z",
+  "derniere": "2026-12-06T09:00:00Z",
   "issue": null
  },
  "cme": {
-  "derniere": "2026-12-06T10:40:30Z",
+  "derniere": "2026-12-06T11:15:31Z",
   "issue": null
  },
  "ap30": {
