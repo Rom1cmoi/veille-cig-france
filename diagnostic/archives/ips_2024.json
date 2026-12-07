@@ -1,0 +1,2633 @@
+[
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-01T12:22:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-01T12:22Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28458/-1",
+  "submissionTime": "2024-01-03T21:26Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-02T00:20:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-02T00:20Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28459/-1",
+  "submissionTime": "2024-01-03T18:36Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-03T04:50:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-03T04:50Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2023-12-31T10:00:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240103-AL-002",
+    "messageIssueTime": "2024-01-03T13:55Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/28451/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28450/-1",
+  "submissionTime": "2024-01-09T18:55Z",
+  "versionId": 5
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-03T14:19:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-03T14:19Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2023-12-31T22:00:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28452/-1",
+  "submissionTime": "2024-01-09T18:10Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-22T16:01:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-22T16:01Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-01-20T09:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-01-21T00:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-01-22T13:00:00-SEP-001"
+   },
+   {
+    "activityID": "2024-01-22T13:42:00-SEP-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240122-AL-003",
+    "messageIssueTime": "2024-01-22T17:10Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/28688/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28687/-1",
+  "submissionTime": "2024-01-26T16:17Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-25T05:35:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-25T05:35Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-01-22T10:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28792/-1",
+  "submissionTime": "2024-01-26T13:39Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-01-28T03:42:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-01-28T03:42Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-01-23T17:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240128-AL-001",
+    "messageIssueTime": "2024-01-28T14:55Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/28818/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28817/-1",
+  "submissionTime": "2024-01-30T18:10Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-01T05:18:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-01T05:18Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-01-29T04:38:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28935/-1",
+  "submissionTime": "2024-02-01T19:45Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-01T05:18:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-01T05:18Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-01-29T04:38:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28935/-1",
+  "submissionTime": "2024-02-01T19:45Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-04T02:35:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-04T02:35Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-04T09:25:00-HSS-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240205-AL-002",
+    "messageIssueTime": "2024-02-05T17:14Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/28995/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/28994/-1",
+  "submissionTime": "2024-02-06T17:31Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-09T21:40:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-09T21:40Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-06T02:53:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29119/-1",
+  "submissionTime": "2024-02-10T16:11Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-10T08:24:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-10T08:24Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-06T13:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29232/-1",
+  "submissionTime": "2024-02-14T19:30Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-11T01:18:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-11T01:18Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-09T13:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-02-11T03:01:00-MPC-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29140/-1",
+  "submissionTime": "2024-02-12T17:44Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-13T01:38:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-13T01:38Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-09T00:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-02-10T07:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-02-10T23:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29233/-1",
+  "submissionTime": "2024-02-14T19:43Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-02-24T16:16:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-02-24T16:16Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-21T18:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-02-25T00:40:00-HSS-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240224-AL-001",
+    "messageIssueTime": "2024-02-24T18:35Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/29369/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29368/-1",
+  "submissionTime": "2024-02-24T18:09Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-03T08:47:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-03T08:47Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-02-28T17:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-03-03T18:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240303-AL-002",
+    "messageIssueTime": "2024-03-03T14:32Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/29434/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29432/-1",
+  "submissionTime": "2024-03-03T14:01Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-18T19:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-18T19:30Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29657/-1",
+  "submissionTime": "2024-03-19T21:43Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-21T01:50:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-21T01:50Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-03-17T03:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-03-17T03:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240321-AL-001",
+    "messageIssueTime": "2024-03-21T11:59Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/29682/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29681/-1",
+  "submissionTime": "2024-03-21T11:52Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-23T12:49:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-23T12:49Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-03-23T15:35:00-HSS-001"
+   },
+   {
+    "activityID": "2024-03-23T21:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240323-AL-010",
+    "messageIssueTime": "2024-03-23T14:39Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/29733/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29732/-1",
+  "submissionTime": "2024-03-23T14:23Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-24T14:10:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-24T14:10Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-03-23T01:25:00-CME-001"
+   },
+   {
+    "activityID": "2024-03-23T01:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-03-24T12:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-03-24T16:25:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240324-AL-005",
+    "messageIssueTime": "2024-03-24T15:19Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/29768/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29767/-1",
+  "submissionTime": "2024-03-24T15:11Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-03-30T12:20:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-03-30T12:20Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-03-30T15:08:00-HSS-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29861/-1",
+  "submissionTime": "2024-03-31T12:52Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-04T03:07:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-04T03:07Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-04T09:01:00-HSS-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/29938/-1",
+  "submissionTime": "2024-04-10T18:30Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-15T17:27:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-15T17:27Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-11T07:00:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30082/-1",
+  "submissionTime": "2024-04-17T16:02Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-16T09:20:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-16T09:20Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-12T02:00:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30107/-1",
+  "submissionTime": "2024-04-17T16:01Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-17T08:55:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-17T08:55Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-14T11:12:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30108/-1",
+  "submissionTime": "2024-04-17T16:15Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-19T04:53:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-19T04:53Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-15T06:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-04-19T18:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240419-AL-001",
+    "messageIssueTime": "2024-04-19T13:23Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30138/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30137/-1",
+  "submissionTime": "2024-04-24T16:15Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-26T00:17:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-26T00:17Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-04-23T09:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-04-24T01:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30299/-1",
+  "submissionTime": "2024-05-12T20:33Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-26T12:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-26T12:30Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30300/-1",
+  "submissionTime": "2024-04-26T19:59Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-04-30T11:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-04-30T11:30Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30356/-1",
+  "submissionTime": "2024-05-01T17:41Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-02T07:46:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-02T07:46Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-02T13:15:00-HSS-001"
+   },
+   {
+    "activityID": "2024-05-02T15:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-05-02T15:49:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240502-AL-001",
+    "messageIssueTime": "2024-05-02T13:45Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30387/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30386/-1",
+  "submissionTime": "2024-05-03T21:34Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-05T11:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-05T11:30Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-03T02:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30502/-1",
+  "submissionTime": "2024-05-07T10:15Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-10T16:36:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-10T16:36Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-07T03:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-07T05:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-08T05:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-08T12:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-08T19:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-10T15:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-05-10T18:01:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240510-AL-010",
+    "messageIssueTime": "2024-05-10T17:01Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30689/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30688/-1",
+  "submissionTime": "2024-05-15T00:37Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-11T09:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-11T09:30Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-08T22:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-09T09:24:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240510-AL-017",
+    "messageIssueTime": "2024-05-10T22:24Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30705/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30704/-1",
+  "submissionTime": "2024-05-15T01:35Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-11T20:30:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-11T20:30Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-09T18:23:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30878/-1",
+  "submissionTime": "2024-05-15T01:58Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-12T08:55:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-12T08:55Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-10T07:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-12T21:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30797/-1",
+  "submissionTime": "2024-05-15T02:11Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-15T18:13:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-15T18:13Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-13T09:12:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30951/-1",
+  "submissionTime": "2024-05-16T19:08Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-16T04:35:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-16T04:35Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-16T06:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240516-AL-003",
+    "messageIssueTime": "2024-05-16T12:47Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30933/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30932/-1",
+  "submissionTime": "2024-05-21T21:39Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-17T12:40:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-17T12:40Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-14T10:09:00-CME-001"
+   },
+   {
+    "activityID": "2024-05-17T18:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240517-AL-002",
+    "messageIssueTime": "2024-05-17T13:37Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/30967/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/30966/-1",
+  "submissionTime": "2024-05-20T16:20Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-05-26T14:35:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-05-26T14:35Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-05-23T07:12:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31234/-1",
+  "submissionTime": "2024-05-30T17:22Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-03T21:40:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-03T21:40Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31291/-1",
+  "submissionTime": "2024-07-12T19:56Z",
+  "versionId": 8
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-07T10:49:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-07T10:49Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-07T12:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240607-AL-001",
+    "messageIssueTime": "2024-06-07T13:32Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/31326/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31325/-1",
+  "submissionTime": "2024-06-07T13:15Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-10T16:36:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-10T16:36Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-08T01:53:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240610-AL-005",
+    "messageIssueTime": "2024-06-10T17:10Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/31415/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31414/-1",
+  "submissionTime": "2024-06-10T17:07Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-15T11:02:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-15T11:02Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": [
+   {
+    "messageID": "20240615-AL-001",
+    "messageIssueTime": "2024-06-15T12:18Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/31514/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31513/-1",
+  "submissionTime": "2024-06-18T17:37Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-22T23:21:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-22T23:21Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-23T01:56:00-HSS-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31673/-1",
+  "submissionTime": "2024-06-23T17:41Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-06-28T09:09:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-06-28T09:09Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-25T05:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-06-28T09:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-06-28T17:07:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240628-AL-001",
+    "messageIssueTime": "2024-06-28T12:37Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/31727/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31726/-1",
+  "submissionTime": "2024-06-28T12:23Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-02T23:41:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-02T23:41Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-29T04:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-06-29T16:12:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31838/-1",
+  "submissionTime": "2024-07-05T20:46Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-04T09:23:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-04T09:23Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-06-30T03:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31823/-1",
+  "submissionTime": "2024-07-04T17:33Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-05T03:11:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-05T03:11Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-01T11:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31837/-1",
+  "submissionTime": "2024-07-05T21:15Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-15T21:46:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-15T21:46Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/31981/-1",
+  "submissionTime": "2024-07-19T18:51Z",
+  "versionId": 5
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-23T19:48:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-23T19:48Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-19T21:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-19T22:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-21T16:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240723-AL-009",
+    "messageIssueTime": "2024-07-23T20:28Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32144/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32143/-1",
+  "submissionTime": "2024-07-23T20:12Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-29T23:20:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-29T23:20Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-26T15:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-26T20:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-26T21:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-27T06:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240730-AL-001",
+    "messageIssueTime": "2024-07-30T00:48Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32333/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32332/-1",
+  "submissionTime": "2024-08-12T17:42Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-07-31T13:46:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-07-31T13:46Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-27T11:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-28T02:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-28T12:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-28T14:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240731-AL-007",
+    "messageIssueTime": "2024-07-31T14:37Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32381/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32380/-1",
+  "submissionTime": "2024-07-31T14:27Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-01T16:47:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-01T16:47Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-29T02:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-29T02:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-29T13:25:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32452/-1",
+  "submissionTime": "2024-08-24T01:30Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-01T16:47:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-01T16:47Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-07-29T02:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-29T02:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-07-29T13:25:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32452/-1",
+  "submissionTime": "2024-08-24T01:30Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-04T13:21:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-04T13:21Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-01T07:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-04T12:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-08-04T14:55:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240804-AL-001",
+    "messageIssueTime": "2024-08-04T12:31Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32506/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32505/-1",
+  "submissionTime": "2024-08-12T15:54Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-04T21:25:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-04T21:25Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-01T11:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240804-AL-007",
+    "messageIssueTime": "2024-08-04T22:27Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32531/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32530/-1",
+  "submissionTime": "2024-08-07T23:51Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-10T11:55:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-10T11:55Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-07T03:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-07T14:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-07T19:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-11T04:44:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240810-AL-004",
+    "messageIssueTime": "2024-08-10T13:09Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32669/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32668/-1",
+  "submissionTime": "2024-09-09T13:53Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-11T12:00:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-11T12:00Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-08T05:30:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-08T20:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-11T21:31:00-MPC-001"
+   },
+   {
+    "activityID": "2024-08-12T00:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32725/-1",
+  "submissionTime": "2024-08-27T16:43Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-12T07:44:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-12T07:44Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-12T00:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32728/-1",
+  "submissionTime": "2024-08-27T16:31Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-17T13:29:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-17T13:29Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-14T08:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-17T15:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-08-17T18:05:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240817-AL-001",
+    "messageIssueTime": "2024-08-17T14:00Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/32849/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/32848/-1",
+  "submissionTime": "2024-08-18T13:32Z",
+  "versionId": 5
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-08-27T07:33:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-08-27T07:33Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-08-23T02:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-08-28T00:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240827-AL-001",
+    "messageIssueTime": "2024-08-27T11:45Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33030/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33029/-1",
+  "submissionTime": "2024-08-27T11:37Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-03T00:37:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-03T00:37Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33141/-1",
+  "submissionTime": "2024-09-03T18:14Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-04T09:40:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-04T09:40Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-01T03:24:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240904-AL-002",
+    "messageIssueTime": "2024-09-04T11:12Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33162/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33161/-1",
+  "submissionTime": "2024-09-05T15:44Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-11T14:18:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-11T14:18Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-08T01:36:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240911-AL-002",
+    "messageIssueTime": "2024-09-11T17:42Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33326/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33325/-1",
+  "submissionTime": "2024-09-11T17:28Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-12T02:53:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-12T02:53Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-10T00:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-09-12T09:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-09-12T18:40:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240912-AL-006",
+    "messageIssueTime": "2024-09-12T12:42Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33348/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33345/-1",
+  "submissionTime": "2024-09-12T12:33Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-13T18:05:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-13T18:05Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-11T02:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-09-13T21:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33416/-1",
+  "submissionTime": "2024-09-18T14:49Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-16T04:54:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-16T04:54Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-13T10:12:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33497/-1",
+  "submissionTime": "2024-09-18T15:14Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-16T22:49:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-16T22:49Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-14T15:36:00-CME-001"
+   },
+   {
+    "activityID": "2024-09-17T00:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-09-17T04:33:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T04:40:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T07:35:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T08:14:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T08:54:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T14:31:00-SEP-001"
+   },
+   {
+    "activityID": "2024-09-17T15:43:00-SEP-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20240916-AL-001",
+    "messageIssueTime": "2024-09-16T23:32Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33464/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33463/-1",
+  "submissionTime": "2024-09-19T13:29Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-23T11:36:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-23T11:36Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33544/-1",
+  "submissionTime": "2024-09-25T14:54Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-09-28T07:00:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-09-28T07:00Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-09-23T20:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33599/-1",
+  "submissionTime": "2024-09-29T12:49Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-06T06:55:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-06T06:55Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-03T12:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-10-07T12:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241006-AL-001",
+    "messageIssueTime": "2024-10-06T12:42Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33798/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33797/-1",
+  "submissionTime": "2024-10-06T12:36Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-07T22:12:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-07T22:12Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-04T04:13:00-CME-001"
+   },
+   {
+    "activityID": "2024-10-07T12:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241007-AL-006",
+    "messageIssueTime": "2024-10-07T23:08Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33832/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33831/-1",
+  "submissionTime": "2024-10-07T23:05Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-10T14:46:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-10T14:46Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-09T02:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-10-10T15:00:00-GST-001"
+   },
+   {
+    "activityID": "2024-10-10T17:13:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241010-AL-002",
+    "messageIssueTime": "2024-10-10T15:09Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/33908/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/33907/-1",
+  "submissionTime": "2024-10-11T21:12Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-26T11:35:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-26T11:35Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-26T13:00:00-HSS-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241026-AL-005",
+    "messageIssueTime": "2024-10-26T12:57Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/34210/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34209/-1",
+  "submissionTime": "2024-10-30T20:53Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-26T15:34:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-26T15:34Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-24T03:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-10-26T16:45:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T18:05:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T18:57:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T19:02:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T19:50:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T20:06:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T21:43:00-SEP-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34219/-1",
+  "submissionTime": "2024-10-26T17:07Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-28T04:13:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-28T04:13Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-26T06:48:00-CME-001"
+   },
+   {
+    "activityID": "2024-10-26T18:05:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T18:57:00-SEP-001"
+   },
+   {
+    "activityID": "2024-10-26T19:02:00-SEP-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241028-AL-003",
+    "messageIssueTime": "2024-10-28T12:29Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/34255/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34254/-1",
+  "submissionTime": "2024-10-29T15:55Z",
+  "versionId": 4
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-10-31T19:28:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-10-31T19:28Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-29T13:23:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34417/-1",
+  "submissionTime": "2024-11-06T20:35Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-11-03T16:47:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-11-03T16:47Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-10-31T13:48:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34435/-1",
+  "submissionTime": "2024-11-06T20:32Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-11-07T14:29:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-11-07T14:29Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-11-04T17:24:00-CME-001"
+   },
+   {
+    "activityID": "2024-11-05T00:09:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241108-AL-001",
+    "messageIssueTime": "2024-11-08T13:13Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/34518/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34517/-1",
+  "submissionTime": "2024-11-12T17:19Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-11-14T03:32:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-11-14T03:32Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-11-11T01:23:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/34622/-1",
+  "submissionTime": "2024-11-19T17:26Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-11-29T02:15:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-11-29T02:15Z",
+  "instruments": [
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-11-25T03:12:00-CME-001"
+   },
+   {
+    "activityID": "2024-11-25T04:00:00-CME-001"
+   },
+   {
+    "activityID": "2024-11-25T21:24:00-CME-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241129-AL-001",
+    "messageIssueTime": "2024-11-29T02:37Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/35380/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/35379/-1",
+  "submissionTime": "2024-12-03T20:38Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-12-02T20:07:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-12-02T20:07Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-11-27T19:24:00-CME-001"
+   }
+  ],
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/35422/-1",
+  "submissionTime": "2024-12-03T00:18Z",
+  "versionId": 1
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-12-07T21:10:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-12-07T21:10Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/35526/-1",
+  "submissionTime": "2024-12-12T19:54Z",
+  "versionId": 2
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-12-17T04:40:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-12-17T04:40Z",
+  "instruments": [
+   {
+    "displayName": "ACE: MAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-12-15T01:25:00-CME-001"
+   },
+   {
+    "activityID": "2024-12-15T04:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-12-17T06:10:00-MPC-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241217-AL-002",
+    "messageIssueTime": "2024-12-17T12:14Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/35716/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/35715/-1",
+  "submissionTime": "2024-12-20T17:29Z",
+  "versionId": 3
+ },
+ {
+  "catalog": "M2M_CATALOG",
+  "activityID": "2024-12-31T15:44:00-IPS-001",
+  "location": "Earth",
+  "eventTime": "2024-12-31T15:44Z",
+  "instruments": [
+   {
+    "displayName": "DSCOVR: PLASMAG"
+   },
+   {
+    "displayName": "ACE: SWEPAM"
+   },
+   {
+    "displayName": "ACE: MAG"
+   }
+  ],
+  "linkedEvents": [
+   {
+    "activityID": "2024-12-29T01:23:00-CME-001"
+   },
+   {
+    "activityID": "2024-12-29T06:24:00-CME-001"
+   },
+   {
+    "activityID": "2025-01-01T05:45:00-MPC-001"
+   },
+   {
+    "activityID": "2025-01-01T09:00:00-GST-001"
+   }
+  ],
+  "sentNotifications": [
+   {
+    "messageID": "20241231-AL-001",
+    "messageIssueTime": "2024-12-31T16:19Z",
+    "messageURL": "https://ccmc.gsfc.nasa.gov/DONKI/view/Alert/36143/1"
+   }
+  ],
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/IPS/36142/-1",
+  "submissionTime": "2024-12-31T16:14Z",
+  "versionId": 1
+ }
+]
