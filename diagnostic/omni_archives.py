@@ -63,6 +63,13 @@ with gzip.open(SORTIE / "omni_5min_2024.csv.gz", "wt", newline="") as f:
 print("OMNI 5 min 2024 :", nb, "lignes")
 
 # Chocs interplanétaires observés en 2024 (CCMC DONKI)
-ips = json.loads(lire("https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/IPS?startDate=2024-01-01&endDate=2024-12-31"))
-(SORTIE / "ips_2024.json").write_text(json.dumps(ips, indent=1))
-print("chocs 2024 :", len(ips))
+for url in ("https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/IPS?startDate=2024-01-01&endDate=2024-12-31",
+            "https://api.nasa.gov/DONKI/IPS?startDate=2024-01-01&endDate=2024-12-31&api_key=DEMO_KEY"):
+    try:
+        ips = json.loads(lire(url))
+    except Exception as e:                          # serveur de la CCMC parfois injoignable depuis GitHub
+        print("chocs :", url.split("/")[2], "injoignable :", e)
+        continue
+    (SORTIE / "ips_2024.json").write_text(json.dumps(ips, indent=1))
+    print("chocs 2024 :", len(ips))
+    break
