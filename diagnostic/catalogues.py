@@ -24,10 +24,19 @@ def lire(url):
 
 
 # La liste de Richardson et Cane a déjà été récupérée (archives/icme_richardson_cane.html).
-for nom, url in [("ips_2024.json", "https://ccmc.gsfc.nasa.gov/DONKI-API/get/IPS?startDate=2024-01-01&endDate=2024-12-31")]:
+# Chocs 2024 : la requête sur l'année entière est refusée (HTTP 400) ; on demande mois par mois, chocs vus près
+# de la Terre, tous catalogues.
+import urllib.error
+chocs = []
+for mois in range(1, 13):
+    fin = "2024-12-31" if mois == 12 else f"2024-{mois + 1:02d}-01"
+    url = (f"https://ccmc.gsfc.nasa.gov/DONKI-API/get/IPS?startDate=2024-{mois:02d}-01&endDate={fin}"
+           "&location=Earth&catalog=ALL")
     try:
-        contenu = lire(url)
-        (SORTIE / nom).write_bytes(contenu)
-        print(nom, len(contenu), "octets")
+        chocs += json.loads(lire(url) or b"[]")
+    except urllib.error.HTTPError as e:
+        print(mois, "refusé :", e, e.read()[:300])
     except Exception as e:
-        print(nom, "injoignable :", e)
+        print(mois, "injoignable :", e)
+(SORTIE / "ips_2024.json").write_text(json.dumps(chocs, indent=1))
+print("ips_2024.json :", len(chocs), "chocs")
