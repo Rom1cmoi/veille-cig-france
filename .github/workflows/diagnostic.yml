@@ -9,6 +9,7 @@ on:
       - "diagnostic/bcmt_api.py"
       - "diagnostic/remplacant_had.py"
       - "diagnostic/valentia_tempetes.py"
+      - "diagnostic/omni_archives.py"
       - ".github/workflows/diagnostic.yml"
   workflow_dispatch:
 
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python diagnostic/valentia_tempetes.py
+      - run: python diagnostic/omni_archives.py
       - name: Enregistrement
         run: |
           git config user.name "veille-cig-robot"
