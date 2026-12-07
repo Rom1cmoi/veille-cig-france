@@ -58,3 +58,25 @@ for url, champs in (("https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json
         s, a = [p[0] for p in paires], [p[1] for p in paires]
         print(f"COMPARE {c}: {len(paires)} min communes, médiane SOLAR1 {mediane(s):.4g}, ACE {mediane(a):.4g}, "
               f"écart médian |S-A| {mediane([abs(x - y) for x, y in paires]):.3g}, corrélation {correlation(s, a):.3f}")
+
+
+# Arbitrage par IMAP (3e satellite) et comparaison en moyennes horaires (échelle utile pour Kp et Dst).
+def horaire(t, src, c):
+    h = defaultdict(list)
+    for m, e in t[src].items():
+        if e.get(c) is not None:
+            h[m[:13]].append(e[c])
+    return {k: sum(v) / len(v) for k, v in h.items() if len(v) >= 30}
+
+
+for url, champs in (("https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json", ["proton_speed", "proton_density"]),
+                    ("https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json", ["bt", "bz_gsm"])):
+    t = table(url)
+    for c in champs:
+        H = {s: horaire(t, s, c) for s in ("SOLAR1", "ACE", "IMAP")}
+        for a, b in (("SOLAR1", "ACE"), ("SOLAR1", "IMAP"), ("ACE", "IMAP")):
+            k = sorted(set(H[a]) & set(H[b]))
+            if len(k) >= 5:
+                x, y = [H[a][i] for i in k], [H[b][i] for i in k]
+                print(f"HORAIRE {c} {a}/{b}: {len(k)} h, médianes {mediane(x):.3g} / {mediane(y):.3g}, "
+                      f"corrélation {correlation(x, y):.3f}")
