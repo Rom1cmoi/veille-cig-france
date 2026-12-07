@@ -23,8 +23,8 @@ def lire(url):
         return r.read()
 
 
-for nom, url in (("icme_richardson_cane.html", "https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm"),
-                 ("ips_2024.json", "https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/IPS?startDate=2024-01-01&endDate=2024-12-31")):
+for nom, url in (#("icme_richardson_cane.html", "https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm"),  (déjà récupéré)
+                 ("ips_2024.json", "https://ccmc.gsfc.nasa.gov/DONKI-API/get/IPS?startDate=2024-01-01&endDate=2024-12-31")):
     try:
         contenu = lire(url)
         (SORTIE / nom).write_bytes(contenu)
