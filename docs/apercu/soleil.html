@@ -292,7 +292,7 @@ function live(){
   const c=CH[ch],key=ch;$("#disk").classList.toggle("sq",!!c.d);
   if(c.d)return liveL(c,key);
   const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${c.f}.jpg`,base=c.s+" · "+c.n+" · image renouvelée toutes les 15 min";
-  $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base+" · chargée à "+hhmm(Date.now())+" UTC");
+  chargerDirect(u,key,base);
 }
 // Lecteur d'images (aperçu).
 // LASCO : liste officielle des images de la NOAA (products/animations/lasco-c2|c3.json, environ 24 h, une image
@@ -317,6 +317,23 @@ function liveL(c,key){
 // jour) : on le dit et on réessaie dans 30 s au lieu d'attendre le rafraîchissement suivant (5 min).
 function imgErreur(){if(mode!=="live")return;stamp("Image momentanément indisponible chez la source, nouvel essai dans 30 s…");
   clearTimeout(imgErreur.t);imgErreur.t=setTimeout(()=>{if(mode==="live")live()},3e4)}
+// Image SDO du direct : chargée à part, puis mise à la place de l'ancienne seulement une fois complète. Une requête
+// qui ne répond pas (vu chez nous au premier affichage : disque noir, sans erreur) est relancée au bout de 15 s,
+// trois fois au plus. L'image affichée n'est jamais remplacée par du noir pendant un rechargement.
+function chargerDirect(u,key,base){
+  const ok=()=>mode==="live"&&ch===key, n0=++chargerDirect.n;
+  let essai=0;stamp(base+" · chargement…");
+  const lancer=()=>{const im=new Image();let fini=false;
+    const minuteur=setTimeout(()=>{if(fini||!ok()||n0!==chargerDirect.n)return;fini=true;
+      if(++essai<=3){stamp(base+" · la source tarde, nouvel essai ("+essai+"/3)…");lancer()}else imgErreur()},15000);
+    im.onload=()=>{if(fini)return;fini=true;clearTimeout(minuteur);if(!ok()||n0!==chargerDirect.n)return;
+      const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);
+      stamp(base+" · chargée à "+hhmm(Date.now())+" UTC")};
+    im.onerror=()=>{if(fini)return;fini=true;clearTimeout(minuteur);if(ok()&&n0===chargerDirect.n)imgErreur()};
+    im.src=u+"?t="+Date.now()};
+  lancer();
+}
+chargerDirect.n=0;
 let lecture=null;
 function stop(){if(lecture){cancelAnimationFrame(lecture);lecture=null}$("#play").textContent="▶ Lecture"}
 function loadH72(){
