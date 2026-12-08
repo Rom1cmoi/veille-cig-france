@@ -317,21 +317,28 @@ function liveL(c,key){
 // jour) : on le dit et on réessaie dans 30 s au lieu d'attendre le rafraîchissement suivant (5 min).
 function imgErreur(){if(mode!=="live")return;stamp("Image momentanément indisponible chez la source, nouvel essai dans 30 s…");
   clearTimeout(imgErreur.t);imgErreur.t=setTimeout(()=>{if(mode==="live")live()},3e4)}
-// Image SDO du direct : chargée à part, puis mise à la place de l'ancienne seulement une fois complète. Une requête
-// qui ne répond pas (vu chez nous au premier affichage : disque noir, sans erreur) est relancée au bout de 15 s,
-// trois fois au plus. L'image affichée n'est jamais remplacée par du noir pendant un rechargement.
+// Image SDO du direct : chargée à part, puis mise à la place de l'ancienne seulement une fois complète.
+// Source 1 : le serveur de la NASA (image la plus récente). Chez certains visiteurs il ne répond pas du tout
+// (disque noir, sans erreur) : au bout de 10 s, ou en cas d'erreur, on passe par Helioviewer (ESA et NASA), qui
+// renvoie l'image SDO la plus proche de l'heure demandée. Une fois la NASA en échec, les rafraîchissements suivants
+// passent directement par Helioviewer. L'image affichée n'est jamais remplacée par du noir pendant un rechargement.
+let sdoMuet=false;
 function chargerDirect(u,key,base){
-  const ok=()=>mode==="live"&&ch===key, n0=++chargerDirect.n;
-  let essai=0;stamp(base+" · chargement…");
-  const lancer=()=>{const im=new Image();let fini=false;
-    const minuteur=setTimeout(()=>{if(fini||!ok()||n0!==chargerDirect.n)return;fini=true;
-      if(++essai<=3){stamp(base+" · la source tarde, nouvel essai ("+essai+"/3)…");lancer()}else imgErreur()},15000);
+  const ok=()=>mode==="live"&&ch===key, n0=++chargerDirect.n, c=CH[ch];
+  const essais=[];
+  if(!sdoMuet)essais.push({src:u+"?t="+Date.now(),delai:10000,txt:()=>base+" · chargée à "+hhmm(Date.now())+" UTC"});
+  essais.push({src:hv(new Date(),c,1024),delai:25000,secours:true,
+    txt:()=>c.s+" · "+c.n+" · image la plus récente disponible chez Helioviewer (ESA et NASA), le serveur de la NASA ne répondant pas · chargée à "+hhmm(Date.now())+" UTC"});
+  stamp(base+" · chargement…");
+  const lancer=k=>{const e=essais[k];if(!e){if(ok()&&n0===chargerDirect.n)imgErreur();return}
+    if(e.secours&&k>0)stamp(base+" · le serveur de la NASA ne répond pas, passage par Helioviewer…");
+    const im=new Image();let fini=false;
+    const suite=()=>{if(fini)return;fini=true;clearTimeout(minuteur);if(!e.secours)sdoMuet=true;if(ok()&&n0===chargerDirect.n)lancer(k+1)};
+    const minuteur=setTimeout(suite,e.delai);
     im.onload=()=>{if(fini)return;fini=true;clearTimeout(minuteur);if(!ok()||n0!==chargerDirect.n)return;
-      const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);
-      stamp(base+" · chargée à "+hhmm(Date.now())+" UTC")};
-    im.onerror=()=>{if(fini)return;fini=true;clearTimeout(minuteur);if(ok()&&n0===chargerDirect.n)imgErreur()};
-    im.src=u+"?t="+Date.now()};
-  lancer();
+      const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);stamp(e.txt())};
+    im.onerror=suite;im.src=e.src};
+  lancer(0);
 }
 chargerDirect.n=0;
 let lecture=null;
