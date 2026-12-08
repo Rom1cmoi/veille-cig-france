@@ -164,7 +164,7 @@ button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blu
 </div>
 <div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="imgErreur()"><canvas id="anim" hidden aria-label="Animation des images du Soleil"></canvas></div>
     <div class="pills mode" id="mode">
-      <button data-m="live" class="on">Direct</button>
+      <button data-m="live" class="on">Aperçu</button>
       <button data-m="h72">Animation</button>
     </div>
     <div class="pills" id="ch"></div>
@@ -317,32 +317,25 @@ function liveL(c,key){
 // jour) : on le dit et on réessaie dans 30 s au lieu d'attendre le rafraîchissement suivant (5 min).
 function imgErreur(){if(mode!=="live")return;stamp("Image momentanément indisponible chez la source, nouvel essai dans 30 s…");
   clearTimeout(imgErreur.t);imgErreur.t=setTimeout(()=>{if(mode==="live")live()},3e4)}
-// Image SDO du direct. Deux sources :
-//  - le serveur de la NASA : l'image la plus fraîche, mais chez certains visiteurs il ne répond pas du tout ;
-//  - Helioviewer (ESA et NASA) : l'image SDO la plus proche de l'heure demandée, toujours joignable.
-// On demande la NASA ; sans image au bout de 3 s, on demande aussi Helioviewer et on affiche la première arrivée.
-// Si la NASA arrive ensuite, elle remplace Helioviewer (plus fraîche). Quand la NASA a échoué chez ce visiteur, le
-// navigateur s'en souvient 24 h et passe directement par Helioviewer. L'image affichée n'est jamais remplacée
-// par du noir pendant un rechargement.
-const SDO_MUET="soleil-sdo-muet";
-const sdoMuet=()=>{try{return Date.now()-(+localStorage.getItem(SDO_MUET)||0)<864e5}catch(e){return false}};
-const noterSdo=m=>{try{m?localStorage.setItem(SDO_MUET,String(Date.now())):localStorage.removeItem(SDO_MUET)}catch(e){}};
+// Image SDO de l'« Aperçu » : par Helioviewer (ESA et NASA), la même source que l'animation. Mesuré le 8/12/2026 :
+// ses images AIA ont 20 à 25 min de retard (HMI : 2 à 3 h), autant que l'image « latest » du serveur de la NASA (renouvelée toutes
+// les 15 min), mais Helioviewer répond partout, alors que le serveur de la NASA ne répond pas chez certains
+// visiteurs. Repli sur le serveur de la NASA si Helioviewer échoue. L'image affichée n'est remplacée qu'une fois la
+// nouvelle complète (jamais de disque noir pendant un rechargement).
 function chargerDirect(u,key,base){
   const n0=++chargerDirect.n, c=CH[ch], ok=()=>mode==="live"&&ch===key&&n0===chargerDirect.n;
-  let montre=null,nasaKO=false,hvKO=false;
-  const poser=(im,qui,txt)=>{if(!ok()||montre==="nasa"||(qui==="hv"&&montre))return;
-    const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);montre=qui;stamp(txt)};
-  const charger=(src,delai,qui,txt,echec)=>{const im=new Image();let fini=false;
-    const m=setTimeout(()=>{if(!fini){fini=true;echec()}},delai);
-    im.onload=()=>{if(fini)return;fini=true;clearTimeout(m);poser(im,qui,txt())};
-    im.onerror=()=>{if(fini)return;fini=true;clearTimeout(m);echec()};im.src=src};
-  const fin=()=>{if(nasaKO&&hvKO&&!montre&&ok())imgErreur()};
-  const viaHv=()=>{if(montre||!ok())return;
-    charger(hv(new Date(),c,768),25000,"hv",()=>c.s+" · "+c.n+" · image la plus récente chez Helioviewer (ESA et NASA), le serveur de la NASA ne répondant pas · chargée à "+hhmm(Date.now())+" UTC",()=>{hvKO=true;fin()})};
-  stamp(base+" · chargement…");
-  if(sdoMuet()){nasaKO=true;viaHv();return}
-  charger(u+"?t="+Date.now(),20000,"nasa",()=>{noterSdo(false);return base+" · chargée à "+hhmm(Date.now())+" UTC"},()=>{nasaKO=true;noterSdo(true);fin()});
-  setTimeout(viaHv,3000);
+  const sources=[{src:hv(new Date(),c,768),txt:"image la plus récente chez Helioviewer (ESA et NASA), "+(c.f==="HMIIC"?"2 à 3 h":"20 à 30 min")+" de retard environ"},
+                 {src:u+"?t="+Date.now(),txt:"image du serveur de la NASA, renouvelée toutes les 15 min"}];
+  stamp(c.s+" · "+c.n+" · chargement…");
+  const lancer=k=>{const e=sources[k];if(!e){if(ok())imgErreur();return}
+    const im=new Image();let fini=false;
+    const suite=()=>{if(fini)return;fini=true;clearTimeout(m);if(ok())lancer(k+1)};
+    const m=setTimeout(suite,20000);
+    im.onload=()=>{if(fini)return;fini=true;clearTimeout(m);if(!ok())return;
+      const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);
+      stamp(c.s+" · "+c.n+" · "+e.txt+" · chargée à "+hhmm(Date.now())+" UTC")};
+    im.onerror=suite;im.src=e.src};
+  lancer(0);
 }
 chargerDirect.n=0;
 let lecture=null;
