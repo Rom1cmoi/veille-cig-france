@@ -136,6 +136,8 @@ button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blu
 .mt-d .disk{max-width:380px;margin:0 auto 18px}
 @media(max-width:860px){.mt{grid-template-columns:1fr}.mt-d{order:-1}.mt-d .disk{max-width:220px}}
 #cmes table{min-width:640px}
+.disk canvas{width:100%;height:100%;display:block}
+#play:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
@@ -160,10 +162,10 @@ button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blu
   <div id="alfl" style="margin-top:14px"></div>
 </section>
 </div>
-<div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"></div>
+<div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"><canvas id="anim" hidden aria-label="Animation des images du Soleil"></canvas></div>
     <div class="pills mode" id="mode">
       <button data-m="live" class="on">Direct</button>
-      <button data-m="h72">Dernières 72 h</button>
+      <button data-m="h72">Animation</button>
     </div>
     <div class="pills" id="ch"></div>
     <div class="ctl" id="ctl" hidden>
@@ -290,36 +292,60 @@ function live(){
   const c=CH[ch],key=ch;$("#disk").classList.toggle("sq",!!c.d);
   if(c.d)return liveL(c,key);
   const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${c.f}.jpg`,base=c.s+" · "+c.n+" · image renouvelée toutes les 15 min";
-  $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base);
+  $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base+" · chargée à "+hhmm(Date.now())+" UTC");
   fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{const lm=r.headers.get("last-modified");
     if(lm&&mode==="live"&&ch===key)stamp(base+" · mise en ligne à "+hhmm(Date.parse(lm))+" UTC, "+ago(Date.parse(lm)))}).catch(()=>{});
 }
+// Lecteur d'images (aperçu).
+// LASCO : liste officielle des images de la NOAA (products/animations/lasco-c2|c3.json, environ 24 h, une image
+// toutes les 12 à 30 min, lisible par la page). Les images LASCO arrivent avec 1 à 3 h de retard : en direct,
+// on affiche la plus récente et son heure, et on revérifie toutes les 5 min.
+// SDO : 72 h par Helioviewer (pas d'archive NOAA), une image toutes les 2 h, en 512 px pour alléger.
+// Fluidité : toutes les images sont chargées avant la lecture, puis dessinées sur un canevas (aucun
+// rechargement pendant la lecture) ; les images manquantes sont sautées.
+const LASCO_JSON={c2:"/products/animations/lasco-c2.json",c3:"/products/animations/lasco-c3.json"};
+const heureFichier=u=>{const m=String(u).match(/(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):NaN};
+const listeLasco=c=>J(LASCO_JSON[c.d]).then(d=>d.map(x=>({src:N+x.url,d:new Date(heureFichier(x.url))})).filter(f=>isFinite(+f.d)).sort((a,b)=>a.d-b.d));
+const toile=()=>$("#anim");
+function voirToile(oui){toile().hidden=!oui;$("#sun").hidden=oui}
 function liveL(c,key){
-  const base=`${N}/images/animations/lasco-${c.d}/`;
-  fetch(base,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-    const m=[...new Set(t.match(/\d{8}_\d{4}_c[23]_512\.jpg/g)||[])].sort();if(!m.length)throw 0;
-    const f=m[m.length-1],ts=Date.UTC(+f.slice(0,4),+f.slice(4,6)-1,+f.slice(6,8),+f.slice(9,11),+f.slice(11,13));
+  listeLasco(c).then(F=>{if(!F.length)throw 0;const f=F[F.length-1];
     if(mode!=="live"||ch!==key)return;
-    $("#sun").src=base+f;stamp("SOHO / LASCO "+c.d.toUpperCase()+" (ESA et NASA, relais NOAA SWPC) · image du "+dtu(ts)+", "+ago(ts));
+    $("#sun").src=f.src;stamp("SOHO / LASCO "+c.d.toUpperCase()+" (ESA et NASA, relais NOAA SWPC) · image du "+dtu(+f.d)+", "+ago(+f.d)+" · les images LASCO arrivent avec 1 à 3 h de retard");
   }).catch(()=>{if(mode!=="live"||ch!==key)return;
-    $("#sun").src=hv(new Date(),c,900);stamp("SOHO / LASCO "+c.d.toUpperCase()+" · Helioviewer, image disponible la plus proche (relais NOAA indisponible)")});
+    $("#sun").src=hv(new Date(),c,900);stamp("SOHO / LASCO "+c.d.toUpperCase()+" · Helioviewer, image disponible la plus proche (liste NOAA indisponible)")});
 }
+let lecture=null;
+function stop(){if(lecture){cancelAnimationFrame(lecture);lecture=null}$("#play").textContent="▶ Lecture"}
 function loadH72(){
-  clearInterval(tmr);tmr=null;$("#play").textContent="▶ Lecture";
-  const c=CH[ch],n=72/c.st,key=++cur;$("#disk").classList.toggle("sq",!!c.d);
-  const t0=new Date();t0.setUTCMinutes(0,0,0);
-  frames=[];for(let i=n;i>=0;i--)frames.push({d:new Date(+t0-i*c.st*36e5)});
-  $("#sl").max=n;let done=0,ok=0;
-  const end=()=>{done++;if(cur!==key)return;if(done===frames.length)stamp(`${ok} images sur ${frames.length}, une toutes les ${c.st} h sur 72 h · ${c.n} · Helioviewer (ESA et NASA), image la plus proche de chaque heure`);else stamp(`Chargement ${done}/${frames.length}…`)};
-  frames.forEach(f=>{const im=new Image();im.onload=()=>{ok++;end()};im.onerror=end;f.src=hv(f.d,c,600);im.src=f.src});
-  $("#sl").value=n;show(n);
+  stop();const c=CH[ch],key=++cur;$("#disk").classList.toggle("sq",!!c.d);
+  frames=[];$("#play").disabled=true;stamp("Préparation de l’animation…");
+  const prep=c.d?listeLasco(c).then(F=>{if(F.length<2)throw 0;const h=(F[F.length-1].d-F[0].d)/36e5;
+      return{F,txt:Math.round(h)+" dernières heures publiées, une image toutes les "+Math.round(h*60/(F.length-1))+" min en moyenne · SOHO / LASCO, relais NOAA SWPC"}})
+    :Promise.resolve((()=>{const t0=new Date();t0.setUTCMinutes(0,0,0);const F=[];for(let i=72/c.st;i>=0;i--){const d=new Date(+t0-i*c.st*36e5);F.push({d,src:hv(d,c,512)})}
+      return{F,txt:"72 dernières heures, une image toutes les "+c.st+" h · Helioviewer (ESA et NASA)"}})());
+  prep.then(({F,txt})=>{if(cur!==key)return;let fini=0;
+    const fin=()=>{fini++;if(cur!==key)return;
+      if(fini<F.length){stamp("Chargement des images : "+fini+" sur "+F.length);return}
+      frames=F.filter(f=>f.ok);if(!frames.length){stamp("Animation indisponible pour le moment.");return}
+      $("#ctl").dataset.txt=frames.length+" images sur les "+txt;
+      $("#sl").max=frames.length-1;$("#sl").value=frames.length-1;$("#play").disabled=false;voirToile(true);show(frames.length-1);};
+    F.forEach(f=>{const im=new Image();f.im=im;im.onload=()=>{f.ok=true;(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(fin)};im.onerror=()=>{f.ok=false;fin()};im.src=f.src});
+  }).catch(()=>{if(cur===key)stamp("Animation indisponible pour le moment.")});
 }
-function show(i){const f=frames[i];if(!f)return;$("#sun").src=f.src;stamp(dtu(f.d)+" · "+CH[ch].n)}
+function show(i){const f=frames[i];if(!f||!f.im)return;const cv=toile(),n=f.im.naturalWidth||512;
+  if(cv.width!==n){cv.width=n;cv.height=f.im.naturalHeight||n}
+  const g=cv.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,cv.width,cv.height);g.drawImage(f.im,0,0,cv.width,cv.height);
+  stamp(dtu(+f.d)+" · "+CH[ch].n+" · image "+(i+1)+" sur "+frames.length+($("#ctl").dataset.txt?" · "+$("#ctl").dataset.txt.replace(/^\d+ images sur les /,""):""))}
 $("#ch").innerHTML=Object.keys(CH).map(k=>`<button data-c="${k}" class="${k===ch?"on":""}">${CH[k].n}</button>`).join("");
 $("#ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;ch=c;document.querySelectorAll("#ch button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));info();mode==="live"?live():loadH72()};
-$("#mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#ctl").hidden=m==="live";clearInterval(tmr);tmr=null;m==="live"?live():loadH72()};
-$("#sl").oninput=e=>show(+e.target.value);
-$("#play").onclick=()=>{if(tmr){clearInterval(tmr);tmr=null;$("#play").textContent="▶ Lecture";return}$("#play").textContent="❚❚ Pause";let i=0;tmr=setInterval(()=>{show(i);$("#sl").value=i;i=(i+1)%frames.length},300)};
+$("#mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#ctl").hidden=m==="live";stop();
+  if(m==="live"){cur++;voirToile(false);live()}else loadH72()};
+$("#sl").oninput=e=>{stop();show(+e.target.value)};
+$("#play").onclick=()=>{if(lecture){stop();return}if(!frames.length)return;$("#play").textContent="❚❚ Pause";
+  let i=+$("#sl").value;if(i>=frames.length-1)i=0;let avant=0;
+  const pas=t=>{if(t-avant>=(i===frames.length-1?1200:180)){avant=t;show(i);$("#sl").value=i;i=(i+1)%frames.length}lecture=requestAnimationFrame(pas)};
+  lecture=requestAnimationFrame(pas)};
 info();live();setInterval(()=>{if(mode==="live")live()},300000);
 
 const LK=["ok","warn","bad"],LV=["Nominal","Élevé","Inhabituel"],LR=["Faible","Modéré","Fort"];
