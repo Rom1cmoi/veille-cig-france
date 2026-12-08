@@ -38,12 +38,14 @@
       if (nav.getBoundingClientRect().top < 0 || window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
     });
   });
-  // Profil commun (« Je suis » de l'en-tête du site) : grand public, prévisionniste ou exploitant.
-  // Mémorisé sous la même clé que la page CIG ; les blocs marqués data-aud="pre exp" sont cachés au grand public.
+  // Profil commun (« Je suis » de l'en-tête du site) : grand public ou professionnel (pro).
+  // Les blocs marqués data-aud="pro" sont cachés au grand public, ceux marqués data-aud="pub" aux professionnels.
+  // Les anciens profils « prévisionniste » et « exploitant » (pre, exp) valent désormais « pro ».
   // Une page peut fournir sa propre fonction choisirProfil (la page CIG le fait) ; sinon celle-ci suffit.
-  var PROFILS = ["pub", "pre", "exp"];
+  var PROFILS = ["pub", "pro"];
   if (typeof window.choisirProfil !== "function") {
     window.choisirProfil = function (a) {
+      if (a === "pre" || a === "exp") a = "pro";
       if (PROFILS.indexOf(a) < 0) a = "pub";
       document.body.setAttribute("data-aud", a);
       try { localStorage.setItem("veille-aud", a); } catch (e) {}

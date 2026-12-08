@@ -42,10 +42,9 @@ h1{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.01
 .grp-l{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
 .modes .hint{flex-basis:100%}
 .modes .livebtn{width:auto;margin:0;display:inline-flex;padding:6px 16px}
-/* filtre par public : un bloc data-aud="pre exp" n'apparaît que pour ces publics */
+/* filtre par public : un bloc data-aud="pro" n'apparaît que pour ces publics */
 body[data-aud="pub"] [data-aud]:not([data-aud~="pub"]),
-body[data-aud="pre"] [data-aud]:not([data-aud~="pre"]),
-body[data-aud="exp"] [data-aud]:not([data-aud~="exp"]){display:none!important}
+body[data-aud="pro"] [data-aud]:not([data-aud~="pro"]){display:none!important}
 .watch{margin:2px 0 0;font-size:13.5px}
 /* grand public : l'essentiel en tirets, le détail replié */
 .ess{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14px}
@@ -57,6 +56,29 @@ body:not([data-aud="pub"]) details.repli>summary{display:none}
 dl.mots{margin:10px 0 0;display:grid;gap:8px;font-size:14px}
 dl.mots dt{font-weight:600}
 dl.mots dd{margin:0;color:var(--muted)}
+.onglets{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:0 0 12px}
+.onglets button{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);cursor:pointer}
+.onglets button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.detail-postes [data-v] .lvl{columns:2;column-gap:32px}
+@media(max-width:640px){.detail-postes [data-v] .lvl{columns:1}}
+details.sous{margin-top:10px}details.sous>summary{cursor:pointer;font-size:13.5px;color:var(--muted)}
+.bull details>summary{cursor:pointer;font-size:13.5px;color:var(--accent);margin-top:6px}
+.fed{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:10px;font-size:14px;margin-top:16px}
+.fed h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fed .l{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;align-items:baseline}
+.fed .l>b{font-weight:600}
+.fed .et{display:flex;flex-wrap:wrap;gap:4px 14px}
+.fed .et span::before{content:"✗ ";color:var(--muted)}
+.fed .et span.ok::before{content:"✓ ";color:var(--g)}
+.fed .gniv{display:inline-block;min-width:2.4em;text-align:center;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--g);color:#fff}
+.fed .gniv[data-g="1"]{background:var(--y);color:#422006}.fed .gniv[data-g="2"]{background:var(--o)}
+.fed .gniv[data-g="3"],.fed .gniv[data-g="4"],.fed .gniv[data-g="5"]{background:var(--r)}
+.reglages{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.reglages>summary{cursor:pointer;font-weight:600;font-size:14px}
+.reglages>summary .hint{font-weight:400;margin-left:6px}
+.reglages[open]{display:grid;gap:12px}
+.reglages .hyp{border:0;padding:0;background:none}
+.reglages .reg-seuils .field{margin-top:6px!important}
 .hyp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
 .bull-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .cme-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
@@ -163,7 +185,8 @@ details.how summary{font-family:var(--display);font-weight:600;font-size:15px;cu
 .bull-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .bull-tabs button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .bull-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.bull-txt{white-space:pre-line;line-height:1.5;font-size:14px}
+.bull-txt{white-space:pre-line;line-height:1.5;font-size:14px;display:grid;gap:10px}
+.bull-s{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cme{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
 .cme .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .cme-item{display:grid;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
@@ -228,8 +251,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     <div class="aud" role="group" aria-label="Je suis">
       <span class="aud-l">Je suis</span>
       <button type="button" data-a="pub" aria-pressed="true">Grand public</button>
-      <button type="button" data-a="pre" aria-pressed="false">Prévisionniste</button>
-      <button type="button" data-a="exp" aria-pressed="false">Exploitant</button>
+      <button type="button" data-a="pro" aria-pressed="false">Professionnel</button>
     </div>
   </header>
 
@@ -237,7 +259,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
 <nav class="parties" aria-label="Parties de la page"><button type="button" data-p="maintenant">Maintenant</button><button type="button" data-p="previsions">Prévisions</button><button type="button" data-p="historique">Historique</button><button type="button" data-p="comprendre">Comprendre</button></nav>
   <div class="modes ctrl" data-partie="previsions">
     <div class="cme" id="live-cme"></div>
-    <span class="grp" data-aud="pre exp"><span class="grp-l">Simuler</span>
+    <span class="grp" data-aud="pro"><span class="grp-l">Simuler</span>
       <button type="button" id="m-prev" aria-pressed="false">Depuis l'espace</button>
       <button type="button" id="m-scen" aria-pressed="false">Perturbation au sol</button></span>
     <p class="renvoi">D'où ça vient : <a href="./#soleil/previsions" target="_top">Soleil › Prévisions</a>Même orage, autre effet : <a href="./#telecom/previsions" target="_top">Télécoms › Prévisions</a></p>
@@ -257,12 +279,34 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
         <div class="vtxt">
           <p class="lead" id="lead">—</p>
           <p class="watch hidden" id="watch"></p>
-          <p class="hint" id="public" data-aud="pre exp">—</p>
+          <p class="hint" id="public" data-aud="pro">—</p>
           <ul class="ess" id="essentiel" data-aud="pub"></ul>
-          <div class="counts" id="counts" data-aud="pre exp"></div>
+          <div class="counts" id="counts" data-aud="pro"></div>
         </div>
       </div>
 
+      <details class="reglages" id="reglages" data-aud="pro">
+        <summary>Réglages <span class="hint" id="reg-sum"></span></summary>
+      <div class="hyp">
+        <span class="legend-t" id="hyp-l">Carte</span>
+        <div class="seg" role="group" aria-labelledby="hyp-l" style="grid-template-columns:1fr 1fr">
+          <button type="button" id="h-med" aria-pressed="false">Probable</button>
+          <button type="button" id="h-p90" aria-pressed="true">Pessimiste</button>
+        </div>
+        <p class="hint">Probable : prévision médiane, direction de perturbation la plus fréquente (150°). Pessimiste : 90<sup>e</sup> centile, direction la plus défavorable pour chaque poste. Les alertes sont émises sur le cas pessimiste.</p>
+      </div>
+        <div class="reg-seuils">
+          <span class="legend-t">Seuils de vigilance électrique (A par phase)</span>
+      <div class="field" style="margin-top:10px">
+        <div class="thr">
+          <div><label for="t1"><span class="dot" style="background:var(--y)"></span>Jaune</label><input id="t1" type="number" value="1" min="0" step="0.5"></div>
+          <div><label for="t2"><span class="dot" style="background:var(--o)"></span>Orange</label><input id="t2" type="number" value="10" min="0" step="1"></div>
+          <div><label for="t3"><span class="dot" style="background:var(--r)"></span>Rouge</label><input id="t3" type="number" value="75" min="0" step="1"></div>
+        </div>
+        <p class="hint">1 A : début de saturation (calcul T1). 10 A : borne proposée, à calibrer. 75 A : seuil d'étude thermique NERC TPL-007-4. Gazoducs : 2 / 10 / 30 V de potentiel tube-sol, seuils provisoires.</p>
+      </div>
+        </div>
+      </details>
       <div class="live hidden" id="livebox" aria-live="polite">
         <div class="banner hidden" id="live-banner"></div>
         <div class="alert hidden" id="live-choc"></div>
@@ -272,8 +316,8 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
           <button type="button" class="tile" id="tile-l1" aria-pressed="true"></button>
           <button type="button" class="tile" id="tile-kp" aria-pressed="false"></button>
         </div>
-        <p class="hint" data-aud="pre exp">Touchez une case pour afficher cet horizon sur la carte.</p>
-        <div class="cme" id="live-ap30" data-aud="exp"></div>
+        <p class="hint" data-aud="pro">Touchez une case pour afficher cet horizon sur la carte.</p>
+        <details class="sous" data-aud="pro"><summary>Indice ap30 du GFZ : les dernières 24 heures</summary><div class="cme" id="live-ap30"></div></details>
         <p class="hint" id="live-maj"></p>
         </div></details>
       </div>
@@ -338,14 +382,6 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
       </div>
       </div>
 
-      <div class="hyp" data-aud="pre exp">
-        <span class="legend-t" id="hyp-l">Carte</span>
-        <div class="seg" role="group" aria-labelledby="hyp-l" style="grid-template-columns:1fr 1fr">
-          <button type="button" id="h-med" aria-pressed="false">Probable</button>
-          <button type="button" id="h-p90" aria-pressed="true">Pessimiste</button>
-        </div>
-        <p class="hint">Probable : prévision médiane, direction de perturbation la plus fréquente (150°). Pessimiste : 90<sup>e</sup> centile, direction la plus défavorable pour chaque poste. Les alertes sont émises sur le cas pessimiste.</p>
-      </div>
     </section>
 
     <section class="carte" aria-label="Carte">
@@ -375,20 +411,21 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
           <span><span class="dot" style="background:var(--o)"></span>Orange</span>
           <span><span class="dot" style="background:var(--r)"></span>Rouge</span>
           <span id="leg-nuc"><span class="dot" style="background:transparent;border:2px solid var(--ink)"></span>Centrale nucléaire (poste probable)</span>
-          <span id="leg-txt" data-aud="pre exp">Taille du point : courant induit · Traits : lignes 400 kV · Pointillés : régions</span>
+          <span id="leg-txt" data-aud="pro">Taille du point : courant induit · Traits : lignes 400 kV · Pointillés : régions</span>
         </div>
-        <p class="hint hidden" id="gaz-sum" data-aud="pre exp"></p>
+        <p class="hint hidden" id="gaz-sum" data-aud="pro"></p>
       </div>
-      <div class="bull" id="live-bull" data-aud="pre exp">
+      <div class="bull" id="live-bull" data-aud="pro">
         <div class="bull-h" id="bull-h">Bulletin</div>
         <div class="bull-txt" id="bull-txt"></div>
       </div>
+      <div class="fed" id="fedome" data-aud="pro" data-partie="maintenant" hidden></div>
     </section>
   </div>
 
   <div class="details">
-    <div class="panel" data-partie="historique" data-aud="pre exp"><h2>Fiabilité : chaque heure, la prévision comparée à la mesure</h2><div id="valid"></div></div>
-    <div class="live-extra hidden" id="live-extra" data-aud="pre exp" data-partie="maintenant">
+    <div class="panel" data-partie="historique" data-aud="pro"><h2>Fiabilité : chaque heure, la prévision comparée à la mesure</h2><div id="valid"></div></div>
+    <div class="live-extra hidden" id="live-extra" data-aud="pro" data-partie="maintenant">
       <div class="panel">
         <h2>Mesures des 6 dernières heures</h2>
         <div class="charts">
@@ -404,24 +441,14 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
       </div>
     </div>
 
-    <div data-aud="pre exp" data-partie="maintenant">
-      <div class="cards">
-        <div class="card">
-          <h2>Par région (vue Météo-France)</h2>
-          <ul class="lvl" id="regs"></ul>
-          <p class="hint">Niveau d'une région = poste 400 kV le plus chargé qu'elle contient. Corse : pas de poste 400 kV dans le modèle.</p>
+    <div data-aud="pro" data-partie="maintenant">
+      <div class="tablebox detail-postes">
+        <div class="onglets" role="tablist" aria-label="Détail">
+          <button type="button" role="tab" data-o="postes" aria-selected="true">Les 12 postes les plus chargés</button>
+          <button type="button" role="tab" data-o="regions" aria-selected="false">Par région</button>
+          <button type="button" role="tab" data-o="nucs" aria-selected="false">Centrales nucléaires</button>
         </div>
-        <div class="card">
-          <h2>Centrales nucléaires (vue EDF)</h2>
-          <ul class="lvl" id="nucs"></ul>
-          <p class="hint">Poste 400 kV le plus proche de chaque site (moins de 15 km) : association probable, à confirmer avec RTE. Courant par phase, un transformateur.</p>
-        </div>
-      </div>
-    </div>
-
-    <div data-aud="exp" data-partie="maintenant">
-      <div class="tablebox">
-        <h2>Vue exploitant : les 12 postes les plus chargés</h2>
+        <div data-v="postes">
         <div class="tscroll">
           <table>
             <thead><tr><th>Poste (localisation approchée)</th><th>Enjeu</th><th>CIG par phase, cas de base (A)</th><th>Fourchette par transfo P10–P90 (A)</th><th>CIG au neutre (A)</th><th>Réactif consommé (Mvar)</th><th>Durée ≥ orange (min)</th><th>Niveau</th></tr></thead>
@@ -429,6 +456,15 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
           </table>
         </div>
         <p class="hint">Cas de base : un transformateur par poste, prise de terre 0,15 Ω. Fourchette : Monte-Carlo (300 tirages) sur la prise de terre, le nombre de transformateurs en parallèle (1 à 3) et les résistances d'enroulement ; le courant se partage entre transformateurs, d'où une borne basse plus faible. Enjeu : ☢ poste d'évacuation probable d'une centrale nucléaire, ⇄ interconnexion, ≈ à moins de 20 km de la mer (effet de côte non modélisé, incertitude plus forte). Réactif : Q ≈ K × I par phase, K = 0,3 à 1,5 Mvar/A selon le type de transformateur (modèle linéaire PowerWorld). Les noms de postes ne sont pas publiés dans les données ENTSO-E : ville la plus proche indiquée.</p>
+        </div>
+        <div data-v="regions" hidden>
+          <ul class="lvl" id="regs"></ul>
+          <p class="hint">Niveau d'une région = poste 400 kV le plus chargé qu'elle contient. Corse : pas de poste 400 kV dans le modèle.</p>
+        </div>
+        <div data-v="nucs" hidden>
+          <ul class="lvl" id="nucs"></ul>
+          <p class="hint">Poste 400 kV le plus proche de chaque site (moins de 15 km) : association probable, à confirmer avec RTE. Courant par phase, un transformateur.</p>
+        </div>
       </div>
     </div>
 
@@ -469,17 +505,6 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
       </div>
     </details>
 
-    <details class="how" data-aud="exp" data-partie="comprendre">
-      <summary>Réglages : seuils de vigilance électrique (A par phase)</summary>
-      <div class="field" style="margin-top:10px">
-        <div class="thr">
-          <div><label for="t1"><span class="dot" style="background:var(--y)"></span>Jaune</label><input id="t1" type="number" value="1" min="0" step="0.5"></div>
-          <div><label for="t2"><span class="dot" style="background:var(--o)"></span>Orange</label><input id="t2" type="number" value="10" min="0" step="1"></div>
-          <div><label for="t3"><span class="dot" style="background:var(--r)"></span>Rouge</label><input id="t3" type="number" value="75" min="0" step="1"></div>
-        </div>
-        <p class="hint">1 A : début de saturation (calcul T1). 10 A : borne proposée, à calibrer. 75 A : seuil d'étude thermique NERC TPL-007-4. Gazoducs : 2 / 10 / 30 V de potentiel tube-sol, seuils provisoires.</p>
-      </div>
-    </details>
     <div data-partie="comprendre"><p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p></div>
   </div>
 </div>
@@ -535,7 +560,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
   const hm=t=>{if(!t)return '—';const d=new Date(t),u=d.toISOString().slice(11,16)+' UTC';return document.body.dataset.aud==='pub'?u+' ('+d.toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(' h 00',' h')+' à Paris)':u;};
   const jourParis=t=>new Date(t).toLocaleDateString('fr-FR',{timeZone:'UTC',weekday:'short',day:'numeric',month:'numeric'});
   let aud='pub';
-  try{const a=localStorage.getItem('veille-aud'); if(['pub','pre','exp'].includes(a)) aud=a;}catch(e){}
+  try{let a=localStorage.getItem('veille-aud'); if(a==='pre'||a==='exp') a='pro'; if(['pub','pro'].includes(a)) aud=a;}catch(e){}
   document.body.dataset.aud=aud;
   const ageMin=t=>{if(!t||!LIVE)return null;const ref=LIVE.demo?Date.parse(LIVE.genere):Date.now();return Math.round((ref-Date.parse(t))/6e4);};
   // Données : la copie publiée avec le site (GitHub Pages). Si elle a plus de 15 min, on lit aussi la copie du dépôt,
@@ -633,9 +658,18 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     const B=LIVE&&LIVE.bulletins, el=$('live-bull');
     el.classList.toggle('hidden',!B);
     if(!B)return;
-    const k={pub:'public',pre:'previsionniste',exp:'exploitant'}[aud];
-    $('bull-h').textContent={pub:'Bulletin',pre:'Bulletin prévisionniste',exp:'Bulletin exploitant'}[aud];
-    $('bull-txt').textContent=B[k]||'';
+    $('bull-h').textContent='Bulletin';
+    let t=$('bull-txt'); t.textContent='';
+    const part=(titre,txt)=>{if(!txt)return;const d=document.createElement('div');
+      if(titre){const h=document.createElement('b');h.className='bull-s';h.textContent=titre;d.appendChild(h);}
+      d.appendChild(document.createTextNode(txt));t.appendChild(d);};
+    if(aud==='pub') {part('',B.public);return;}
+    // professionnel : la première phrase du réseau tout de suite, le reste (réseau et espace) replié
+    const R=(B.exploitant||'').split('\n'), tete=R.shift();
+    part('',tete);
+    const d=document.createElement('details'), sm=document.createElement('summary');
+    sm.textContent='Bulletin complet : réseau et espace';d.appendChild(sm);
+    const garde=t; t=d; part('Réseau',R.join('\n')); part('Espace',B.previsionniste); t=garde; t.appendChild(d);
   }
   function renderCme(C){
     const el=$('live-cme'), head='<span class="k">Éruptions solaires (CME) en route</span>';
@@ -650,7 +684,7 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
       const det=[v?`${fmt(v,0)} km/s`:'pas encore cataloguée',c.effleurement?'effleurement':'',c.impact_mineur?'impact mineur':''].filter(Boolean).join(' · ');
       const exp=`${c.magnetopause_re?` · magnétopause à ${fmt(c.magnetopause_re,1)} rayons terrestres`:''}${c.lien?` · <a href="${c.lien}" target="_blank" rel="noopener">simulation</a>`:''}`;
       return `<div class="cme-row"><div class="q">${jourParis(c.arrivee)} vers ${hm(c.arrivee)}</div><div class="chips">${chips}</div>
-        <div class="hint cme-d">± ${c.erreur_h} h · ${dans(c.dans_h)} · ${det}<span data-aud="pre exp">${exp}</span></div></div>`;}).join('')+
+        <div class="hint cme-d">± ${c.erreur_h} h · ${dans(c.dans_h)} · ${det}<span data-aud="pro">${exp}</span></div></div>`;}).join('')+
       `<p class="hint">On sait prévoir <b>quand</b> une éruption arrive (à 10 h près), pas <b>avec quelle force</b> : cela dépend de l'orientation de son champ magnétique, connue seulement une heure avant. Les trois cases donnent le Kp attendu selon cette orientation, de la plus favorable à la plus défavorable, colorées selon le niveau probable.</p>`;
   }
   // exploitant : l'ap30 du GFZ comme outil de lecture (le Kp reste l'entrée des prévisions)
@@ -678,8 +712,10 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
     ban.textContent=LIVE.demo?`Démonstration : rejeu du 10 mai 2024 à ${hm(LIVE.genere)}, comme si c'était maintenant. Instants à L1 reconstitués à partir d'OMNI ; Kp « prévu » = Kp observé ensuite.`:`Attention : dernière mise à jour il y a ${ageMin(LIVE.genere)} min, le collecteur ne tourne peut-être plus.`;
     const l1=LIVE.l1, kp=LIVE.kp, clf=LIVE.clf;
     const al=LIVE.alerte, txt=[];
-    if(l1&&l1.choc) txt.push(aud==='pub'?`Les satellites ont détecté une perturbation venue du Soleil : elle atteindra la Terre vers ${hm(l1.choc.arrivee_estimee)}.`
-      :`Choc interplanétaire détecté à L1 à ${hm(l1.choc.vu_a_L1)} : arrivée estimée sur Terre vers ${hm(l1.choc.arrivee_estimee)}.`);
+    // aperçu : détecteur par étapes (l1.fedome.choc) à la place de l'ancien (l1.choc)
+    const fc=l1&&l1.fedome&&l1.fedome.choc, chocE=fc&&fc.detecte?{vu_a_L1:fc.instant_L1,arrivee_estimee:fc.arrivee_estimee}:null;
+    if(chocE) txt.push(aud==='pub'?`Les satellites ont détecté une perturbation venue du Soleil : elle atteindra la Terre vers ${hm(chocE.arrivee_estimee)}.`
+      :`Choc interplanétaire détecté à L1 à ${hm(chocE.vu_a_L1)} : arrivée estimée sur Terre vers ${hm(chocE.arrivee_estimee)}.`);
     if(al) txt.push(`Alerte ${al.niveau}${al.confiance?' '+al.confiance:''} en cours depuis ${hm(al.depuis)}${al.signaux&&al.signaux.length?'':' (signal retombé : fermeture après 3 h de calme)'}.`);
     choc.classList.toggle('hidden',!txt.length); choc.innerHTML='';
     txt.forEach(x=>{const p=document.createElement('p');p.style.margin='0';p.textContent=x;choc.appendChild(p);});
@@ -690,9 +726,9 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
       if(iB==null)return '<span class="big">—</span>';
       const b=level(iB), w=level(iW);
       return `<span class="big"><span class="dot" style="background:${COLORS[b]}"></span>${NAMES[b]}</span>`+(H!=='clf'&&w>b?`<span class="s watch-s">à surveiller : ${NAMES[w].toLowerCase()}</span>`:'');};
-    $('tile-clf').innerHTML=`<span class="k">Maintenant</span>${nivTile('clf')}<span class="s">${so?'mesuré par les magnétomètres':(clf&&clf.observatoire&&clf.observatoire!=='CLF'?'mesuré à '+({DOU:'Dourbes',FUR:'Fürstenfeldbruck',WNG:'Wingst'}[clf.observatoire]||clf.observatoire)+' (secours)':'mesuré à Chambon')}<span data-aud="pre exp">${clf&&clf.dbdt_max_1h!=null?` · Chambon ${fmt(clf.dbdt_max_1h,0)} nT/min`:''}</span></span><span class="s" data-aud="pre exp">${so?`${fmt(so.max,1)} A au plus à ${hm(so.heure_max)}, ${so.lieu_max} · ${nMes}/6 observatoires à jour`:(clf?`max à ${hm(clf.heure_max)}${clf.theta!=null?` · axe ${fmt(clf.theta,0)}°`:''}${clf.periode_min?` · période ${fmt(clf.periode_min,0)} min`:''}`:'')}</span>`;
-    $('tile-l1').innerHTML=`<span class="k">Dans l'heure</span>${nivTile('l1')}<span class="s">d'après les satellites</span><span class="s" data-aud="pre exp">${l1?`dB/dt ${fmt(l1.dbdt_med,0)} (P90 ${fmt(l1.dbdt_p90,0)}) nT/min · V ${fmt(l1.V,0)} km/s, Bz ${fmt(l1.Bz,1)} nT · arrivée +${l1.delai_min} min`:'pas de données à L1'}</span>`;
-    $('tile-kp').innerHTML=`<span class="k">24 heures</span>${nivTile('kp')}<span class="s">${pk?`Kp ${fmt(pk.kp,1)} ${pk.statut==='predicted'?'prévu':'estimé'} (NOAA)`:'pas de prévision'}</span><span class="s" data-aud="pre exp">${pk?`dB/dt ${fmt(pk.dbdt_med,0)} (P90 ${fmt(pk.dbdt_p90,0)}) nT/min · ${jourParis(pk.t)} ${hm(pk.t)}`:''}</span>`;
+    $('tile-clf').innerHTML=`<span class="k">Maintenant</span>${nivTile('clf')}<span class="s">${so?'mesuré par les magnétomètres':(clf&&clf.observatoire&&clf.observatoire!=='CLF'?'mesuré à '+({DOU:'Dourbes',FUR:'Fürstenfeldbruck',WNG:'Wingst'}[clf.observatoire]||clf.observatoire)+' (secours)':'mesuré à Chambon')}<span data-aud="pro">${clf&&clf.dbdt_max_1h!=null?` · Chambon ${fmt(clf.dbdt_max_1h,0)} nT/min`:''}</span></span><span class="s" data-aud="pro">${so?`${fmt(so.max,1)} A au plus à ${hm(so.heure_max)}, ${so.lieu_max} · ${nMes}/6 observatoires à jour`:(clf?`max à ${hm(clf.heure_max)}${clf.theta!=null?` · axe ${fmt(clf.theta,0)}°`:''}${clf.periode_min?` · période ${fmt(clf.periode_min,0)} min`:''}`:'')}</span>`;
+    $('tile-l1').innerHTML=`<span class="k">Dans l'heure</span>${nivTile('l1')}<span class="s">d'après les satellites</span><span class="s" data-aud="pro">${l1?`dB/dt ${fmt(l1.dbdt_med,0)} (P90 ${fmt(l1.dbdt_p90,0)}) nT/min · V ${fmt(l1.V,0)} km/s, Bz ${fmt(l1.Bz,1)} nT · arrivée +${l1.delai_min} min`:'pas de données à L1'}</span>`;
+    $('tile-kp').innerHTML=`<span class="k">24 heures</span>${nivTile('kp')}<span class="s">${pk?`Kp ${fmt(pk.kp,1)} ${pk.statut==='predicted'?'prévu':'estimé'} (NOAA)`:'pas de prévision'}</span><span class="s" data-aud="pro">${pk?`dB/dt ${fmt(pk.dbdt_med,0)} (P90 ${fmt(pk.dbdt_p90,0)}) nT/min · ${jourParis(pk.t)} ${hm(pk.t)}`:''}</span>`;
     ['kp','l1','clf'].forEach(x=>$('tile-'+x).setAttribute('aria-pressed',String(x===liveH)));
     const row=(nom,t,lim)=>{const a=ageMin(t);const ok=a!=null&&a<=lim;return `<li><span>${nom}</span><span class="${ok?'ok':'ko'}">${a==null?'indisponible':(a<=0?'à l\'instant':'il y a '+a+' min')}</span></li>`;};
     const NOMS_OBS={CLF:'Chambon-la-Forêt',DOU:'Dourbes (Belgique)',FUR:'Fürstenfeldbruck (Allemagne)',WNG:'Wingst (Allemagne)'};
@@ -784,8 +820,8 @@ body[data-aud="pub"][data-partie-ouverte="previsions"] .layout,body[data-aud="pu
   function drawCmp(){
     const t2=+$('t2').value, ligne=k=>{const E=A.events[k], im=Math.max(...E.max), lv=level(im);
       const mn=Math.max(...E.I.map(s=>s?s.filter(v=>v>=t2).length:0));
-      return `<tr${k===mode?' class="on"':''}><td>${REJEUX[k].nom}</td><td class="mono">${REJEUX[k].kp}</td><td class="mono">${fmt(Math.max(...E.clf),0)}</td><td class="mono">${fmt(im)}</td><td style="white-space:nowrap"><span class="dot" style="background:${COLORS[lv]}"></span>${NAMES[lv]}</td><td class="mono" data-aud="pre exp">${E.max.filter(v=>v>=1).length}</td><td class="mono" data-aud="exp">${mn}</td></tr>`;};
-    $('cmp').innerHTML=`<thead><tr><th>Tempête</th><th>Kp max</th><th>dB/dt Chambon (nT/min)</th><th>Courant max (A/phase)</th><th>Niveau</th><th data-aud="pre exp">Postes ≥ 1 A</th><th data-aud="exp">Minutes ≥ orange</th></tr></thead><tbody>`+
+      return `<tr${k===mode?' class="on"':''}><td>${REJEUX[k].nom}</td><td class="mono">${REJEUX[k].kp}</td><td class="mono">${fmt(Math.max(...E.clf),0)}</td><td class="mono">${fmt(im)}</td><td style="white-space:nowrap"><span class="dot" style="background:${COLORS[lv]}"></span>${NAMES[lv]}</td><td class="mono" data-aud="pro">${E.max.filter(v=>v>=1).length}</td><td class="mono" data-aud="pro">${mn}</td></tr>`;};
+    $('cmp').innerHTML=`<thead><tr><th>Tempête</th><th>Kp max</th><th>dB/dt Chambon (nT/min)</th><th>Courant max (A/phase)</th><th>Niveau</th><th data-aud="pro">Postes ≥ 1 A</th><th data-aud="pro">Minutes ≥ orange</th></tr></thead><tbody>`+
       ['2003','2024','2026'].map(ligne).join('')+'</tbody>';
   }
   function drawSpark(){
@@ -922,6 +958,54 @@ window.surPartie=function(p){
   if(p==='previsions'){ if(!pub&&!simu) b('m-prev').click(); if(pub&&!actif('m-live')) b('m-live').click(); }
   if(p==='historique'&&!rejeu) b('m-2024').click();
 };
+</script>
+<script>
+// Lecture du vent solaire à L1, dans l'ordre de la note FEDOME (champ l1.fedome du collecteur)
+(function(){
+  var box=document.getElementById('fedome');
+  var f=function(x,d){return x==null?'—':Number(x).toLocaleString('fr-FR',{maximumFractionDigits:d||0})};
+  var utc=function(x){return x?x.slice(11,16)+' UTC':'—'};
+  var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+  function dessiner(e){
+    var F=e&&e.l1&&e.l1.fedome; if(!F||F.erreur){box.hidden=true;return;}
+    var h='<h3>Vent solaire à L1 : la lecture</h3>', g=F.g_prevu, c=F.choc, st=F.structure, a=F.angles;
+    if(g){var fi=g.fiabilite||{};
+      h+='<div class="l"><b>Orage prévu</b><span><span class="gniv" data-g="'+g.niveau+'">G'+g.niveau+'</span> sur les 3 prochaines heures · V·Bs '+f(g.VBs,1)+' mV/m'
+        +'<br><span class="hint">'+(g.niveau===0?'Quand rien n\'est annoncé, un orage a eu lieu quand même '+fi.orage+' % du temps (2011-2026).'
+          :fi.orage==null?'Niveau extrême : trop peu de cas depuis 2011 pour donner une fiabilité.'
+          :'Quand G'+g.niveau+' est annoncé, un orage a eu lieu '+fi.orage+' % du temps, au bon niveau à un cran près '+fi.a_un_niveau+' % du temps (2011-2026, '+f(fi.cas)+' cas).')+'</span></span></div>';}
+    if(c){var E=c.etapes||{};
+      h+='<div class="l"><b>Choc</b><span>'+(c.detecte?'<b>Détecté à '+utc(c.instant_L1)+'</b>, arrivée vers '+utc(c.arrivee_estimee):'Aucun dans la dernière heure')
+        +'<span class="et"><span class="'+(E.vitesse?'ok':'')+'">1. vitesse '+(c.saut_V>=0?'+':'')+f(c.saut_V)+' km/s</span>'
+        +'<span class="'+(E.compression?'ok':'')+'">2. compression n ×'+f(c.rapport_n,2)+', B ×'+f(c.rapport_B,2)+'</span>'
+        +'<span class="'+(E.chauffage?'ok':'')+'">3. chauffage T ×'+f(c.rapport_T,2)+'</span></span>'
+        +'<span class="hint">Dans l\'ordre : la vitesse saute (cause), puis le plasma et le champ se compriment, puis le plasma chauffe (conséquences). Seuils : +20 km/s, ×1,2, ×1/1,2.</span></span></div>';}
+    if(st){var cme=st.type==='cme';
+      h+='<div class="l"><b>Structure</b><span>'+(cme?'<b>Signature de CME</b> : plasma froid':'Pas de signature de CME'+(st.type==='rapide_sans_signature'?' (vent rapide : trou coronal possible)':''))
+        +'<br><span class="hint">T = '+f(st.rapport_T,2)+' × '+esc(st.reference)+' (seuil '+f(st.seuil,1)+') · V '+f(st.V)+' km/s · β '+f(st.beta,2)+'</span></span></div>';}
+    if(a){h+='<div class="l"><b>Champ</b><span>angle d\'horloge '+f(a.horloge)+'° · θB '+f(a.theta_B)+'° · φB '+f(a.phi_B)+'°'
+        +'<br><span class="hint">Horloge 180° = champ plein sud, le plus efficace (la NASA donne ses Kp pour 90°, 135° et 180°). φB : repères −45° et 135° pour la spirale de Parker, d\'après la note FEDOME.</span></span></div>';}
+    box.innerHTML=h; box.hidden=false;
+  }
+  function lire(){fetch('../etat_courant.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(dessiner);}
+  lire(); setInterval(lire,3e5);
+})();
+// onglets du détail (postes, régions, centrales)
+document.querySelectorAll('.onglets [data-o]').forEach(function(b){b.addEventListener('click',function(){
+  var o=b.getAttribute('data-o');
+  document.querySelectorAll('.onglets [data-o]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
+  document.querySelectorAll('.detail-postes [data-v]').forEach(function(v){v.hidden=v.getAttribute('data-v')!==o});
+})});
+// résumé des réglages, visible même replié
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function maj(){var p=$('h-p90').getAttribute('aria-pressed')==='true';
+    $('reg-sum').textContent='carte '+(p?'pessimiste':'probable')+' · seuils '+$('t1').value+' / '+$('t2').value+' / '+$('t3').value+' A';}
+  ['t1','t2','t3'].forEach(function(id){$(id).addEventListener('input',maj)});
+  ['h-med','h-p90'].forEach(function(id){$(id).addEventListener('click',function(){setTimeout(maj,0)})});
+  document.querySelectorAll('.aud [data-a]').forEach(function(b){b.addEventListener('click',function(){setTimeout(maj,0)})});
+  maj();
+})();
 </script>
 <script src="commun.js"></script>
 </body>

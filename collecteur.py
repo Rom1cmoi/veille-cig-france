@@ -234,7 +234,125 @@ def analyse_l1(mag, vent):
         "dbdt_med_brut": arrondi(10 ** mu, 1),                              # avant calibrage, pour la traçabilité
         "hors_domaine": hors_domaine,                                       # entrées bornées au domaine d'ajustement
         "serie": serie[::5],                                                # une valeur toutes les 5 min
+        "fedome": lecture_fedome_sure(m, w, V, n, communes, t_fin),         # étape 2 (aperçu), voir plus haut
     }
+
+
+# ---------------------------------------------------------------- 1 bis. lecture « FEDOME » du vent solaire
+# Ajouts de l'étape 2 (demandes de L. Birée) : champs nouveaux, aucun champ existant n'est modifié.
+# Les seuils viennent de l'analyse hors ligne d'OMNI (1995-2026) et des catalogues de chocs et de CME.
+CHOC_DV, CHOC_RN, CHOC_RB, CHOC_RT = 20.0, 1.2, 1.2, 1 / 1.2   # seuils des bases de chocs (ipshocks)
+# Niveau G prévu par V·Bs : maximum des moyennes horaires sur les 3 dernières heures (mV/m), seuils ajustés sur
+# 1995-2010 pour G1 à G5. Fiabilité mesurée sur 2011-2026 (45 865 fenêtres de 3 h) : quand ce niveau est annoncé,
+# part des cas où un orage (G1 ou plus) a eu lieu, et part des cas où le niveau observé est à un cran près.
+SEUILS_VBS = [2.75, 4.0, 6.25, 10.75, 25.0]
+FIABILITE_G = {0: {"cas": 44113, "orage": 2, "a_un_niveau": 100},
+               1: {"cas": 1154, "orage": 34, "a_un_niveau": 100},
+               2: {"cas": 430, "orage": 72, "a_un_niveau": 71},
+               3: {"cas": 123, "orage": 96, "a_un_niveau": 78},
+               4: {"cas": 43, "orage": 100, "a_un_niveau": 84},
+               5: {"cas": 2, "orage": None, "a_un_niveau": None}}     # 2 cas : pas de statistique possible
+
+
+def lecture_fedome(m, w, V, n, communes, t_fin):
+    """Lecture du vent solaire dans l'ordre physique des signatures (note FEDOME) :
+      1. choc : la vitesse saute (cause), puis le plasma et le champ se compriment, puis le plasma chauffe
+         (conséquences). P = n·V² n'est pas un critère : c'est une conséquence de n et de V ;
+      2. type de structure : CME (plasma anormalement froid) ou vent rapide de trou coronal ;
+      3. orientation du champ : angles θB, φB et angle d'horloge ;
+      4. niveau G prévu par V·Bs, avec sa fiabilité.
+    Rejoué sur 2024 (OMNI 5 min, 77 chocs du catalogue DONKI) : 44 % des chocs vus contre 25 % pour le
+    détecteur actuel, même part de fausses alertes (environ 1 sur 4)."""
+    stables = [t for t in communes if t <= t_fin - timedelta(minutes=BORD_MIN)]
+    T = {t: w[t].get("proton_temperature") for t in stables}
+    Bt = {t: m[t].get("bt") or math.hypot(m[t].get("bx_gsm") or 0.0, m[t]["by_gsm"], m[t]["bz_gsm"]) for t in stables}
+    V5, n5, B5 = (blocs_5min({t: x[t] for t in stables}) for x in (V, n, Bt))
+    T5 = blocs_5min({t: v for t, v in T.items() if v})
+
+    # 1. Choc : plateau avant (blocs de t-20 à t-5 min) contre plateau après (blocs t et t+5 min)
+    def plateau(serie, t, de, a):
+        v = [x for tb, x in serie.items() if t + timedelta(minutes=de) <= tb <= t + timedelta(minutes=a)]
+        return sum(v) / len(v) if v else None
+
+    meilleur = None
+    for t in V5:
+        if t <= t_fin - timedelta(hours=1) or t + timedelta(minutes=10) > t_fin:   # le bloc t+5 doit être complet
+            continue
+        av = {k: plateau(x, t, -20, -5) for k, x in (("V", V5), ("n", n5), ("B", B5), ("T", T5))}
+        ap = {k: plateau(x, t, 0, 5) for k, x in (("V", V5), ("n", n5), ("B", B5), ("T", T5))}
+        if av["V"] is None or ap["V"] is None:
+            continue
+        r = lambda k: ap[k] / av[k] if av[k] and ap[k] else None
+        etapes = {"vitesse": ap["V"] - av["V"] >= CHOC_DV,
+                  "compression": bool(r("n") and r("B") and r("n") >= CHOC_RN and r("B") >= CHOC_RB),
+                  "chauffage": r("T") is None or r("T") >= CHOC_RT}          # sans température, étape non testée
+        cand = {"t": t, "dV": ap["V"] - av["V"], "rn": r("n"), "rB": r("B"), "rT": r("T"), "etapes": etapes}
+        if meilleur is None or cand["dV"] > meilleur["dV"]:
+            meilleur = cand
+    V30 = moyenne([v for t, v in V.items() if t > t_fin - timedelta(minutes=30)])
+    delai = min(60.0, max(15.0, 1.4e6 / V30 / 60))
+    choc = None
+    if meilleur:
+        e = meilleur["etapes"]
+        choc = {"detecte": e["vitesse"] and e["compression"] and e["chauffage"],
+                "etapes": e, "instant_L1": iso(meilleur["t"]),
+                "arrivee_estimee": iso(meilleur["t"] + timedelta(minutes=delai)),
+                "saut_V": arrondi(meilleur["dV"], 0), "rapport_n": arrondi(meilleur["rn"], 2),
+                "rapport_B": arrondi(meilleur["rB"], 2), "rapport_T": arrondi(meilleur["rT"], 2)}
+
+    # 2. Type de structure, sur la dernière heure. T_calc = 640·V - 1,5e5 (note FEDOME) ; dans une CME, le plasma
+    #    est bien plus froid. Vérifié sur 258 000 heures (1996-2026) : en vent rapide (V > 550 km/s), T < 0,4·T_calc
+    #    sépare CME et trou coronal (HSS 0,66) ; « T < T_calc » tel quel ne sépare rien (HSS 0,04). Sous 550 km/s,
+    #    T_calc n'a plus de sens (négatif sous 234 km/s) : on prend le critère de Richardson et Cane
+    #    (T < 0,5·T attendue, formule de Lopez 1987).
+    #    Sans signature, on ne conclut pas « trou coronal » : une CME complexe et chaude (mai 2024) passe aussi le
+    #    test à côté ; le critère voit 66 % des heures de CME en vent rapide, 54 % sur tout le vent (Richardson-Cane).
+    h1 = [t for t in stables if t > t_fin - timedelta(hours=1) and T.get(t)]
+    structure = None
+    if len(h1) >= 20:
+        v_, n_, T_, B_ = (moyenne([x[t] for t in h1]) for x in (V, n, T, Bt))
+        beta = (T_ * 4.16e-5 + 5.34) * n_ / B_ ** 2 if B_ else None        # bêta du plasma, formule d'OMNI
+        if v_ > 550:
+            t_ref, seuil, nom = 640 * v_ - 1.5e5, 0.4, "T_calc FEDOME"
+            verdict = "cme" if T_ < seuil * t_ref else "rapide_sans_signature"
+        else:
+            t_ref = ((0.031 * v_ - 5.1) ** 2 * 1e3) if v_ < 500 else (0.51 * v_ - 142) * 1e3
+            seuil, nom = 0.5, "T attendue (Lopez)"
+            verdict = "cme" if T_ < seuil * t_ref else "lent_sans_signature"
+        structure = {"type": verdict, "V": arrondi(v_, 0), "T": arrondi(T_, -3), "T_ref": arrondi(t_ref, -3),
+                     "rapport_T": arrondi(T_ / t_ref, 2), "seuil": seuil, "reference": nom, "beta": arrondi(beta, 2)}
+
+    # 3. Angles du champ sur les 30 dernières minutes (moyenne des composantes GSM)
+    m30 = [t for t in communes if t > t_fin - timedelta(minutes=30)]
+    bx = moyenne([m[t].get("bx_gsm") for t in m30])
+    by = moyenne([m[t]["by_gsm"] for t in m30])
+    bz = moyenne([m[t]["bz_gsm"] for t in m30])
+    angles = None
+    if bx is not None and by is not None and bz is not None:
+        b = math.sqrt(bx * bx + by * by + bz * bz)
+        angles = {"theta_B": arrondi(math.degrees(math.asin(bz / b)), 0) if b else None,     # -90 sud, +90 nord
+                  "phi_B": arrondi(math.degrees(math.atan2(by, bx)), 0),                  # -180 à 180
+                  "horloge": arrondi(math.degrees(math.atan2(by, bz)) % 360, 0)}           # 0 nord, 180 sud
+
+    # 4. Niveau G prévu pour les 3 prochaines heures : V·Bs (mV/m), Bs = composante sud du champ
+    vbs = {t: V[t] * max(0.0, -m[t]["bz_gsm"]) / 1000 for t in communes}
+    heures = [moyenne([x for t, x in vbs.items() if t_fin - timedelta(hours=k + 1) < t <= t_fin - timedelta(hours=k)])
+              for k in range(3)]
+    heures = [h for h in heures if h is not None]
+    g = None
+    if heures:
+        es = max(heures)
+        niveau = sum(es >= s_ for s_ in SEUILS_VBS)
+        g = {"niveau": niveau, "VBs": arrondi(es, 2), "fiabilite": FIABILITE_G[niveau]}
+    return {"choc": choc, "structure": structure, "angles": angles, "g_prevu": g}
+
+
+def lecture_fedome_sure(*args):
+    """Champ ajouté pour l'aperçu : une erreur ici ne doit jamais casser l'analyse L1 dont dépend le site."""
+    try:
+        return lecture_fedome(*args)
+    except Exception as e:                                              # noqa: BLE001 (volontairement large)
+        return {"erreur": str(e)[:200]}
 
 
 # ---------------------------------------------------------------- 2. Kp observé et prévu

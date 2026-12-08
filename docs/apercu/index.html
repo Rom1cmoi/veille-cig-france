@@ -65,8 +65,7 @@ iframe[hidden]{display:none}
     <div class="profil" role="group" aria-label="Je suis">
       <span>Je suis</span>
       <button type="button" data-a="pub" aria-pressed="true">Grand public</button>
-      <button type="button" data-a="pre" aria-pressed="false">Prévisionniste</button>
-      <button type="button" data-a="exp" aria-pressed="false">Exploitant</button>
+      <button type="button" data-a="pro" aria-pressed="false">Professionnel</button>
     </div>
     <div class="etat" aria-live="polite">
       <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
@@ -103,8 +102,8 @@ iframe[hidden]{display:none}
     try { history.replaceState(null, "", "#" + v + (partie ? "/" + partie : "")); } catch (e) {}
   }
   window.montrer = show;
-  var PROFILS = ["pub","pre","exp"], profil = "pub";
-  try { var lu = localStorage.getItem("veille-aud"); if (PROFILS.indexOf(lu) >= 0) profil = lu; } catch (e) {}
+  var PROFILS = ["pub","pro"], profil = "pub";
+  try { var lu = localStorage.getItem("veille-aud"); if (lu === "pre" || lu === "exp") lu = "pro"; if (PROFILS.indexOf(lu) >= 0) profil = lu; } catch (e) {}
   function choisirProfil(a){
     profil = a;
     try { localStorage.setItem("veille-aud", a); } catch (e) {}
