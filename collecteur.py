@@ -557,6 +557,33 @@ def constat_de_secours(clf, maintenant, debut, erreurs):
     return meilleur
 
 
+# ---------------------------------------------------------------- 3 bis. seconde couche (en observation)
+# La prévision L1 ne sait pas ce que Chambon mesure déjà. Par temps calme, la dernière heure mesurée en dit
+# beaucoup sur la suivante. Régression ajustée sur les heures du 6/10 au 15/11/2026, vérifiée sur celles du 16/11
+# au 8/12 (543 h jamais vues) : corrélation 0,47 -> 0,56, erreur type ×1,55 -> ×1,52, P90 tenu 95 % -> 97 %.
+#     log10(corrigé) = 0,056 + 0,303·log10(prévu L1) + 0,565·log10(max dB/dt de la dernière heure à Chambon)
+# Garde-fous : la mesure suit l'orage avec une heure de retard et raterait son début. Donc on ne corrige la médiane
+# que sous 10 nT/min prévus, et le P90 corrigé n'est jamais plus bas que celui du modèle : une alerte ne peut
+# jamais être affaiblie. En observation : calculé et validé à part, rien d'affiché ne change.
+COUCHE2 = (0.056, 0.303, 0.565)
+COUCHE2_SIGMA = 0.186                  # écart type des résidus (dex)
+COUCHE2_MAX = 10.0                     # nT/min : au-delà, la médiane du modèle est gardée telle quelle
+
+
+def seconde_couche(l1, clf):
+    """Prévision corrigée par la dernière heure mesurée à Chambon, ou None si cette mesure manque."""
+    if not l1 or not clf or clf.get("observatoire", "CLF") != "CLF" or (clf.get("retard_min") or 99) > 30:
+        return None
+    prevu, mesure = l1.get("dbdt_med"), clf.get("dbdt_max_1h")
+    if not prevu or not mesure or prevu <= 0 or mesure <= 0:
+        return None
+    a, b, c = COUCHE2
+    corrige = 10 ** (a + b * math.log10(prevu) + c * math.log10(mesure))
+    med = corrige if prevu < COUCHE2_MAX else prevu
+    p90 = max(l1["dbdt_p90"], corrige * 10 ** (Z90 * COUCHE2_SIGMA)) if prevu < COUCHE2_MAX else l1["dbdt_p90"]
+    return {"dbdt_med": arrondi(med, 1), "dbdt_p90": arrondi(p90, 1), "derniere_heure": mesure}
+
+
 # ---------------------------------------------------------------- 4. auto-validation
 def mettre_a_jour_historique(hist, maintenant, l1, clf_h):
     """Une ligne par heure : prévision émise au début de l'heure, puis dB/dt maximal mesuré pendant l'heure."""
@@ -568,6 +595,9 @@ def mettre_a_jour_historique(hist, maintenant, l1, clf_h):
         hist[cle] = {"prevu_med": l1["dbdt_med"], "prevu_p90": l1["dbdt_p90"],
                      "prevu_med_brut": l1.get("dbdt_med_brut"), "observe": None,
                      "emise_min": int((maintenant - heure).total_seconds() // 60)}
+        if l1.get("couche2"):                                               # seconde couche, en observation
+            hist[cle]["prevu_med_2c"] = l1["couche2"]["dbdt_med"]
+            hist[cle]["prevu_p90_2c"] = l1["couche2"]["dbdt_p90"]
     for k, ligne in hist.items():
         debut = date(k)
         if ligne["observe"] is None and clf_h and debut + timedelta(hours=1) <= maintenant:
@@ -720,6 +750,11 @@ def main():
         except Exception as e:
             erreurs.append(f"ap30 : {e}")
 
+    if etat["l1"]:
+        try:
+            etat["l1"]["couche2"] = seconde_couche(etat["l1"], etat["clf"])
+        except Exception as e:                                          # noqa: BLE001 (ne doit rien bloquer)
+            erreurs.append(f"seconde couche : {e}")
     fichier_hist = SORTIE / ("historique_demo.json" if demo else "historique.json")
     hist = json.loads(fichier_hist.read_text()) if fichier_hist.exists() else {}
     for ligne in hist.values():                       # heures prévues avant le calibrage (12/10/2026) : on garde la

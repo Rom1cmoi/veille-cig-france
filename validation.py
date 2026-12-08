@@ -59,7 +59,12 @@ def bilan(hist, retard_max=None):
 
 
 def tout(hist):
-    return {"toutes": bilan(hist), "emises_a_l_heure": bilan(hist, retard_max=15), "rapport": RAPPORT}
+    # seconde couche (en observation) : mêmes heures, prévision corrigée par la dernière heure mesurée
+    h2 = {k: {**v, "prevu_med": v["prevu_med_2c"], "prevu_p90": v["prevu_p90_2c"]}
+          for k, v in hist.items() if v.get("prevu_med_2c")}
+    h1 = {k: hist[k] for k in h2}
+    return {"toutes": bilan(hist), "emises_a_l_heure": bilan(hist, retard_max=15), "rapport": RAPPORT,
+            "seconde_couche": {"modele": bilan(h1), "corrige": bilan(h2)}}
 
 
 if __name__ == "__main__":
