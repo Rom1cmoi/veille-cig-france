@@ -1,37 +1,36 @@
-"""Test réel de la page Soleil de l'aperçu, depuis GitHub : premier affichage du direct, sans aucun clic,
-dans Chromium et Firefox, page seule et page dans le cadre du site. Sortie : journal du workflow."""
-import asyncio
+"""Test réel : le disque du Soleil est-il visible (pas noir) au premier affichage, puis après chaque canal ?
+Mesure la luminosité moyenne de la zone du disque sur une capture. Sortie : journal + diagnostic/disque_*.png."""
+import asyncio, io
+from PIL import Image, ImageStat
 from playwright.async_api import async_playwright
 
-PAGE = "https://rom1cmoi.github.io/veille-cig-france/apercu/soleil.html?v=diag2"
-CADRE = "https://rom1cmoi.github.io/veille-cig-france/apercu/?v=diag2#soleil"
-ETAT = """(()=>{const i=document.getElementById('sun');return {src:(i.currentSrc||i.src||'').slice(0,100),
-  charge:i.complete&&i.naturalWidth>0, cachee:i.hidden, legende:document.getElementById('stamp').textContent}})()"""
+PAGE = "https://rom1cmoi.github.io/veille-cig-france/apercu/soleil.html?v=diag3"
+ETAT = """(()=>{const i=document.getElementById('sun'),c=document.getElementById('anim'),cs=getComputedStyle(i);
+ return {src:(i.currentSrc||i.src||'').slice(-40),charge:i.complete&&i.naturalWidth>0,taille:i.naturalWidth,
+ img_display:cs.display,img_hidden:i.hidden,img_opacite:cs.opacity,canevas_hidden:c?c.hidden:null,mode:typeof mode!=='undefined'?mode:null,
+ legende:document.getElementById('stamp').textContent.slice(0,90)}})()"""
 
 
-async def essai(p, nav, adresse, nom):
-    b = await getattr(p, nav).launch()
-    pg = await (await b.new_context(viewport={"width": 1280, "height": 900})).new_page()
-    ev = []
-    pg.on("requestfailed", lambda r: ev.append(f"ÉCHEC {r.url[:100]} {r.failure}") if "sdo" in r.url or "lasco" in r.url else None)
-    pg.on("response", lambda r: ev.append(f"{r.status} {r.url[:100]}") if ("sdo.gsfc" in r.url or "/images/animations/" in r.url) else None)
-    pg.on("pageerror", lambda e: ev.append("ERREUR " + str(e)[:200]))
-    await pg.goto(adresse, wait_until="load")
-    for t in (2, 6, 12):
-        await pg.wait_for_timeout(2000 if t == 2 else 4000 if t == 6 else 6000)
-        cadre = next((f for f in pg.frames if "soleil.html" in f.url), pg.main_frame)
-        try:
-            print(f"{nav:8s} {nom:6s} t={t:2d}s :", await cadre.evaluate(ETAT))
-        except Exception as e:
-            print(f"{nav:8s} {nom:6s} t={t:2d}s : lecture impossible {e}")
-    print(f"{nav:8s} {nom:6s} requêtes :", ev[:8])
-    await b.close()
+async def lum(pg, nom):
+    el = await pg.query_selector("#disk")
+    png = await el.screenshot()
+    im = Image.open(io.BytesIO(png)).convert("L")
+    w, h = im.size
+    centre = im.crop((w // 4, h // 4, 3 * w // 4, 3 * h // 4))
+    Image.open(io.BytesIO(png)).save(f"diagnostic/disque_{nom}.png")
+    return round(ImageStat.Stat(centre).mean[0], 1)
 
 
 async def main():
     async with async_playwright() as p:
-        for nav in ("chromium", "firefox"):
-            for adresse, nom in ((PAGE, "page"), (CADRE, "cadre")):
-                await essai(p, nav, adresse, nom)
+        b = await p.chromium.launch()
+        pg = await (await b.new_context(viewport={"width": 1600, "height": 1000})).new_page()
+        await pg.goto(PAGE, wait_until="load")
+        await pg.wait_for_timeout(6000)
+        print("PREMIER", await pg.evaluate(ETAT), "luminosité centre :", await lum(pg, "premier"))
+        for c in ["94", "193", "304", "C3"]:
+            await pg.click(f'#ch button[data-c="{c}"]'); await pg.wait_for_timeout(5000)
+            print("CANAL", c, await pg.evaluate(ETAT), "luminosité centre :", await lum(pg, c))
+        await b.close()
 
 asyncio.run(main())
