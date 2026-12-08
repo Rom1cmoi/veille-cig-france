@@ -13,6 +13,7 @@ on:
       - "diagnostic/catalogues.py"
       - "diagnostic/sources_l1.py"
       - "diagnostic/images_soleil.py"
+      - "diagnostic/test_soleil_reel.py"
       - ".github/workflows/diagnostic.yml"
   workflow_dispatch:
 
@@ -27,7 +28,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python diagnostic/images_soleil.py
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python diagnostic/test_soleil_reel.py
       - name: Enregistrement
         run: |
           git config user.name "veille-cig-robot"
