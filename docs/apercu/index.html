@@ -84,6 +84,9 @@ iframe[hidden]{display:none}
 </main>
 <script>
 (function(){
+  // Version des pages : à changer à chaque mise en ligne, pour que le navigateur ne garde pas une ancienne page
+  // en mémoire (GitHub Pages autorise 10 min de cache, et F5 ne recharge pas toujours les pages intégrées).
+  var VERSION = "20261208-1830";
   var views = ["soleil","telecom","cig","glossaire"];
   // adresse « #page » ou « #page/partie » (ex. #cig/previsions) : la partie est transmise à la page
   function show(adresse){
@@ -93,7 +96,7 @@ iframe[hidden]{display:none}
       var f = document.getElementById("f-" + k), b = document.getElementById("t-" + k);
       var on = k === v;
       if (on) {
-        if (!f.src) f.src = f.getAttribute("data-src") + (partie ? "#" + partie : "");
+        if (!f.src) f.src = f.getAttribute("data-src") + "?v=" + VERSION + (partie ? "#" + partie : "");
         else if (partie) { try { f.contentWindow.location.hash = partie; } catch (e) {} }
       }
       f.hidden = !on;
