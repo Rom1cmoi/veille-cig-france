@@ -162,7 +162,7 @@ button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blu
   <div id="alfl" style="margin-top:14px"></div>
 </section>
 </div>
-<div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"><canvas id="anim" hidden aria-label="Animation des images du Soleil"></canvas></div>
+<div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="imgErreur()"><canvas id="anim" hidden aria-label="Animation des images du Soleil"></canvas></div>
     <div class="pills mode" id="mode">
       <button data-m="live" class="on">Direct</button>
       <button data-m="h72">Animation</button>
@@ -293,8 +293,6 @@ function live(){
   if(c.d)return liveL(c,key);
   const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${c.f}.jpg`,base=c.s+" · "+c.n+" · image renouvelée toutes les 15 min";
   $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base+" · chargée à "+hhmm(Date.now())+" UTC");
-  fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{const lm=r.headers.get("last-modified");
-    if(lm&&mode==="live"&&ch===key)stamp(base+" · mise en ligne à "+hhmm(Date.parse(lm))+" UTC, "+ago(Date.parse(lm)))}).catch(()=>{});
 }
 // Lecteur d'images (aperçu).
 // LASCO : liste officielle des images de la NOAA (products/animations/lasco-c2|c3.json, environ 24 h, une image
@@ -315,6 +313,10 @@ function liveL(c,key){
   }).catch(()=>{if(mode!=="live"||ch!==key)return;
     $("#sun").src=hv(new Date(),c,900);stamp("SOHO / LASCO "+c.d.toUpperCase()+" · Helioviewer, image disponible la plus proche (liste NOAA indisponible)")});
 }
+// Image en direct manquante (la source la remplace toutes les 15 min, une requête peut tomber pendant la mise à
+// jour) : on le dit et on réessaie dans 30 s au lieu d'attendre le rafraîchissement suivant (5 min).
+function imgErreur(){if(mode!=="live")return;stamp("Image momentanément indisponible chez la source, nouvel essai dans 30 s…");
+  clearTimeout(imgErreur.t);imgErreur.t=setTimeout(()=>{if(mode==="live")live()},3e4)}
 let lecture=null;
 function stop(){if(lecture){cancelAnimationFrame(lecture);lecture=null}$("#play").textContent="▶ Lecture"}
 function loadH72(){
