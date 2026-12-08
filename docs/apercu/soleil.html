@@ -117,14 +117,14 @@ a{color:var(--blue)}
 .pills button+button{border-left:1px solid var(--line)}
 #ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
 #ch button+button{border-left:0}
+#ch button:last-child:nth-child(odd){grid-column:1/-1}
 button{border-radius:6px;transition:none}
 button:hover{transform:none;background:#F6F1E6}
 button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blue)}
 .info{border-radius:6px}.disk.sq{border-radius:6px}
 [hidden]{display:none!important}
-#meas{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-#meas .card{border:0;border-radius:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line);padding:16px 18px}
-#meas .card[data-l]{border-left:0}
+#meas{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#meas .card{padding:16px 18px}
 #scl{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:640px){#scl{grid-template-columns:1fr}}
 .val{font-variant-numeric:tabular-nums}
