@@ -10834,7 +10834,7 @@
 "prevu_med": 1.2,
 "prevu_p90": 2.9,
 "prevu_med_brut": 2.4,
-"observe": null,
+"observe": 1.4,
 "emise_min": 0
 },
 "2026-12-09T02:00:00Z": {
