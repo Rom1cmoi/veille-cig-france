@@ -564,14 +564,15 @@ function loadAl(){
   }).catch(()=>["R","S","G"].forEach(k=>drop("scl","s-"+k)));
   J("/json/solar_probabilities.json").then(d=>{
     // Risque d'éruption : tableau classe x jour, avec ce que chaque classe fait sur Terre (échelle R de la NOAA).
-    const r=d[d.length-1];if(!r)throw 0;
-    const g=(p,i)=>{const v=parseFloat(r[p+"_class_"+i+"_day"]);return isFinite(v)?v:null},t0=Date.parse(r.date+"T00:00:00Z");
+    // la prévision la plus récente (la date peut contenir l'heure : on n'en garde que le jour)
+    const jour=x=>String(x.date||"").slice(0,10), r=[...d].sort((a,b)=>jour(a)<jour(b)?-1:1).pop();if(!r)throw 0;
+    const g=(p,i)=>{const v=parseFloat(r[p+"_class_"+i+"_day"]);return isFinite(v)?v:null},t0=Date.parse(jour(r)+"T00:00:00Z");
     const lb=i=>isFinite(t0)?new Date(t0+(i-1)*864e5).toISOString().slice(8,10)+"/"+new Date(t0+(i-1)*864e5).toISOString().slice(5,7):"jour "+i;
     const cl=[["c","C","fréquente, sans effet notable"],["m","M","coupure de la radio HF côté jour, quelques minutes (R1-R2)"],["x","X","coupure de la radio HF étendue côté jour, jusqu’à une heure ou plus (R3 et plus)"]];
     const ligne=([p,L,eff])=>{const v=[1,2,3].map(i=>g(p,i));if(v.every(x=>x===null))return"";
       return `<tr data-lv="${p}"><th>Classe ${L}<small>${eff}</small></th>`+v.map(x=>`<td>${x===null?"—":`<b>${x} %</b><s><i style="width:${Math.min(100,x)}%"></i></s>`}</td>`).join("")+`</tr>`};
     const corps=cl.map(ligne).join("");if(!corps)throw 0;
-    put("prv","p-fl",2,`<div class="scroll"><table class="tb prob"><tr><th>Classe d’éruption</th>${[1,2,3].map(i=>`<th>${i===1?"Aujourd’hui":i===2?"Demain":"Après-demain"}<small>${lb(i)}</small></th>`).join("")}</tr>${corps}</table></div><span class="meta">NOAA SWPC · prévision émise le ${r.date}</span>`)}).catch(()=>drop("prv","p-fl"));
+    put("prv","p-fl",2,`<div class="scroll"><table class="tb prob"><tr><th>Classe d’éruption</th>${[1,2,3].map(i=>`<th>${i===1?"Aujourd’hui":i===2?"Demain":"Après-demain"}<small>${lb(i)}</small></th>`).join("")}</tr>${corps}</table></div><span class="meta">NOAA SWPC · prévision du ${isFinite(t0)?lb(1)+"/"+jour(r).slice(0,4):jour(r)}</span>`)}).catch(()=>drop("prv","p-fl"));
 }
 
 function loadPart(){

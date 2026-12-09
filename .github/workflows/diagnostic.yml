@@ -29,6 +29,7 @@ jobs:
         with:
           ref: main
       - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python diagnostic/images_soleil.py
       - run: python diagnostic/test_soleil_reel.py
       - name: Enregistrement
         run: |
