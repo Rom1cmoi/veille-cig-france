@@ -4,7 +4,7 @@ import asyncio, io
 from PIL import Image, ImageStat
 from playwright.async_api import async_playwright
 
-PAGE = "https://rom1cmoi.github.io/veille-cig-france/apercu/soleil.html?v=diag3"
+PAGE = "https://rom1cmoi.github.io/veille-cig-france/soleil.html?v=diag4"
 ETAT = """(()=>{const i=document.getElementById('sun'),c=document.getElementById('anim'),cs=getComputedStyle(i);
  return {src:(i.currentSrc||i.src||'').slice(-40),charge:i.complete&&i.naturalWidth>0,taille:i.naturalWidth,
  img_display:cs.display,img_hidden:i.hidden,img_opacite:cs.opacity,canevas_hidden:c?c.hidden:null,mode:typeof mode!=='undefined'?mode:null,

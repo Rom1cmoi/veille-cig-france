@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><link rel="stylesheet" href="commun.css"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Badges modes d'acquisition de données */
 .mode-pill {
   display: inline-flex;
@@ -25,10 +25,10 @@
 .mode-estimation { color: #C98612; background: rgba(201, 134, 18, 0.12); border-color: rgba(201, 134, 18, 0.35); }
 .mode-saisie { color: #7E35C6; background: rgba(126, 53, 198, 0.12); border-color: rgba(126, 53, 198, 0.35); }
 </style></head><body>
-<title>Veille SWx Télécoms</title>
+<title>Télécoms · Météo de l’espace jusqu’au sol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout : console opérationnelle — bandeau d'état NOAA, onglets, carte à gauche + panneau client/alertes à droite */
 :root{
@@ -182,24 +182,25 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
   <div class="brand">
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="var(--accent)"/><g stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M13 1v3M13 22v3M1 13h3M22 13h3M4.5 4.5l2 2M19.5 19.5l2 2M4.5 21.5l2-2M19.5 6.5l2-2"/></g><path d="M8 37c4-10 10-15 30-17" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M14 38c4-7 9-10 24-12" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
     <div>
-      <h1>Veille SWx Télécoms</h1>
+      <h1>Les télécoms, <span>en ce moment</span></h1>
       <p>Effets de la météo de l'espace sur les liaisons HF, SATCOM et GNSS</p>
     </div>
   </div>
-  <div class="scales" id="scales" aria-label="Échelles NOAA actuelles"></div>
   <div class="status"><span class="chip"><span class="dot" id="srcdot"></span><span id="srctxt">Chargement…</span></span><button class="btn" id="btnLive" type="button">Revenir au direct</button></div>
 </header>
 
-<nav class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-tab="carte" id="tab-carte">Carte &amp; alertes</button>
-  <button role="tab" aria-selected="false" data-tab="prevision" id="tab-prevision">Prévision</button>
+<nav class="tabs parties" role="tablist" aria-label="Parties de la page">
+  <button role="tab" aria-selected="true" data-tab="carte" id="tab-carte">Maintenant</button>
+  <button role="tab" aria-selected="false" data-tab="exigences" id="tab-exigences">Comprendre</button>
+  <button role="tab" aria-selected="false" data-tab="prevision" id="tab-prevision">Prévisions</button>
   <button role="tab" aria-selected="false" data-tab="historique" id="tab-historique">Historique</button>
-  <button role="tab" aria-selected="false" data-tab="exigences" id="tab-exigences">Exigences &amp; sources</button>
 </nav>
 
 <!-- ============ CARTE ============ -->
 <section id="pane-carte" role="tabpanel">
+<div class="scales bande" id="scales" aria-label="Échelles NOAA actuelles"></div>
 <div class="mapgrid">
+  <div class="gauche">
   <div class="panel" style="min-width:0">
     <div class="toolbar">
       <div class="field"><span>Vue</span>
@@ -243,14 +244,19 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
         <input type="range" id="rngEvt" min="-20" max="240" step="1" value="0" aria-label="Minutes depuis le pic de l'éruption"></div>
       <p class="note">Rejeu d'événement : profil de flux X modélisé à partir de la classe au pic (montée ≈ 10 min, décroissance calée sur l'horloge de récupération D-RAP). Ce n'est pas la courbe GOES archivée.</p>
     </div>
-    <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Valeurs tabulaires D-RAP (5° lat × 15° lon, fréquence 1 dB en MHz)</summary>
+    <details style="margin-top:12px" data-aud="pro"><summary class="small" style="cursor:pointer">Valeurs tabulaires D-RAP (5° lat × 15° lon, fréquence 1 dB en MHz)</summary>
       <div class="tablewrap" style="margin-top:8px;max-height:340px"><table class="drap" id="drapTable"></table></div>
     </details>
   </div>
 
+    <section class="panel" aria-labelledby="hAlerts">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><h3 id="hAlerts">Alertes au site</h3><span class="mono small muted" id="alertWhen"></span></div>
+      <div class="alerts" id="alerts"></div>
+    </section>
+  </div>
   <aside class="side">
     <details class="sec" open>
-      <summary><h3>Profil client</h3><span class="label" id="cliSum"></span></summary>
+      <summary><h3>Ma liaison</h3><span class="label" id="cliSum"></span></summary>
       <div class="body">
         <label class="field"><span>Type d'utilisateur</span>
           <select id="selProfile">
@@ -284,12 +290,8 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </div>
     </details>
 
-    <section class="panel" aria-labelledby="hAlerts">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><h3 id="hAlerts">Alertes au site</h3><span class="mono small muted" id="alertWhen"></span></div>
-      <div class="alerts" id="alerts"></div>
-    </section>
 
-    <details class="sec" open>
+    <details class="sec" open data-aud="pro">
       <summary><h3>Conditions spatiales</h3><span class="label" id="modeLbl"></span></summary>
       <div class="body">
         <p class="note">Modifier un curseur passe en mode scénario.</p>
@@ -304,7 +306,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </div>
     </details>
 
-    <details class="sec">
+    <details class="sec" data-aud="pro">
       <summary><h3>Avis ICAO (format Annexe 3)</h3><span class="label">exemple</span></summary>
       <div class="body">
         <pre class="adv" id="adv"></pre>
@@ -351,6 +353,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </div>
     </div>
   </div>
+<p class="renvoi">D'où ça vient : <a href="./#soleil/previsions" target="_top">Soleil › Prévisions</a>Même orage, autre effet : <a href="./#cig/previsions" target="_top">Réseau électrique › Prévisions</a></p>
 </section>
 
 <!-- ============ HISTORIQUE ============ -->
@@ -579,6 +582,7 @@ table.drap th{font-size:.66rem;padding:3px 4px;text-align:right}
       </ul>
     </div>
   </div>
+<p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p>
 </section>
 
 <footer class="foot">
@@ -1429,4 +1433,19 @@ header.top{border-bottom:0}
 .scale b{font-size:1.3rem}
 nav.tabs button{font-weight:500}
 </style>
+<style>/* habillage commun aux trois pages */
+:root:not([data-aucun]){color-scheme:light;--bg:#FBF7EF;--surface:#FFFFFF;--surface-2:#FBF7EF;--ink:#1D2630;--muted:#6B7280;--line:#EDE3CC;--accent:#2563EB;--accent-ink:#FFFFFF;--accent-soft:#E6EEFD;--ocean:#DCE6EF;--land:#FFFFFF;--border:#B8AE9C;--grid:rgba(29,38,48,.10);--ok:#16A34A;--mod:#D97706;--sev:#DC2626;--ext:#7E35C6;--info:#2563EB;--f-display:Inter,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif;--f-mono:ui-monospace,Menlo,Consolas,monospace;--r:6px}
+.brand h1{font-size:2rem;letter-spacing:-.02em;font-weight:700!important}
+.brand h1 span{color:var(--accent)}
+.chip,.pill,.mode-pill{border-radius:4px}
+.alert{grid-template-columns:3px minmax(0,1fr)}
+.wrap{max-width:1180px;padding-inline:20px}
+/* les échelles R, S, G deviennent la bande « Maintenant », comme les mesures de la page Soleil */
+#scales.bande{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 16px}
+#scales.bande .scale{border:0;border-radius:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line);padding:14px 18px;min-width:0;grid-template-columns:auto minmax(0,1fr);gap:0 12px}
+#scales.bande .scale b{font-size:2rem!important;font-weight:700!important}
+.gauche{display:flex;flex-direction:column;gap:16px;min-width:0}
+.gauche .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:start}
+</style>
+<script src="commun.js"></script>
 </body></html>

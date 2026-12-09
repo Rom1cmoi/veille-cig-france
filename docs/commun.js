@@ -1,4 +1,4 @@
-/* Menu des quatre parties, commun aux trois pages (aperçu).
+/* Menu des quatre parties, commun aux trois pages.
 
    Une page déclare ses parties avec des blocs <div data-partie="maintenant|previsions|historique|comprendre">
    et un menu <nav class="parties"> contenant des boutons data-p du même nom. Ce script affiche la partie

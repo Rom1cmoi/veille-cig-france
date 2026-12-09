@@ -2,22 +2,28 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+
+<link rel="stylesheet" href="commun.css">
+<script>function hUP(d){d=new Date(d);return d.toISOString().slice(11,16)+" UTC ("+d.toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"}).replace(":"," h ").replace(" h 00"," h")+" à Paris)"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>État du Soleil</title>
+<title>Soleil · Météo de l’espace jusqu’au sol</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#FBF7EF;--card:#fff;--ink:#1D2630;--mut:#6B7280;--line:#EDE3CC;--sun:#F59E0B;--blue:#2563EB;--green:#16A34A;--red:#DC2626;--r:18px}
+:root{--bg:#FBF7EF;--card:#fff;--ink:#1D2630;--mut:#6B7280;--line:#EDE3CC;--sun:#F59E0B;--blue:#2563EB;--green:#16A34A;--red:#DC2626;--r:6px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
 .w{max-width:1180px;margin:0 auto;padding:32px 20px 70px}
 h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.04;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
 h1 span{color:var(--sun)}
-h2{font-size:1.35rem;margin:56px 0 16px;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:56px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 16px;max-width:75ch;font-size:.92rem}
 .lead{color:var(--mut);max-width:48ch;margin:0 0 22px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 .disk{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 8px #fff,0 0 90px rgba(245,158,11,.55)}
 .disk img{width:100%;height:100%;object-fit:cover;display:block}
+.disk.sq{border-radius:18px}
+#aceimg{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;background:#fff}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:8px 16px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);transition:transform .15s}
 button:hover{transform:translateY(-1px)}
@@ -26,9 +32,12 @@ button.on{background:var(--sun);color:#1D2630;box-shadow:none}
 .ctl{display:flex;align-items:center;gap:12px;margin-top:6px}
 .ctl input{flex:1;accent-color:var(--blue)}
 .stamp{font-size:.85rem;color:var(--mut);margin-top:8px;min-height:1.4em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.info{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:.9rem}
+.info p{margin:5px 0}
+.info .src{color:var(--mut);font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-.card small{color:var(--mut);display:block;font-weight:500}
+.card small{color:var(--mut);display:block;font-weight:600}
 .card[data-l]{border-left:5px solid var(--line)}
 .card[data-l=ok]{border-left-color:var(--green)}
 .card[data-l=warn]{border-left-color:var(--sun)}
@@ -39,8 +48,12 @@ button.on{background:var(--sun);color:#1D2630;box-shadow:none}
 .bdg.ok{background:#DCFCE7;color:#166534}
 .bdg.warn{background:#FEF3C7;color:#92400E}
 .bdg.bad{background:#FEE2E2;color:#991B1B}
-.meta{display:block;font-size:.78rem;color:var(--mut);margin-top:8px}
+.ex{font-size:.85rem;margin:10px 0 0}
+.th{display:block;font-size:.75rem;color:var(--mut);margin-top:6px}
+.meta{display:block;font-size:.76rem;color:var(--mut);margin-top:8px}
 .meta.old{color:#B45309}
+#bilan{margin-bottom:14px;font-size:1rem}
+#bilan b{font-weight:700}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 svg{width:100%;height:auto;display:block}
 .lgd{display:flex;flex-wrap:wrap;margin-top:2px}
@@ -52,174 +65,361 @@ svg{width:100%;height:auto;display:block}
 .list li{padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
 .list li:first-child{border-top:0}
 .list time{color:var(--mut);font-size:.8rem;display:block}
-.list b{display:inline;font-size:1rem}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-td,th{padding:9px 8px 9px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:10px 10px 10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:.78rem;color:var(--mut);font-weight:600;border-top:0}
-.k td:nth-child(2){text-align:right;font-weight:600;white-space:nowrap}
-.k td:nth-child(3){color:var(--mut);font-size:.8rem;text-align:right}
 .scroll{overflow-x:auto}
-.src{font-size:.82rem;min-width:760px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tb{min-width:720px}
+.chain td:first-child{white-space:nowrap;font-weight:600;padding-right:18px}
 p.n{color:var(--mut);font-size:.85rem;margin:10px 0 0}
+a{color:var(--blue)}
+.card[data-l=nt]{border-left-color:#D1D5DB}
+.bdg.nt{background:#F3F4F6;color:#4B5563}
+#m-xr[data-l=warn],#f-m[data-l=warn]{background:#FFEDD5;border-color:#F97316;border-left-width:10px}
+#m-xr[data-l=bad],#f-x[data-l=bad]{background:#FEE2E2;border-color:#DC2626;border-left-width:10px}
+#m-xr[data-l=warn] .val,#f-m[data-l=warn] .val{color:#C2410C}
+#m-xr[data-l=bad] .val,#f-x[data-l=bad] .val{color:#B91C1C}
+#f-m[data-l=warn] .bdg,#m-xr[data-l=warn] .bdg{background:#F97316;color:#fff}
+#f-x[data-l=bad] .bdg,#m-xr[data-l=bad] .bdg{background:#DC2626;color:#fff}
+#f-abc .val{color:#6B7280}
+#g-f107{grid-column:1/-1}
+[data-lv]{--lc:#9CA3AF}
+[data-lv=c]{--lc:#16A34A}
+[data-lv="1"]{--lc:#EAB308}
+[data-lv="2"]{--lc:#F97316}
+[data-lv="3"]{--lc:#DC2626}
+[data-lv="4"]{--lc:#991B1B}
+[data-lv="5"]{--lc:#6D28D9}
+[data-lv=m]{--lc:#F97316}
+[data-lv=x]{--lc:#DC2626}
+.lvc{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--lc);color:#fff;margin:0 6px 6px 0}
+.lvc[data-lv="1"]{color:#422006}
+.lvl{margin:0 0 14px}
+.fl{display:inline-block;min-width:4em;text-align:center;font-weight:700;padding:2px 10px;border-radius:8px;background:#F3F4F6;color:#6B7280;margin-right:8px}
+.fl[data-lv=m],.fl[data-lv=x]{background:var(--lc);color:#fff}
+.list li[data-lv]{border-left:5px solid var(--lc);padding-left:12px}
+.list li[data-lv=m],.list li[data-lv=x],.list li[data-lv="2"],.list li[data-lv="3"],.list li[data-lv="4"],.list li[data-lv="5"]{background:color-mix(in srgb,var(--lc) 10%,#fff)}
+.list li[data-lv=m],.list li[data-lv=x]{border-left-width:8px}
+#scl .card{border-left:6px solid var(--lc)}
+#scl .card[data-lv="2"],#scl .card[data-lv="3"],#scl .card[data-lv="4"],#scl .card[data-lv="5"]{background:color-mix(in srgb,var(--lc) 10%,#fff)}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 4px 8px}
+.seg i{display:block;height:10px;border-radius:5px;background:#E5E7EB}
+.seg i.on{background:var(--lc)}
+.seg i.mx{outline:2px solid var(--lc);outline-offset:2px}
+.pb{display:flex;align-items:center;gap:10px;font-size:.85rem;margin:6px 0}
+.pb b{width:5.2em;font-weight:600}
+.pb s{flex:1;height:10px;background:#E5E7EB;border-radius:5px;overflow:hidden;text-decoration:none;display:block}
+.pb s i{display:block;height:100%;background:var(--lc)}
+.pb em{width:3em;text-align:right;font-style:normal;font-weight:600}
+/* habillage commun aux trois pages */
+.pills{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 0 14px;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.pills button{border-radius:0;box-shadow:none;padding:8px 11px;font-size:.88rem}
+.pills button+button{border-left:1px solid var(--line)}
+#ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+#ch button+button{border-left:0}
+#ch button:last-child:nth-child(odd){grid-column:1/-1}
+button{border-radius:6px;transition:none}
+button:hover{transform:none;background:#F6F1E6}
+button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blue)}
+.info{border-radius:6px}.disk.sq{border-radius:6px}
+[hidden]{display:none!important}
+#meas{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#meas .card{padding:16px 18px}
+#scl{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){#scl{grid-template-columns:1fr}}
+.val{font-variant-numeric:tabular-nums}
+.two>.card>small:first-child,#cy>.card>small:first-child{margin:-18px -20px 14px;padding:10px 20px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+.hero{display:block}.hero .lead{margin:0;max-width:70ch}
+[data-partie] h2{margin:36px 0 6px}
+[data-partie]>section:first-child h2,.mt-g>section:first-child h2,[data-partie]>h2:first-child{margin-top:0}
+.mt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:32px;align-items:start}
+.mt-d .disk{max-width:380px;margin:0 auto 18px}
+@media(max-width:860px){.mt{grid-template-columns:1fr}.mt-d{order:-1}.mt-d .disk{max-width:220px}}
+#cmes table{min-width:640px}
+.prob{min-width:520px}.prob th small{display:block;font-weight:400;color:var(--mut);font-size:.8rem;margin-top:2px}
+.prob td b{display:block;font-variant-numeric:tabular-nums}.prob td s{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:4px;text-decoration:none}
+.prob td s i{display:block;height:100%;border-radius:3px;background:var(--sun)}
+.prob tr[data-lv=c] td s i{background:#9CA3AF}.prob tr[data-lv=x] td s i{background:var(--red)}
+.disk canvas{width:100%;height:100%;display:block}
+#play:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
 <div class="w">
-
-<section class="hero">
-  <div>
-    <h1>Le Soleil,<br><span>en direct</span></h1>
-    <p class="lead">Image réelle du Soleil prise par le satellite SDO de la NASA, avec les mesures du jour : éruptions, vent solaire, alertes et cycle d’activité.</p>
+<section class="hero"><h1>Le Soleil,<br><span>vu depuis la Terre</span></h1><p class="lead">Images réelles des satellites SDO et SOHO, et mesures du vent solaire et du champ magnétique juste avant qu’ils n’atteignent la Terre.</p></section>
+<nav class="parties" aria-label="Parties de la page"><button type="button" data-p="maintenant">Maintenant</button><button type="button" data-p="comprendre">Comprendre</button><button type="button" data-p="previsions">Prévisions</button><button type="button" data-p="historique">Historique</button></nav>
+<div data-partie="maintenant">
+<div class="card" id="bilan" hidden></div>
+<div class="mt">
+<div class="mt-g">
+<section id="s-meas" hidden>
+  <h2>Mesures actuelles</h2>
+  <p class="sub">Vert : nominal. Orange : élevé. Rouge : inhabituel. Heures en UTC.</p>
+  <div class="grid" id="meas"></div>
+  <p class="n" id="upd"></p>
+</section>
+<section id="s-al" hidden>
+  <h2>Échelles NOAA et alertes</h2>
+  <p class="sub">Les trois échelles NOAA ci-dessous (R pour les coupures radio, S pour les radiations, G pour les orages magnétiques) utilisent les mêmes six niveaux nommés que le bulletin OFRAME :</p>
+  <div class="lvl"><span class="lvc" data-lv="c">Calme</span><span class="lvc" data-lv="1">Mineure</span><span class="lvc" data-lv="2">Modérée</span><span class="lvc" data-lv="3">Forte</span><span class="lvc" data-lv="4">Sévère</span><span class="lvc" data-lv="5">Extrême</span></div>
+  <div class="grid" id="scl"></div>
+  <div id="alfl" style="margin-top:14px"></div>
+</section>
+</div>
+<div class="mt-d"><div class="disk" id="disk"><img id="sun" alt="Soleil" onerror="imgErreur()"><canvas id="anim" hidden aria-label="Animation des images du Soleil"></canvas></div>
     <div class="pills mode" id="mode">
-      <button data-m="live" class="on">Direct</button>
-      <button data-m="h24">Dernières 24 h</button>
+      <button data-m="live" class="on">Aperçu</button>
+      <button data-m="h72">Animation</button>
     </div>
     <div class="pills" id="ch"></div>
     <div class="ctl" id="ctl" hidden>
       <button id="play">▶ Lecture</button>
-      <input id="sl" type="range" min="0" max="24" value="24">
+      <input id="sl" type="range" min="0" max="36" value="36">
     </div>
     <div class="stamp" id="stamp"></div>
+    <div class="info" id="info"></div>
+</div>
+</div>
+</div>
+<div data-partie="previsions" hidden>
+<section><h2>CME en route vers la Terre</h2>
+<div class="card scroll" id="cmes"><p class="n" style="margin:0">Chargement…</p></div>
+<p class="n">Arrivées estimées par les simulations WSA-ENLIL de la NASA (base DONKI), relevées toutes les 5 minutes par le collecteur du site.</p>
+</section>
+<section id="s-prv" hidden><h2>Risque d’éruption sur 3 jours</h2>
+<p class="sub">Chance qu’au moins une éruption de la classe indiquée se produise dans la journée (jour UTC), selon les prévisionnistes de la NOAA. 20 % veut dire : dans une situation comme celle-ci, environ 1 jour sur 5 connaît au moins une éruption de cette classe.</p>
+<div id="prv"></div></section>
+<p class="renvoi">Ce que ça change sur Terre : <a href="./#telecom/previsions" target="_top">Télécoms › Prévisions</a><a href="./#cig/previsions" target="_top">Réseau électrique › Prévisions</a></p>
+</div>
+<div data-partie="historique" hidden>
+<section id="s-fl" hidden>
+  <h2>Éruptions des 7 derniers jours</h2>
+  <p class="sub">Une éruption est un flash de rayons X, classé A, B, C, M ou X : chaque lettre est dix fois plus forte que la précédente. Les classes A, B et C (gris) sont banales. Les classes M (orange) et X (rouge) sont celles qui comptent : elles peuvent couper les radiocommunications HF du côté jour. Source : NOAA SWPC, satellites GOES.</p>
+  <div class="grid" id="flc"></div>
+  <div class="two" id="flh" style="margin-top:14px"></div>
+</section>
+<section id="s-ev" hidden>
+  <h2>Évolution récente</h2>
+  <p class="sub">Pour voir si l’activité monte ou retombe. Les heures sont en UTC (Paris = UTC+1 en hiver).</p>
+  <div class="two" id="c24">
+    <div class="card" id="ace" style="order:9;grid-column:1/-1" hidden>
+      <small>Vent solaire et champ magnétique au point L1, satellite ACE</small>
+      <p class="ex">Champ magnétique Bz, densité et vitesse sur une période plus longue, mesurés par ACE : l’ancien satellite de référence, aujourd’hui en secours. Les cartes « Maintenant » viennent de SOLAR-1, le satellite principal de la NOAA : les deux peuvent différer de quelques dizaines de km/s. L1 est un point à 1,5 million de km de la Terre, face au Soleil : ce qui y passe arrive chez nous 30 à 60 minutes plus tard.</p>
+      <div class="pills" id="aceb" style="margin:10px 0 0">
+        <button data-a="6-hour">6 h</button><button data-a="24-hour">24 h</button><button data-a="3-day" class="on">3 jours</button><button data-a="7-day">7 jours</button>
+      </div>
+      <img id="aceimg" alt="Tracé ACE : champ magnétique, vitesse, densité et température du vent solaire">
+      <span class="meta" id="acem"></span>
+    </div>
   </div>
-  <div class="disk"><img id="sun" alt="Soleil" onerror="stamp('Image indisponible pour le moment.')"></div>
 </section>
-
-<section id="s-meas" hidden>
-  <h2>Mesures actuelles</h2>
-  <div class="grid" id="meas"></div>
-  <p class="n" id="upd"></p>
-</section>
-
-<section id="s-leg">
-  <h2>Légende des couleurs</h2>
-  <div class="card scroll">
-    <table class="src" style="min-width:640px">
-      <tr><th>Mesure</th><th><span class="dot" style="background:var(--green)"></span>Nominal</th><th><span class="dot" style="background:var(--sun)"></span>Élevé</th><th><span class="dot" style="background:var(--red)"></span>Inhabituel</th><th>Référence du seuil</th></tr>
-      <tr><td>Rayons X (classe)</td><td>&lt; M1</td><td>M1 à &lt; X1</td><td>≥ X1</td><td>Échelle NOAA des perturbations radio (R1 = M1, R3 = X1)</td></tr>
-      <tr><td>Vitesse du vent solaire</td><td>&lt; 500 km/s</td><td>500 à 699 km/s</td><td>≥ 700 km/s</td><td>Repère indicatif (non officiel) : vent lent ≈ 400, rapide ≈ 700 km/s</td></tr>
-      <tr><td>Densité du vent</td><td>&lt; 10 p/cm³</td><td>10 à 19 p/cm³</td><td>≥ 20 p/cm³</td><td>Repère indicatif (non officiel)</td></tr>
-      <tr><td>Champ magnétique Bz</td><td>&gt; −5 nT</td><td>−5 à −10 nT</td><td>≤ −10 nT</td><td>Repère indicatif (non officiel) : Bz négatif prolongé favorable aux orages</td></tr>
-      <tr><td>Taches solaires, F10.7</td><td>Faible : &lt; 1/3</td><td>Modéré : 1/3 à 2/3</td><td>Fort : &gt; 2/3</td><td>Position de la valeur dans la plage mensuelle observée depuis déc. 2008 (calcul sur les données affichées)</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="s-24" hidden>
-  <h2>Dernières 24 heures</h2>
-  <div class="two" id="c24"></div>
-</section>
-
 <section id="s-cy" hidden>
   <h2>Cycle solaire</h2>
-  <div id="cy"></div>
+  <p class="sub">Le Soleil alterne entre calme et activité sur environ 11 ans. Ces graphiques situent l’activité d’aujourd’hui dans le cycle en cours : à gauche les taches solaires, à droite le flux radio à 10,7 cm (F10.7), un autre thermomètre de l’activité mesuré depuis le sol. Source : NOAA SWPC.</p>
+  <div class="two" id="cy"></div>
 </section>
-
-<section id="s-al" hidden>
-  <h2>Alertes et éruptions</h2>
-  <div class="two" id="alfl"></div>
-</section>
-
-<h2>Comportement du Soleil</h2>
-<div class="two">
-  <div class="card"><small>Ce qu’on surveille</small>
-    <ul class="list">
-      <li><b>Régions actives</b> : zones de champ magnétique intense (taches) d’où partent les éruptions.</li>
-      <li><b>Éruptions</b> : classées A, B, C, M, X selon le flux de rayons X ; chaque lettre vaut dix fois la précédente.</li>
-      <li><b>CME</b> : nuages de plasma qui mettent 1 à 3 jours pour atteindre la Terre.</li>
-      <li><b>Vent solaire</b> : flux continu, lent (~400 km/s) ou rapide (~700 km/s) lorsqu’il sort d’un trou coronal.</li>
-    </ul></div>
-  <div class="card"><small>Constantes du Soleil (valeurs de référence, fixes)</small>
-    <table class="k">
-      <tr><td>Rayon</td><td>695 700 km</td><td>UAI 2015, rés. B3</td></tr>
-      <tr><td>Masse</td><td>1,989 × 10³⁰ kg</td><td>NASA Sun Fact Sheet</td></tr>
-      <tr><td>Âge</td><td>≈ 4,6 milliards d’années</td><td>NASA</td></tr>
-      <tr><td>Température de surface</td><td>5 772 K</td><td>UAI 2015, rés. B3</td></tr>
-      <tr><td>Température du cœur</td><td>≈ 15 millions K</td><td>NASA</td></tr>
-      <tr><td>Irradiance solaire totale</td><td>≈ 1 361 W/m²</td><td>UAI 2015, rés. B3</td></tr>
-      <tr><td>Distance moyenne à la Terre</td><td>149,6 millions km</td><td>UAI 2012, rés. B2</td></tr>
-      <tr><td>Temps de trajet de la lumière</td><td>8 min 20 s</td><td>Calculé (distance / c)</td></tr>
-      <tr><td>Rotation (équateur / pôles)</td><td>≈ 25 j / ≈ 35 j</td><td>NASA</td></tr>
-      <tr><td>Cycle d’activité</td><td>≈ 11 ans</td><td>NASA / NOAA</td></tr>
-    </table></div>
 </div>
-
-<h2>Sources et actualisation</h2>
+<div data-partie="comprendre" hidden>
+<h2>Comprendre les images</h2>
+<p class="sub">Chaque image SDO est prise à une longueur d’onde précise (en ångströms, Å) : une longueur d’onde correspond à une température, donc à une couche différente du Soleil. Les deux coronographes LASCO, eux, cachent le disque pour montrer ce qui s’en échappe.</p>
 <div class="card scroll">
-  <table class="src">
-    <tr><th>Information</th><th>Fournisseur</th><th>Jeu de données</th><th>Cadence de la source</th><th>Interrogation par cette page</th></tr>
-    <tr><td>Image du Soleil (Direct)</td><td>NASA / SDO (AIA, HMI)</td><td>sdo.gsfc.nasa.gov/assets/img/latest/</td><td>1 image par canal toutes les 15 min (images quasi temps réel, NRT)</td><td>Toutes les 5 min</td></tr>
-    <tr><td>Images des dernières 24 h</td><td>Helioviewer (projet ESA / NASA), données SDO</td><td>api.helioviewer.org, takeScreenshot</td><td>Une image par heure demandée ; le service renvoie l’image disponible la plus proche</td><td>À l’ouverture du mode</td></tr>
-    <tr><td>Rayons X</td><td>NOAA SWPC, satellite GOES</td><td>/json/goes/primary/xrays-6-hour.json</td><td>Moyennes d’1 min</td><td>Toutes les 60 s</td></tr>
-    <tr><td>Vitesse et densité du vent solaire</td><td>NOAA SWPC, mesures au point L1 (le satellite d’origine est indiqué sur la carte)</td><td>/json/rtsw/rtsw_wind_1m.json</td><td>1 min</td><td>Toutes les 60 s</td></tr>
-    <tr><td>Champ magnétique Bz</td><td>NOAA SWPC, mesures au point L1</td><td>/json/rtsw/rtsw_mag_1m.json</td><td>1 min</td><td>Toutes les 60 s</td></tr>
-    <tr><td>Taches solaires, F10.7, cycle</td><td>NOAA SWPC</td><td>/json/solar-cycle/observed-solar-cycle-indices.json et predicted-solar-cycle.json</td><td>Valeurs mensuelles ; le lissé du dernier mois n’existe pas encore</td><td>Au chargement</td></tr>
-    <tr><td>Alertes</td><td>NOAA SWPC</td><td>/products/alerts.json</td><td>À chaque émission d’une alerte</td><td>Toutes les 5 min</td></tr>
-    <tr><td>Éruptions des 7 derniers jours</td><td>NOAA SWPC, satellite GOES</td><td>/json/goes/primary/xray-flares-7-day.json</td><td>Au fil des éruptions détectées</td><td>Toutes les 5 min</td></tr>
-    <tr><td>Début du cycle 25 (déc. 2019)</td><td>NASA / NOAA</td><td>Repère fixe sur le graphique</td><td>Fixe</td><td>—</td></tr>
+  <table class="tb">
+    <tr><th>Image</th><th>Température</th><th>Ce qu’on y voit</th><th>À quoi ça sert</th></tr>
+    <tr><td>HMI (visible)</td><td>≈ 5 800 K</td><td>La surface, avec les taches sombres</td><td>Compter les taches, repérer les régions actives</td></tr>
+    <tr><td>304 Å</td><td>≈ 50 000 K</td><td>Couche basse et « froide » : protubérances au bord, filaments sombres</td><td>Voir la matière projetée au moment où elle décolle</td></tr>
+    <tr><td>171 Å</td><td>≈ 600 000 K</td><td>Boucles de plasma le long du champ magnétique</td><td>Lire la forme du champ magnétique</td></tr>
+    <tr><td>193 Å</td><td>≈ 1,2 million K</td><td>La couronne entière, avec des zones sombres (trous coronaux)</td><td>Repérer les sources du vent solaire rapide</td></tr>
+    <tr><td>94 Å</td><td>≈ 6 millions K</td><td>Presque noir sauf régions actives et éruptions</td><td>Voir une éruption au moment où elle se produit</td></tr>
+    <tr><td>LASCO C2</td><td>—</td><td>Couronne de 2 à 6 rayons solaires autour d’un disque noir</td><td>Voir une éjection de matière (CME) dès qu’elle part</td></tr>
+    <tr><td>LASCO C3</td><td>—</td><td>Champ plus large, jusqu’à 30 rayons solaires</td><td>Suivre la CME qui s’éloigne ; un halo complet = CME dirigée vers la Terre ou à l’opposé</td></tr>
   </table>
 </div>
-<p class="n">Règle de la page : une mesure qui ne peut pas être récupérée chez la source n’est pas affichée (la carte disparaît). Aucune valeur n’est estimée ni remplacée.</p>
-
+<p class="n"><b>94 Å contre 304 Å :</b> 304 Å montre la couche la plus froide, près de la surface, donc ce que le Soleil projette. 94 Å montre la plus chaude, donc l’énergie libérée par une éruption. Une éruption brille d’abord en 94 Å, puis on suit la matière éjectée en 304 Å, puis en C2 et C3.</p>
+<h2>Du Soleil à la Terre : combien de temps ?</h2>
+<div class="card">
+  <table class="chain">
+    <tr><td>8 min 20 s</td><td>Les rayons X et la lumière d’une éruption arrivent. Ils agissent aussitôt sur la haute atmosphère du côté jour.</td></tr>
+    <tr><td>Quelques dizaines de min à quelques h</td><td>Les particules très énergétiques d’une grosse éruption.</td></tr>
+    <tr><td>1 à 3 jours</td><td>Le nuage de plasma d’une CME, visible dans LASCO C2 et C3.</td></tr>
+    <tr><td>2 à 4 jours</td><td>Le vent solaire rapide issu d’un trou coronal (zone sombre en 193 Å) tourné vers la Terre.</td></tr>
+  </table>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<h2>Sources</h2>
+<div class="card">
+  <ul class="list">
+    <li><b>SDO (NASA)</b> : images AIA et HMI, une image par canal toutes les 15 min. <a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener">sdo.gsfc.nasa.gov</a></li>
+    <li><b>SOHO / LASCO (ESA et NASA)</b> : coronographes C2 et C3, environ une image toutes les 12 min, relayées par NOAA SWPC. <a href="https://soho.nascom.nasa.gov/" target="_blank" rel="noopener">soho.nascom.nasa.gov</a></li>
+    <li><b>Helioviewer (ESA et NASA)</b> : images utilisées pour le mode 72 h. <a href="https://helioviewer.org" target="_blank" rel="noopener">helioviewer.org</a></li>
+    <li><b>NOAA SWPC</b> : rayons X, protons et électrons (GOES), vent solaire et champ magnétique (L1), tracé ACE, indice Kp, échelles R/S/G, alertes, probabilités d’éruption, taches solaires. <a href="https://www.swpc.noaa.gov" target="_blank" rel="noopener">swpc.noaa.gov</a></li>
+    <li><b>Flux solaire F10.7</b> : mesuré à l’observatoire radio de Penticton (Conseil national de recherches du Canada), diffusé par NOAA SWPC. <a href="https://www.swpc.noaa.gov/phenomena/f107-cm-radio-emissions" target="_blank" rel="noopener">swpc.noaa.gov</a></li>
+    <li><b>OFRAME</b> (CNES, CNRS, CEA, ONERA) : bulletin et tableau de bord de météorologie de l’espace, dont cette page reprend les niveaux d’alerte et plusieurs mesures. <a href="https://meteo-espace.irap.omp.eu/dashboard" target="_blank" rel="noopener">meteo-espace.irap.omp.eu</a></li>
+  </ul>
+</div>
+<p class="n">Règle de la page : une mesure qui ne peut pas être récupérée chez la source n’est pas affichée. Aucune valeur n’est estimée ni remplacée.</p>
+<p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p>
+</div>
+</div>
 <script>
-const $=s=>document.querySelector(s), N="https://services.swpc.noaa.gov";
+const $=s=>document.querySelector(s),N="https://services.swpc.noaa.gov";
 const J=u=>fetch(N+u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const T=s=>Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(s)?s:String(s).replace(" ","T")+"Z");
 const hhmm=t=>new Date(t).toISOString().slice(11,16);
+const dtu=t=>new Date(t).toISOString().slice(0,16).replace("T"," ")+" UTC";
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?"à l’instant":m<90?"il y a "+m+" min":"il y a "+Math.round(m/60)+" h"};
 function stamp(t){$("#stamp").textContent=t}
 
-/* ---------- Image du Soleil ---------- */
-const CH={"193":["Couronne (193 Å)","0193","SDO,AIA,AIA,193"],"171":["Boucles (171 Å)","0171","SDO,AIA,AIA,171"],"304":["Chromosphère (304 Å)","0304","SDO,AIA,AIA,304"],"HMI":["Taches (visible)","HMIIC","SDO,HMI,HMI,continuum"]};
-let ch="193",mode="live",frames=[],tmr=null;
-const hv=(d,l)=>`https://api.helioviewer.org/v2/takeScreenshot/?date=${d.toISOString().slice(0,19)}Z&imageScale=2.4&layers=${encodeURIComponent("["+l+",1,100]")}&x0=0&y0=0&width=900&height=900&display=true&watermark=false`;
+const SDO="SDO / NASA, instrument AIA",HMIS="SDO / NASA, instrument HMI",LAS="SOHO / LASCO (ESA et NASA), image relayée par NOAA SWPC";
+const CH={
+ "94":{n:"Éruptions (94 Å)",f:"0094",l:"SDO,AIA,AIA,94",sc:2.4,st:2,t:"≈ 6 millions K",s:SDO,
+  w:"Seules les zones les plus chaudes de la couronne s’y allument. Le Soleil calme y est presque noir.",
+  u:"Voir une éruption au moment où elle se produit : c’est l’image la plus sensible aux flashs."},
+ "171":{n:"Boucles (171 Å)",f:"0171",l:"SDO,AIA,AIA,171",sc:2.4,st:2,t:"≈ 600 000 K",s:SDO,
+  w:"Des boucles de plasma qui suivent les lignes du champ magnétique au-dessus des taches.",
+  u:"Lire la forme du champ magnétique et repérer les régions actives qui peuvent produire une éruption."},
+ "193":{n:"Couronne (193 Å)",f:"0193",l:"SDO,AIA,AIA,193",sc:2.4,st:2,t:"≈ 1,2 million K",s:SDO,
+  w:"La couronne dans son ensemble. Les grandes zones sombres sont des trous coronaux.",
+  u:"Repérer les trous coronaux : c’est de là que sort le vent solaire rapide. Un trou tourné vers la Terre annonce un vent plus fort 2 à 4 jours plus tard."},
+ "304":{n:"Chromosphère (304 Å)",f:"0304",l:"SDO,AIA,AIA,304",sc:2.4,st:2,t:"≈ 50 000 K",s:SDO,
+  w:"La couche basse, la plus froide de ces images : protubérances brillantes au bord, filaments sombres sur le disque.",
+  u:"Voir la matière projetée au moment où elle décolle, souvent avant qu’on la voie dans LASCO."},
+ "HMI":{n:"Taches (visible)",f:"HMIIC",l:"SDO,HMI,HMI,continuum",sc:2.4,st:2,t:"≈ 5 800 K",s:HMIS,
+  w:"La surface visible du Soleil, comme à l’œil avec un filtre. Les taches sombres sont des zones de champ magnétique intense.",
+  u:"Compter les taches et juger la complexité des régions actives, d’où partent les éruptions."},
+ "C2":{n:"Éjections proches (LASCO C2)",l:"SOHO,LASCO,C2,white-light",sc:13,st:1,d:"c2",s:LAS,
+  w:"Un disque noir cache le Soleil pour laisser voir la couronne, de 2 à 6 rayons solaires. Le petit cercle blanc indique la taille du Soleil.",
+  u:"Voir apparaître une éjection de masse coronale (CME) dès son départ et estimer sa direction. Un halo tout autour du disque signale une CME dirigée vers la Terre (ou à l’opposé)."},
+ "C3":{n:"Éjections lointaines (LASCO C3)",l:"SOHO,LASCO,C3,white-light",sc:64,st:1,d:"c3",s:LAS,
+  w:"Même principe que C2 mais plus large, jusqu’à 30 rayons solaires. Les étoiles et planètes qu’on y voit sont normales.",
+  u:"Suivre la CME qui s’éloigne et voir si elle se dirige vers la Terre. Elle met ensuite 1 à 3 jours pour arriver."}};
+let ch="193",mode="live",frames=[],tmr=null,cur=0;
+function info(){const c=CH[ch];$("#info").innerHTML=`<p><b>${c.n}</b></p><p><b>Ce qu’on voit :</b> ${c.w}</p><p><b>À quoi ça sert :</b> ${c.u}</p><p class="src">${c.t?"Température : "+c.t+" · ":""}Source : ${c.s}</p>`}
+const hv=(d,c,px)=>`https://api.helioviewer.org/v2/takeScreenshot/?date=${d.toISOString().slice(0,19)}Z&imageScale=${(c.sc*900/px).toFixed(2)}&layers=${encodeURIComponent("["+c.l+",1,100]")}&x0=0&y0=0&width=${px}&height=${px}&display=true&watermark=false`;
 function live(){
-  const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${CH[ch][1]}.jpg`, base="SDO / NASA · "+CH[ch][0]+" · image renouvelée toutes les 15 min";
-  $("#sun").src=u+"?t="+Math.floor(Date.now()/6e4);stamp(base);
-  fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{const lm=r.headers.get("last-modified");
-    if(lm&&mode==="live")stamp(base+" · fichier mis en ligne à "+new Date(lm).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" (heure locale), "+ago(Date.parse(lm)))}).catch(()=>{});
+  const c=CH[ch],key=ch;$("#disk").classList.toggle("sq",!!c.d);
+  if(c.d)return liveL(c,key);
+  const u=`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_${c.f}.jpg`,base=c.s+" · "+c.n+" · image renouvelée toutes les 15 min";
+  chargerDirect(u,key,base);
 }
-function loadH24(){
-  clearInterval(tmr);tmr=null;$("#play").textContent="▶ Lecture";
-  const t0=new Date();t0.setMinutes(0,0,0);
-  frames=[];for(let i=24;i>=0;i--)frames.push(new Date(t0-i*36e5));
-  let ok=0;frames.forEach((d,i)=>{const im=new Image();im.onload=()=>{ok++;stamp(`Chargement ${ok}/25…`);if(ok===25)stamp("25 images, une par heure, "+CH[ch][0]+" · Helioviewer (données SDO).")};im.src=hv(d,CH[ch][2]);frames[i]={d,src:im.src}});
-  $("#sl").value=24;show(24)
+// Lecteur d'images.
+// LASCO : liste officielle des images de la NOAA (products/animations/lasco-c2|c3.json, environ 24 h, une image
+// toutes les 12 à 30 min, lisible par la page). Les images LASCO arrivent avec 1 à 3 h de retard : en direct,
+// on affiche la plus récente et son heure, et on revérifie toutes les 5 min.
+// SDO : 72 h par Helioviewer (pas d'archive NOAA), une image toutes les 2 h, en 512 px pour alléger.
+// Fluidité : toutes les images sont chargées avant la lecture, puis dessinées sur un canevas (aucun
+// rechargement pendant la lecture) ; les images manquantes sont sautées.
+const LASCO_JSON={c2:"/products/animations/lasco-c2.json",c3:"/products/animations/lasco-c3.json"};
+const heureFichier=u=>{const m=String(u).match(/(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):NaN};
+const listeLasco=c=>J(LASCO_JSON[c.d]).then(d=>d.map(x=>({src:N+x.url,d:new Date(heureFichier(x.url))})).filter(f=>isFinite(+f.d)).sort((a,b)=>a.d-b.d));
+const toile=()=>$("#anim");
+function voirToile(oui){toile().hidden=!oui;$("#sun").hidden=oui}
+function liveL(c,key){
+  listeLasco(c).then(F=>{if(!F.length)throw 0;const f=F[F.length-1];
+    if(mode!=="live"||ch!==key)return;
+    $("#sun").src=f.src;stamp("SOHO / LASCO "+c.d.toUpperCase()+" (ESA et NASA, relais NOAA SWPC) · image du "+dtu(+f.d)+", "+ago(+f.d)+" · les images LASCO arrivent avec 1 à 3 h de retard");
+  }).catch(()=>{if(mode!=="live"||ch!==key)return;
+    $("#sun").src=hv(new Date(),c,900);stamp("SOHO / LASCO "+c.d.toUpperCase()+" · Helioviewer, image disponible la plus proche (liste NOAA indisponible)")});
 }
-function show(i){const f=frames[i];if(!f)return;$("#sun").src=f.src;stamp(f.d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+" (heure locale) · "+CH[ch][0])}
-document.getElementById("ch").innerHTML=Object.keys(CH).map(k=>`<button data-c="${k}" class="${k===ch?"on":""}">${CH[k][0]}</button>`).join("");
-$("#ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;ch=c;document.querySelectorAll("#ch button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));mode==="live"?live():loadH24()};
-$("#mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#ctl").hidden=m==="live";clearInterval(tmr);tmr=null;m==="live"?live():loadH24()};
-$("#sl").oninput=e=>show(+e.target.value);
-$("#play").onclick=()=>{if(tmr){clearInterval(tmr);tmr=null;$("#play").textContent="▶ Lecture";return}$("#play").textContent="❚❚ Pause";let i=0;tmr=setInterval(()=>{show(i);$("#sl").value=i;i=(i+1)%25},350)};
-live();setInterval(()=>{if(mode==="live")live()},300000);
+// Image en direct manquante (la source la remplace toutes les 15 min, une requête peut tomber pendant la mise à
+// jour) : on le dit et on réessaie dans 30 s au lieu d'attendre le rafraîchissement suivant (5 min).
+function imgErreur(){if(mode!=="live")return;stamp("Image momentanément indisponible chez la source, nouvel essai dans 30 s…");
+  clearTimeout(imgErreur.t);imgErreur.t=setTimeout(()=>{if(mode==="live")live()},3e4)}
+// Image SDO de l'« Aperçu » : par Helioviewer (ESA et NASA), la même source que l'animation. Mesuré le 8/12/2026 :
+// ses images AIA ont 20 à 25 min de retard (HMI : 2 à 3 h), autant que l'image « latest » du serveur de la NASA (renouvelée toutes
+// les 15 min), mais Helioviewer répond partout, alors que le serveur de la NASA ne répond pas chez certains
+// visiteurs. Repli sur le serveur de la NASA si Helioviewer échoue. L'image affichée n'est remplacée qu'une fois la
+// nouvelle complète (jamais de disque noir pendant un rechargement).
+function chargerDirect(u,key,base){
+  const n0=++chargerDirect.n, c=CH[ch], ok=()=>mode==="live"&&ch===key&&n0===chargerDirect.n;
+  const sources=[{src:hv(new Date(),c,768),txt:"image la plus récente chez Helioviewer (ESA et NASA), "+(c.f==="HMIIC"?"2 à 3 h":"20 à 30 min")+" de retard environ"},
+                 {src:u+"?t="+Date.now(),txt:"image du serveur de la NASA, renouvelée toutes les 15 min"}];
+  stamp(c.s+" · "+c.n+" · chargement…");
+  const lancer=k=>{const e=sources[k];if(!e){if(ok())imgErreur();return}
+    const im=new Image();let fini=false;
+    const suite=()=>{if(fini)return;fini=true;clearTimeout(m);if(ok())lancer(k+1)};
+    const m=setTimeout(suite,20000);
+    im.onload=()=>{if(fini)return;fini=true;clearTimeout(m);if(!ok())return;
+      const ancien=$("#sun");im.id="sun";im.alt=ancien.alt;im.hidden=ancien.hidden;im.onerror=imgErreur;ancien.replaceWith(im);
+      stamp(c.s+" · "+c.n+" · "+e.txt+" · chargée à "+hhmm(Date.now())+" UTC")};
+    im.onerror=suite;im.src=e.src};
+  lancer(0);
+}
+chargerDirect.n=0;
+let lecture=null;
+function stop(){if(lecture){cancelAnimationFrame(lecture);lecture=null}$("#play").textContent="▶ Lecture"}
+function loadH72(){
+  stop();const c=CH[ch],key=++cur;$("#disk").classList.toggle("sq",!!c.d);
+  frames=[];$("#play").disabled=true;stamp("Préparation de l’animation…");
+  const prep=c.d?listeLasco(c).then(F=>{if(F.length<2)throw 0;const h=(F[F.length-1].d-F[0].d)/36e5;
+      return{F,txt:Math.round(h)+" dernières heures publiées, une image toutes les "+Math.round(h*60/(F.length-1))+" min en moyenne · SOHO / LASCO, relais NOAA SWPC"}})
+    :Promise.resolve((()=>{const t0=new Date();t0.setUTCMinutes(0,0,0);const F=[];for(let i=72/c.st;i>=0;i--){const d=new Date(+t0-i*c.st*36e5);F.push({d,src:hv(d,c,512)})}
+      return{F,txt:"72 dernières heures, une image toutes les "+c.st+" h · Helioviewer (ESA et NASA)"}})());
+  prep.then(({F,txt})=>{if(cur!==key)return;let fini=0;
+    const fin=()=>{fini++;if(cur!==key)return;
+      if(fini<F.length){stamp("Chargement des images : "+fini+" sur "+F.length);return}
+      frames=F.filter(f=>f.ok);if(!frames.length){stamp("Animation indisponible pour le moment.");return}
+      $("#ctl").dataset.txt=frames.length+" images sur les "+txt;
+      $("#sl").max=frames.length-1;$("#sl").value=frames.length-1;$("#play").disabled=false;voirToile(true);show(frames.length-1);};
+    F.forEach(f=>{const im=new Image();f.im=im;im.onload=()=>{f.ok=true;(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(fin)};im.onerror=()=>{f.ok=false;fin()};im.src=f.src});
+  }).catch(()=>{if(cur===key)stamp("Animation indisponible pour le moment.")});
+}
+function show(i){const f=frames[i];if(!f||!f.im)return;const cv=toile(),n=f.im.naturalWidth||512;
+  if(cv.width!==n){cv.width=n;cv.height=f.im.naturalHeight||n}
+  const g=cv.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,cv.width,cv.height);g.drawImage(f.im,0,0,cv.width,cv.height);
+  stamp(dtu(+f.d)+" · "+CH[ch].n+" · image "+(i+1)+" sur "+frames.length+($("#ctl").dataset.txt?" · "+$("#ctl").dataset.txt.replace(/^\d+ images sur les /,""):""))}
+$("#ch").innerHTML=Object.keys(CH).map(k=>`<button data-c="${k}" class="${k===ch?"on":""}">${CH[k].n}</button>`).join("");
+$("#ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;ch=c;document.querySelectorAll("#ch button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));info();mode==="live"?live():loadH72()};
+$("#mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#ctl").hidden=m==="live";stop();
+  if(m==="live"){cur++;voirToile(false);live()}else loadH72()};
+$("#sl").oninput=e=>{stop();show(+e.target.value)};
+$("#play").onclick=()=>{if(lecture){stop();return}if(!frames.length)return;$("#play").textContent="❚❚ Pause";
+  let i=+$("#sl").value;if(i>=frames.length-1)i=0;let avant=0;
+  const pas=t=>{if(t-avant>=(i===frames.length-1?1200:180)){avant=t;show(i);$("#sl").value=i;i=(i+1)%frames.length}lecture=requestAnimationFrame(pas)};
+  lecture=requestAnimationFrame(pas)};
+info();live();setInterval(()=>{if(mode==="live")live()},300000);
 
-/* ---------- Cartes dynamiques (une carte sans donnée est retirée) ---------- */
 const LK=["ok","warn","bad"],LV=["Nominal","Élevé","Inhabituel"],LR=["Faible","Modéré","Fort"];
-const BC={ok:"#16A34A",warn:"#F59E0B",bad:"#DC2626"};
-function sync(c){const k=$("#"+c);k.parentElement.hidden=!k.children.length}
+const BC={ok:"#16A34A",warn:"#F59E0B",bad:"#DC2626",n:"#9CA3AF"};
+const LVN=["Calme","Mineure","Modérée","Forte","Sévère","Extrême"];
+const RT=["Aucune perturbation radio attendue.","Dégradation légère des radio HF du côté jour, signaux de navigation basse fréquence brièvement perturbés.","Coupure limitée des radio HF du côté jour (dizaines de minutes), navigation basse fréquence dégradée.","Coupure étendue des radio HF du côté jour (environ 1 h).","Coupure des radio HF sur la majeure partie du côté jour (1 à 2 h).","Coupure totale des radio HF du côté jour pendant plusieurs heures."];
+const ST=["Pas de tempête de radiations.","Effets mineurs : légère dégradation des radio HF près des pôles.","Satellites : erreurs isolées possibles. Radio HF polaire dégradée.","Satellites : bruit dans les capteurs, perte d’efficacité des panneaux. Radio HF polaire dégradée.","Satellites : défaillances possibles, orientation difficile. Radio HF polaire quasi impossible.","Satellites : pertes possibles. Coupure de la radio HF polaire."];
+const GT=["Champ magnétique terrestre calme.","Kp 5 : fluctuations faibles des réseaux électriques, aurores aux hautes latitudes.","Kp 6 : alarmes possibles sur les réseaux de haute latitude, aurores jusqu’à environ 55° de latitude géomagnétique.","Kp 7 : corrections de tension possibles, satellites perturbés, aurores jusqu’à environ 50°.","Kp 8 : problèmes de réseau électrique possibles, navigation par satellite dégradée.","Kp 9 : risque de panne de réseau électrique, navigation par satellite dégradée plusieurs jours."];
+const rOf=f=>f>=2e-3?5:f>=1e-3?4:f>=1e-4?3:f>=5e-5?2:f>=1e-5?1:0;
+const fc=s=>(parseFloat(s.slice(1))||1)*({A:1e-8,B:1e-7,C:1e-6,M:1e-5,X:1e-4}[s[0]]||0);
+const chip=s=>`<span class="fl" data-lv="${s[0]==="X"?"x":s[0]==="M"?"m":"n"}">${s}</span>`;
+const TY={"CONTINUED ALERT":"Alerte prolongée","EXTENDED WARNING":"Avertissement prolongé",ALERT:"Alerte",WARNING:"Avertissement",WATCH:"Veille",SUMMARY:"Résumé"};
+const alLv=(m,t)=>{let x=m.match(/NOAA Scale:\s*([RSG])\s*(\d)/i);if(x)return{k:x[1].toUpperCase(),n:+x[2]};
+  x=t.match(/\b([RSG])([1-5])\b/);if(x)return{k:x[1],n:+x[2]};
+  x=t.match(/K-index of (\d)/i);if(x)return{k:"G",n:Math.max(0,+x[1]-4)};
+  x=t.match(/exceeded ([MX])(\d+)/i);if(x)return{k:"R",n:rOf(+x[2]*(x[1].toUpperCase()==="X"?1e-4:1e-5))};
+  x=/proton/i.test(t)&&t.match(/exceeded\s*([\d,]+)\s*pfu/i);if(x)return{k:"S",n:Math.min(5,Math.max(0,Math.round(Math.log10(+x[1].replace(/,/g,"")))))};
+  return{k:"",n:0}};
+function bilan(){
+  const l=[...document.querySelectorAll("#meas .card[data-l]:not(#m-ssn):not(#m-f107)")].map(e=>e.dataset.l),b=$("#bilan");
+  if(!l.length){b.hidden=true;return}
+  const bad=l.includes("bad"),warn=l.includes("warn");
+  b.dataset.l=bad?"bad":warn?"warn":"ok";b.hidden=false;
+  b.innerHTML=bad?"<b>Activité inhabituelle.</b> Au moins une mesure est dans la zone rouge : regarde les cartes marquées en rouge.":warn?"<b>Activité élevée.</b> Certaines mesures sont au-dessus de la normale, sans être exceptionnelles.":"<b>Soleil calme.</b> Toutes les mesures en direct sont dans la normale.";
+}
+function sync(c){const s=$("#"+c).closest("section");s.hidden=![...s.querySelectorAll(".card")].some(e=>!e.hidden);if(c==="meas")bilan()}
 function put(c,id,ord,html,lv){let e=document.getElementById(id);if(!e){e=document.createElement("div");e.id=id;e.className="card";$("#"+c).appendChild(e)}
   e.style.order=ord;e.innerHTML=html;if(lv)e.dataset.l=lv;else delete e.dataset.l;sync(c)}
 function drop(c,id){const e=document.getElementById(id);if(e)e.remove();sync(c)}
-function mcard(id,ord,label,val,unit,lv,labels,meta,old){
-  put("meas",id,ord,`<small>${label}</small><span class="val">${val}<u>${unit}</u></span><span class="bdg ${LK[lv]}">${(labels||LV)[lv]}</span><span class="meta${old?" old":""}">${meta}${old?" · donnée ancienne":""}</span>`,LK[lv]);
+function card(id,ord,o){
+  put("meas",id,ord,`<small>${o.label}</small><span class="val">${o.val}<u>${o.unit}</u></span><span class="bdg ${(o.k||LK)[o.lv]}">${o.lab||(o.labels||LV)[o.lv]}</span><p class="ex" data-aud="pub">${o.ex}</p><span class="th" data-aud="pro">${o.th}</span><span class="meta${o.old?" old":""}">${o.meta}${o.old?" · donnée ancienne":""}</span>`,(o.k||LK)[o.lv]);
 }
 const cls=f=>{const L=[[1e-4,"X"],[1e-5,"M"],[1e-6,"C"],[1e-7,"B"]];for(const[t,c]of L)if(f>=t)return c+(f/t).toFixed(1);return"A"+(f/1e-8).toFixed(1)};
 const lvX=f=>f>=1e-4?2:f>=1e-5?1:0;
-const lvS=v=>v>=700?2:v>=500?1:0, lvD=v=>v>=20?2:v>=10?1:0, lvB=v=>v<=-10?2:v<=-5?1:0, lvR=r=>r<1/3?0:r<2/3?1:2;
+const lvS=v=>v>=700?2:v>=500?1:0,lvD=v=>v>=20?2:v>=10?1:0,lvB=v=>v<=-10?2:v<=-5?1:0,lvR=r=>r<1/3?0:r<2/3?1:2;
 const fr=v=>v.toLocaleString("fr-FR");
+const last24=a=>{const e=a[a.length-1][0];return a.filter(p=>p[0]>=e-864e5)};
 
-/* ---------- Graphiques SVG avec axes, grille, bandes de seuil et légende ---------- */
 function nice(lo,hi,n){const r=(hi-lo)||1,s0=r/n,p=Math.pow(10,Math.floor(Math.log10(s0))),f=s0/p,s=(f<1.5?1:f<3?2:f<7?5:10)*p,a=Math.floor(lo/s)*s,b=Math.ceil(hi/s)*s,t=[];for(let v=a;v<=b+s/2;v+=s)t.push(+v.toFixed(10));return t}
 function chart(o){
-  const W=640,H=270,L=58,R=14,Tp=12,B=48,pw=W-L-R,ph=H-Tp-B,yt=nice(o.ymin,o.ymax,5),y0=yt[0],y1=yt[yt.length-1];
-  const X=t=>L+(t-o.x0)/(o.x1-o.x0||1)*pw,Y=v=>Tp+ph-(v-y0)/(y1-y0||1)*ph,tx='font-size="11" fill="#6B7280"';
+  const W=o.W||640,H=o.H||270,L=58,R=14,Tp=12,B=48,pw=W-L-R,ph=H-Tp-B,yt=o.yt||nice(o.ymin,o.ymax,5),y0=yt[0],y1=yt[yt.length-1],lf=v=>o.log?Math.log10(v):v,a0=lf(y0),a1=lf(y1);
+  const X=t=>L+(t-o.x0)/(o.x1-o.x0||1)*pw,Y=v=>Tp+ph-(lf(v)-a0)/((a1-a0)||1)*ph,tx='font-size="11" fill="#6B7280"';
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title}">`;
-  (o.bands||[]).forEach(b=>{const a=Math.max(b[0],y0),c=Math.min(b[1],y1);if(c>a)s+=`<rect x="${L}" y="${Y(c).toFixed(1)}" width="${pw}" height="${(Y(a)-Y(c)).toFixed(1)}" fill="${BC[b[2]]}" opacity=".13"/>`});
-  yt.forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#EDE3CC"/><text x="${L-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" ${tx}>${fr(v)}</text>`});
+  (o.bands||[]).forEach(b=>{const a=Math.max(b[0],y0),c=Math.min(b[1],y1);if(c>a)s+=`<rect x="${L}" y="${Y(c).toFixed(1)}" width="${pw}" height="${(Y(a)-Y(c)).toFixed(1)}" fill="${BC[b[2]]}" opacity="${b[3]||.13}"/>`});
+  yt.forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#EDE3CC"/><text x="${L-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" ${tx}>${o.ylab?o.ylab(v):fr(v)}</text>`});
   o.xt.forEach(k=>{const x=X(k[0]).toFixed(1);s+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${Tp+ph}" stroke="#EDE3CC"/><text x="${x}" y="${Tp+ph+16}" text-anchor="middle" ${tx}>${k[1]}</text>`});
   s+=`<line x1="${L}" x2="${L}" y1="${Tp}" y2="${Tp+ph}" stroke="#9CA3AF"/><line x1="${L}" x2="${W-R}" y1="${Tp+ph}" y2="${Tp+ph}" stroke="#9CA3AF"/>`;
   s+=`<text x="${L+pw/2}" y="${H-6}" text-anchor="middle" ${tx}>${o.xtitle}</text><text transform="translate(13 ${Tp+ph/2}) rotate(-90)" text-anchor="middle" ${tx}>${o.ytitle}</text>`;
@@ -233,17 +433,31 @@ function chart(o){
   g+=(o.bands||[]).map((b,i)=>`<span class="lg"><i class="sq" style="background:${BC[b[2]]};opacity:.55"></i>${o.bn[i]}</span>`).join("");
   return s+`<div class="lgd">${g}</div>`;
 }
-function ticks24(x0,x1){const a=[],st=4*36e5;for(let t=Math.ceil(x0/st)*st;t<=x1;t+=st)a.push([t,String(new Date(t).getUTCHours()).padStart(2,"0")+" h"]);return a}
-function bin(a,ms){const m=new Map();a.forEach(p=>{const k=Math.floor(p[0]/ms),o=m.get(k)||[0,0];o[0]+=p[1];o[1]++;m.set(k,o)});return[...m].sort((x,y)=>x[0]-y[0]).map(([k,o])=>[k*ms+ms/2,o[0]/o[1]])}
-function last24(a){if(!a.length)return[];const e=a[a.length-1][0];return a.filter(p=>p[0]>=e-864e5)}
+function ticksN(x0,x1,H){const a=[],st=H*36e5;for(let t=Math.ceil(x0/st)*st;t<=x1;t+=st){const d=new Date(t),hh=d.getUTCHours();a.push([t,hh===0?String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0"):String(hh).padStart(2,"0")+" h"])}return a}
+const ticks24=(x0,x1)=>ticksN(x0,x1,4);
+function bin(a,ms,mx){const m=new Map();a.forEach(p=>{const k=Math.floor(p[0]/ms),o=m.get(k)||[0,0,0];o[0]+=p[1];o[1]++;o[2]=Math.max(o[2],p[1]);m.set(k,o)});return[...m].sort((x,y)=>x[0]-y[0]).map(([k,o])=>[k*ms+ms/2,mx?o[2]:o[0]/o[1]])}
 
-/* ---------- Mesures NOAA SWPC (rafraîchies toutes les 60 s) ---------- */
 function loadXr(){
   J("/json/goes/primary/xrays-6-hour.json").then(d=>{
     const r=d.filter(x=>x.energy==="0.1-0.8nm"&&x.flux>0).pop();if(!r)throw 0;
     const t=T(r.time_tag);
-    mcard("m-xr",1,"Rayons X (GOES, 0,1–0,8 nm)",cls(r.flux),"",lvX(r.flux),0,`NOAA SWPC · GOES${r.satellite?"-"+r.satellite:""} · ${hhmm(t)} UTC · ${ago(t)}`,Date.now()-t>18e5);
+    const rr=rOf(r.flux);
+    card("m-xr",1,{label:"Éruptions : rayons X du Soleil",val:cls(r.flux),unit:rr?"R"+rr:"",lv:lvX(r.flux),k:["nt","warn","bad"],labels:["Faible (A à C)","Notable (M)","Majeure (X)"],
+      ex:"Intensité des rayons X émis par le Soleil en ce moment. Plus la lettre est avancée (A, B, C, M, X), plus l’éruption est forte. Seules les classes M et X comptent.",
+      th:"Faible : A, B, C · Notable : M1 à < X1 (R1 à R2) · Majeure : ≥ X1 (R3 à R5), échelle NOAA",
+      meta:`NOAA SWPC · satellite GOES${r.satellite?"-"+r.satellite:""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
   }).catch(()=>drop("meas","m-xr"));
+}
+function loadXr3(){
+  J("/json/goes/primary/xrays-3-day.json").then(d=>{
+    const a=d.filter(x=>x.energy==="0.1-0.8nm"&&x.flux>0&&isFinite(T(x.time_tag))).map(x=>[T(x.time_tag),Math.max(x.flux,1e-8)]).sort((p,q)=>p[0]-q[0]);
+    if(a.length<2)throw 0;
+    const p=bin(a,6e5,true),x1=a[a.length-1][0],x0=x1-2592e5,XL=["A","B","C","M","X"];
+    put("c24","g-xr",1,`<small>Éruptions : rayons X sur 72 h</small><p class="ex">Chaque pic est une éruption (maximum sur 10 min). Gris : A, B, C, sans importance. Orange : un pic M est notable. Rouge : un pic X est majeur.</p>`+chart({title:"Rayons X sur 72 heures",log:true,yt:[1e-8,1e-7,1e-6,1e-5,1e-4],ylab:v=>XL[Math.round(Math.log10(v))+8],
+      series:[{name:"Flux de rayons X (maximum sur 10 min)",color:"#1D2630",pts:p}],
+      bands:[[-1e9,1e-5,"n",.1],[1e-5,1e-4,"warn",.3],[1e-4,1e9,"bad",.35]],bn:["A, B, C : faible","M : notable (R1 à R2)","X : majeure (R3 à R5)"],
+      x0,x1,xt:ticksN(x0,x1,12),xtitle:"Heure (UTC), 72 dernières heures",ytitle:"Classe d’éruption",fmt:q=>dtu(q[0])+" · "+cls(q[1])})+`<span class="meta">NOAA SWPC · satellite GOES · moyennes d’1 min</span>`);
+  }).catch(()=>drop("c24","g-xr"));
 }
 const act=d=>d.filter(r=>r.active!==false);
 const ser=(d,k,lo,hi)=>act(d).filter(r=>typeof r[k]==="number"&&r[k]>lo&&r[k]<hi&&isFinite(T(r.time_tag))).map(r=>[T(r.time_tag),r[k],r.source]).sort((a,b)=>a[0]-b[0]);
@@ -251,40 +465,58 @@ function loadWind(){
   J("/json/rtsw/rtsw_wind_1m.json").then(d=>{
     const sp=ser(d,"proton_speed",100,3000),dn=ser(d,"proton_density",-1,1000);
     if(sp.length){const l=sp[sp.length-1],t=l[0];
-      mcard("m-ws",2,"Vitesse du vent solaire",Math.round(l[1]),"km/s",lvS(l[1]),0,`NOAA SWPC · ${l[2]||"L1"} · ${hhmm(t)} UTC · ${ago(t)}`,Date.now()-t>18e5);
+      card("m-ws",2,{label:"Vitesse du vent solaire",val:Math.round(l[1]),unit:"km/s",lv:lvS(l[1]),
+        ex:"Vitesse des particules que le Soleil envoie vers la Terre, mesurée au point L1. Un vent lent est vers 400 km/s, un vent rapide vers 700 km/s.",
+        th:"Nominal : < 500 · Élevé : 500 à 699 · Inhabituel : ≥ 700 km/s (repères indicatifs)",
+        meta:`NOAA SWPC · mesure au point L1${l[2]?" ("+l[2]+")":""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
       const p=bin(last24(sp),6e5),v=p.map(q=>q[1]),x1=t,x0=t-864e5;
-      put("c24","g-ws",1,`<small>Vitesse du vent solaire, au point L1</small>`+chart({title:"Vitesse du vent solaire sur 24 heures",series:[{name:"Vitesse (moyenne sur 10 min)",color:"#2563EB",pts:p}],
+      put("c24","g-ws",2,`<small>Vitesse du vent solaire sur 24 h</small><p class="ex">Une hausse brutale de la vitesse annonce souvent l’arrivée d’un choc (CME) ou d’un flux rapide.</p>`+chart({title:"Vitesse du vent solaire sur 24 heures",series:[{name:"Vitesse (moyenne sur 10 min)",color:"#2563EB",pts:p}],
         bands:[[-1e9,500,"ok"],[500,700,"warn"],[700,1e9,"bad"]],bn:["Nominal : < 500 km/s","Élevé : 500 à 699 km/s","Inhabituel : ≥ 700 km/s"],
-        x0,x1,xt:ticks24(x0,x1),ymin:Math.min(...v),ymax:Math.max(...v,700),xtitle:"Heure (UTC), 24 dernières heures",ytitle:"Vitesse (km/s)",fmt:q=>hhmm(q[0])+" UTC · "+Math.round(q[1])+" km/s"}));
+        x0,x1,xt:ticks24(x0,x1),ymin:Math.min(...v),ymax:Math.max(...v,700),xtitle:"Heure (UTC), 24 dernières heures",ytitle:"Vitesse (km/s)",fmt:q=>hhmm(q[0])+" UTC · "+Math.round(q[1])+" km/s"})+`<span class="meta">NOAA SWPC · mesure au point L1 · moyennes d’1 min</span>`);
     }else{drop("meas","m-ws");drop("c24","g-ws")}
     if(dn.length){const l=dn[dn.length-1],t=l[0];
-      mcard("m-wd",3,"Densité du vent solaire",l[1].toFixed(1),"p/cm³",lvD(l[1]),0,`NOAA SWPC · ${l[2]||"L1"} · ${hhmm(t)} UTC · ${ago(t)}`,Date.now()-t>18e5);
+      card("m-wd",3,{label:"Densité du vent solaire",val:l[1].toFixed(1),unit:"p/cm³",lv:lvD(l[1]),
+        ex:"Nombre de particules par cm³. Un vent plus dense pousse plus fort sur le champ magnétique terrestre.",
+        th:"Nominal : < 10 · Élevé : 10 à 19 · Inhabituel : ≥ 20 p/cm³ (repères indicatifs)",
+        meta:`NOAA SWPC · mesure au point L1${l[2]?" ("+l[2]+")":""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
     }else drop("meas","m-wd");
   }).catch(()=>{drop("meas","m-ws");drop("meas","m-wd");drop("c24","g-ws")});
   J("/json/rtsw/rtsw_mag_1m.json").then(d=>{
     const bz=ser(d,"bz_gsm",-999,999);if(!bz.length)throw 0;
     const l=bz[bz.length-1],t=l[0];
-    mcard("m-bz",4,"Champ magnétique Bz",l[1].toFixed(1),"nT",lvB(l[1]),0,`NOAA SWPC · ${l[2]||"L1"} · ${hhmm(t)} UTC · ${ago(t)}`,Date.now()-t>18e5);
+    card("m-bz",4,{label:"Champ magnétique Bz",val:l[1].toFixed(1),unit:"nT",lv:lvB(l[1]),
+      ex:"Orientation nord-sud du champ magnétique du vent solaire. Quand Bz est négatif et le reste longtemps, il se connecte au champ terrestre : c’est la condition des orages magnétiques et des aurores.",
+      th:"Nominal : > −5 · Élevé : −5 à −10 · Inhabituel : ≤ −10 nT (repères indicatifs)",
+      meta:`NOAA SWPC · mesure au point L1${l[2]?" ("+l[2]+")":""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
     const p=bin(last24(bz),6e5),v=p.map(q=>q[1]),x1=t,x0=t-864e5;
-    put("c24","g-bz",2,`<small>Champ magnétique Bz (GSM), au point L1</small>`+chart({title:"Champ magnétique Bz sur 24 heures",series:[{name:"Bz (moyenne sur 10 min)",color:"#0F766E",pts:p}],
+    put("c24","g-bz",3,`<small>Champ magnétique Bz sur 24 h</small><p class="ex">Ce qui compte : des valeurs négatives qui durent. Un passage bref sous zéro ne suffit pas.</p>`+chart({title:"Champ magnétique Bz sur 24 heures",series:[{name:"Bz (moyenne sur 10 min)",color:"#0F766E",pts:p}],
       bands:[[-5,1e9,"ok"],[-10,-5,"warn"],[-1e9,-10,"bad"]],bn:["Nominal : > −5 nT","Élevé : −5 à −10 nT","Inhabituel : ≤ −10 nT"],
-      x0,x1,xt:ticks24(x0,x1),ymin:Math.min(...v,-10),ymax:Math.max(...v,5),xtitle:"Heure (UTC), 24 dernières heures",ytitle:"Bz (nT)",fmt:q=>hhmm(q[0])+" UTC · "+q[1].toFixed(1)+" nT"}));
+      x0,x1,xt:ticks24(x0,x1),ymin:Math.min(...v,-10),ymax:Math.max(...v,5),xtitle:"Heure (UTC), 24 dernières heures",ytitle:"Bz (nT)",fmt:q=>hhmm(q[0])+" UTC · "+q[1].toFixed(1)+" nT"})+`<span class="meta">NOAA SWPC · mesure au point L1 · moyennes d’1 min</span>`);
   }).catch(()=>{drop("meas","m-bz");drop("c24","g-bz")});
-  $("#upd").textContent="Dernière interrogation : "+new Date().toLocaleTimeString("fr-FR")+" (heure locale) · actualisation toutes les 60 s · heures des mesures en UTC";
+  $("#upd").textContent="Dernière interrogation : "+hUP(new Date())+" · actualisation toutes les 60 s";
 }
 
-/* ---------- Cycle solaire (valeurs mensuelles NOAA SWPC) ---------- */
+function loadKp(){
+  J("/products/noaa-planetary-k-index.json").then(d=>{
+    if(Array.isArray(d[0]))d=d.slice(1).map(r=>({time_tag:r[0],Kp:r[1]}));
+    const g=x=>parseFloat(x.Kp??x.kp_index??x.kp),r=d.filter(x=>isFinite(g(x))).pop();if(!r)throw 0;
+    const k=g(r),t=T(r.time_tag);
+    card("m-kp",5,{label:"Réaction de la Terre : indice Kp",val:k.toFixed(1),unit:"sur 9",lv:k>=5?2:k>=4?1:0,
+      ex:"Mesure l’agitation du champ magnétique terrestre, de 0 (calme) à 9 (orage extrême). À partir de 5, on parle d’orage géomagnétique et des aurores deviennent possibles bien au sud de la Scandinavie.",
+      th:"Nominal : < 4 · Élevé : 4 à < 5 · Inhabituel : ≥ 5 (orage G1 NOAA)",
+      meta:`NOAA SWPC · indice Kp planétaire, période de 3 h commençant à ${hhmm(t)} UTC`,old:Date.now()-t>144e5});
+  }).catch(()=>drop("meas","m-kp"));
+}
+
 function loadCycle(){
   Promise.all([J("/json/solar-cycle/observed-solar-cycle-indices.json"),J("/json/solar-cycle/predicted-solar-cycle.json").catch(()=>[])]).then(([o,p])=>{
     const t=s=>Date.parse(s+"-01T00:00:00Z");o=o.filter(x=>x["time-tag"]>="2008-12");
     const raw=o.filter(x=>x.ssn>=0),sm=o.filter(x=>x.smoothed_ssn>=0);if(!raw.length)throw 0;
     const l=raw[raw.length-1],ls=sm[sm.length-1],mx=Math.max(...raw.map(x=>x.ssn)),mn=Math.min(...raw.map(x=>x.ssn));
-    mcard("m-ssn",5,"Taches solaires (mensuel)",Math.round(l.ssn),"",lvR((l.ssn-mn)/((mx-mn)||1)),LR,
-      `NOAA SWPC · mois ${l["time-tag"]} (valeur brute)${ls?` · lissé : ${Math.round(ls.smoothed_ssn)} (${ls["time-tag"]})`:""}`,false);
-    const fv=o.filter(x=>x["f10.7"]>0);
-    if(fv.length){const f=fv[fv.length-1],a=Math.max(...fv.map(x=>x["f10.7"])),b=Math.min(...fv.map(x=>x["f10.7"]));
-      mcard("m-f107",6,"Flux radio F10.7 (mensuel)",Math.round(f["f10.7"]),"sfu",lvR((f["f10.7"]-b)/((a-b)||1)),LR,`NOAA SWPC · mois ${f["time-tag"]} (valeur brute)`,false)}
-    else drop("meas","m-f107");
+    card("m-ssn",6,{label:"Taches solaires (mois en cours)",val:Math.round(l.ssn),unit:"",lv:lvR((l.ssn-mn)/((mx-mn)||1)),labels:LR,
+      ex:"Nombre moyen de taches sur le mois : c’est le thermomètre du cycle de 11 ans. Plus il y a de taches, plus le Soleil est actif.",
+      th:"Faible : < 1/3 · Modéré : 1/3 à 2/3 · Fort : > 2/3 de la plage observée depuis 2008",
+      meta:`NOAA SWPC · mois ${l["time-tag"]}${ls?` · valeur lissée : ${Math.round(ls.smoothed_ssn)} (${ls["time-tag"]})`:""}`,old:false});
     const pr=p.filter(x=>x["time-tag"]>l["time-tag"]&&x.predicted_ssn>=0).map(x=>[t(x["time-tag"]),x.predicted_ssn]);
     const all=raw.map(x=>[t(x["time-tag"]),x.ssn]),sp=sm.map(x=>[t(x["time-tag"]),x.smoothed_ssn]);
     const x0=all[0][0],x1=(pr.length?pr[pr.length-1]:all[all.length-1])[0],ymax=Math.max(...all.map(a=>a[1]),...pr.map(a=>a[1]));
@@ -293,26 +525,132 @@ function loadCycle(){
     if(pr.length)series.push({name:"Prévision NOAA",color:"#2563EB",w:2.5,dash:1,pts:pr});
     put("cy","g-cy",1,`<small>Nombre de taches solaires par mois depuis décembre 2008</small>`+chart({title:"Nombre de taches solaires par mois",series,
       vl:[{t:Date.now(),c:"#1D2630",name:"Aujourd’hui"},{t:Date.UTC(2019,11,1),c:"#7C3AED",name:"Début du cycle 25 (déc. 2019)"}],
-      x0,x1,xt,ymin:0,ymax,xtitle:"Année",ytitle:"Nombre de taches solaires",fmt:q=>new Date(q[0]).toISOString().slice(0,7)+" : "+Math.round(q[1])}));
-  }).catch(()=>{["m-ssn","m-f107"].forEach(i=>drop("meas",i));drop("cy","g-cy")});
+      x0,x1,xt,ymin:0,ymax,xtitle:"Année",ytitle:"Nombre de taches solaires",fmt:q=>new Date(q[0]).toISOString().slice(0,7)+" : "+Math.round(q[1])})+`<span class="meta">NOAA SWPC · valeurs mensuelles</span>`);
+    const fx=o.filter(x=>x["f10.7"]>0),fs=o.filter(x=>x["smoothed_f10.7"]>0);
+    if(fx.length>1){
+      const fl=fx[fx.length-1],fp=p.filter(x=>x["time-tag"]>fl["time-tag"]&&x["predicted_f10.7"]>0).map(x=>[t(x["time-tag"]),x["predicted_f10.7"]]),fa=fx.map(x=>[t(x["time-tag"]),x["f10.7"]]);
+      const gx1=(fp.length?fp[fp.length-1]:fa[fa.length-1])[0],gmax=Math.max(...fa.map(a=>a[1]),...fp.map(a=>a[1]));
+      const fser=[{name:"Mensuel (brut)",color:"#A78BFA",op:.6,w:1.5,pts:fa}];
+      if(fs.length>1)fser.push({name:"Lissé",color:"#5B21B6",w:3.5,pts:fs.map(x=>[t(x["time-tag"]),x["smoothed_f10.7"]])});
+      if(fp.length)fser.push({name:"Prévision NOAA",color:"#2563EB",w:2.5,dash:1,pts:fp});
+      const fxt=[];for(let y=2010;y<=new Date(gx1).getUTCFullYear();y+=2)fxt.push([Date.UTC(y,0,1),y]);
+      put("cy","g-cyf",2,`<small>Flux solaire F10.7 par mois depuis décembre 2008</small>`+chart({title:"Flux solaire F10.7 par mois",series:fser,
+        vl:[{t:Date.now(),c:"#1D2630",name:"Aujourd’hui"},{t:Date.UTC(2019,11,1),c:"#7C3AED",name:"Début du cycle 25 (déc. 2019)"}],
+        x0:fa[0][0],x1:gx1,xt:fxt,ymin:50,ymax:gmax,xtitle:"Année",ytitle:"Flux F10.7 (sfu)",fmt:q=>new Date(q[0]).toISOString().slice(0,7)+" : "+Math.round(q[1])+" sfu"})+`<span class="meta">NOAA SWPC · observatoire de Penticton (Canada) · valeurs mensuelles</span>`);
+    }else drop("cy","g-cyf");
+  }).catch(()=>{drop("meas","m-ssn");drop("cy","g-cy");drop("cy","g-cyf")});
 }
 
-/* ---------- Alertes et éruptions ---------- */
 function loadAl(){
   J("/products/alerts.json").then(d=>{if(!d.length)throw 0;
-    put("alfl","a-al",1,`<small>Dernières alertes NOAA SWPC</small><ul class="list">`+d.slice(0,6).map(a=>{const ls=a.message.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),t=ls.find(s=>/^(ALERT|WARNING|WATCH|SUMMARY|CONTINUED ALERT|EXTENDED WARNING)/.test(s))||ls[0];
-      return`<li><time>${a.issue_datetime} UTC</time>${t.slice(0,140)}</li>`}).join("")+`</ul>`)}).catch(()=>drop("alfl","a-al"));
-  J("/json/goes/primary/xray-flares-7-day.json").then(d=>{const o={X:4,M:3,C:2,B:1,A:0};
-    d=d.filter(x=>x.max_class).sort((a,b)=>o[b.max_class[0]]-o[a.max_class[0]]||parseFloat(b.max_class.slice(1))-parseFloat(a.max_class.slice(1))).slice(0,6);if(!d.length)throw 0;
-    put("alfl","a-fl",2,`<small>Éruptions des 7 derniers jours (les plus fortes), GOES</small><ul class="list">`+d.map(x=>`<li><time>${x.max_time} UTC</time><b>${x.max_class}</b></li>`).join("")+`</ul>`)}).catch(()=>drop("alfl","a-fl"));
+    put("alfl","a-al",3,`<small>Dernières alertes officielles (textes en anglais)</small><ul class="list">`+d.slice(0,6).map(a=>{const ls=a.message.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),t=ls.find(s=>/^(ALERT|WARNING|WATCH|SUMMARY|CONTINUED ALERT|EXTENDED WARNING)/.test(s))||ls[0],v=alLv(a.message,t),ty=Object.keys(TY).find(k=>t.startsWith(k));
+      return`<li data-lv="${v.n?v.n:"n"}"><time>${a.issue_datetime} UTC${ty?" · "+TY[ty]:""}</time>${v.n?`<span class="lvc" data-lv="${v.n}">${v.k}${v.n} · ${LVN[v.n]}</span> `:""}${t.slice(0,140)}</li>`}).join("")+`</ul><span class="meta">NOAA SWPC · niveau R, S ou G lu dans le message quand il y figure</span>`)}).catch(()=>drop("alfl","a-al"));
+  J("/json/goes/primary/xray-flares-7-day.json").then(d=>{
+    d=d.filter(x=>x.max_class);if(!d.length)throw 0;
+    const n=k=>d.filter(x=>x.max_class[0]===k).length,xs=n("X"),ms=n("M"),lo=d.length-xs-ms;
+    put("flc","f-x",1,`<small>Éruptions de classe X</small><span class="val">${xs}<u>sur 7 jours</u></span><span class="bdg ${xs?"bad":"nt"}">${xs?"Majeures (R3 et plus)":"Aucune"}</span><p class="ex">Les plus fortes : coupures radio HF étendues côté jour.</p>`,xs?"bad":"nt");
+    put("flc","f-m",2,`<small>Éruptions de classe M</small><span class="val">${ms}<u>sur 7 jours</u></span><span class="bdg ${ms?"warn":"nt"}">${ms?"Notables (R1 à R2)":"Aucune"}</span><p class="ex">Fortes : possibles coupures radio côté jour.</p>`,ms?"warn":"nt");
+    put("flc","f-abc",3,`<small>Éruptions A, B, C</small><span class="val">${lo}<u>sur 7 jours</u></span><span class="bdg nt">Sans importance</span><p class="ex">Faibles et fréquentes, sans effet notable.</p>`,"nt");
+    const nb=d.filter(x=>/^[MX]/.test(x.max_class)).sort((a,b)=>T(b.max_time)-T(a.max_time)).slice(0,8);
+    put("flh","a-fl",1,`<small>Éruptions M et X des 7 derniers jours</small><ul class="list">`+(nb.length?nb.map(x=>{const c=x.max_class,t=T(x.max_time),r=rOf(fc(c));return`<li data-lv="${c[0]==="X"?"x":"m"}"><time>${dtu(t)} · ${ago(t)}</time>${chip(c)}<b>R${r}</b> · ${LVN[r]}</li>`}).join(""):`<li data-lv="n">Aucune éruption M ou X sur les 7 derniers jours.</li>`)+`</ul><span class="meta">NOAA SWPC · satellite GOES · classe au maximum du flash</span>`)}).catch(()=>{["f-x","f-m","f-abc"].forEach(i=>drop("flc",i));drop("alfl","a-fl")});
+  J("/products/noaa-scales.json").then(d=>{
+    const c=d["0"],m=d["-1"];if(!c)throw 0;
+    const sc=(o,k)=>{const v=o&&o[k]&&parseInt(o[k].Scale);return isFinite(v)?v:null};
+    [["R","Éruptions : coupures radio (échelle R)",RT],["S","Particules : radiations (échelle S)",ST],["G","Terre : orage magnétique (échelle G)",GT]].forEach(([k,lab,tx],i)=>{
+      const v=sc(c,k);if(v===null){drop("scl","s-"+k);return}
+      const mx=sc(m,k);
+      put("scl","s-"+k,i+1,`<small>${lab}</small><span class="val">${k}${v}<u>${LVN[v]}</u></span><div class="seg">${LVN.map((_,j)=>`<i data-lv="${j?j:"c"}" class="${j<=v?"on":""}${j===mx?" mx":""}"></i>`).join("")}</div><p class="ex">${tx[v]}</p><span class="th">Maximum observé sur 24 h : ${mx===null?"non disponible":k+mx+" · "+LVN[mx]}</span><span class="meta">NOAA SWPC · échelles R, S, G · ${c.DateStamp} ${c.TimeStamp} UTC</span>`);
+      document.getElementById("s-"+k).dataset.lv=v?v:"c"});
+  }).catch(()=>["R","S","G"].forEach(k=>drop("scl","s-"+k)));
+  J("/json/solar_probabilities.json").then(d=>{
+    // Risque d'éruption : tableau classe x jour, avec ce que chaque classe fait sur Terre (échelle R de la NOAA).
+    const r=d[d.length-1];if(!r)throw 0;
+    const g=(p,i)=>{const v=parseFloat(r[p+"_class_"+i+"_day"]);return isFinite(v)?v:null},t0=Date.parse(r.date+"T00:00:00Z");
+    const lb=i=>isFinite(t0)?new Date(t0+(i-1)*864e5).toISOString().slice(8,10)+"/"+new Date(t0+(i-1)*864e5).toISOString().slice(5,7):"jour "+i;
+    const cl=[["c","C","fréquente, sans effet notable"],["m","M","coupure de la radio HF côté jour, quelques minutes (R1-R2)"],["x","X","coupure de la radio HF étendue côté jour, jusqu’à une heure ou plus (R3 et plus)"]];
+    const ligne=([p,L,eff])=>{const v=[1,2,3].map(i=>g(p,i));if(v.every(x=>x===null))return"";
+      return `<tr data-lv="${p}"><th>Classe ${L}<small>${eff}</small></th>`+v.map(x=>`<td>${x===null?"—":`<b>${x} %</b><s><i style="width:${Math.min(100,x)}%"></i></s>`}</td>`).join("")+`</tr>`};
+    const corps=cl.map(ligne).join("");if(!corps)throw 0;
+    put("prv","p-fl",2,`<div class="scroll"><table class="tb prob"><tr><th>Classe d’éruption</th>${[1,2,3].map(i=>`<th>${i===1?"Aujourd’hui":i===2?"Demain":"Après-demain"}<small>${lb(i)}</small></th>`).join("")}</tr>${corps}</table></div><span class="meta">NOAA SWPC · prévision émise le ${r.date}</span>`)}).catch(()=>drop("prv","p-fl"));
 }
 
-loadXr();loadWind();loadCycle();loadAl();
-setInterval(()=>{loadXr();loadWind()},6e4);
-setInterval(loadAl,3e5);
+function loadPart(){
+  J("/json/goes/primary/integral-protons-6-hour.json").then(d=>{
+    const a=d.filter(x=>/(^|[^0-9])10\s*MeV/.test(x.energy||"")&&x.flux>=0&&isFinite(T(x.time_tag))).sort((p,q)=>T(p.time_tag)-T(q.time_tag));
+    const r=a[a.length-1];if(!r)throw 0;
+    const t=T(r.time_tag),s=r.flux>=1e5?5:r.flux>=1e4?4:r.flux>=1e3?3:r.flux>=100?2:r.flux>=10?1:0;
+    card("m-pr",8,{label:"Protons énergétiques (> 10 MeV)",val:r.flux>=100?fr(Math.round(r.flux)):r.flux.toFixed(2),unit:"pfu",lv:s>=3?2:s>=1?1:0,lab:s?"S"+s+" · "+LVN[s]:"Calme (S0)",
+      ex:"Flux de protons très énergétiques mesuré par GOES. Une tempête de radiations (S1 et plus) peut perturber les satellites et la radio HF près des pôles.",
+      th:"Calme : < 10 pfu · S1 : ≥ 10 · S2 : ≥ 100 · S3 : ≥ 1 000 · S4 : ≥ 10 000 · S5 : ≥ 100 000 pfu (échelle NOAA)",
+      meta:`NOAA SWPC · satellite GOES${r.satellite?"-"+r.satellite:""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
+  }).catch(()=>drop("meas","m-pr"));
+  J("/json/goes/primary/integral-electrons-6-hour.json").then(d=>{
+    const a=d.filter(x=>/(^|[^0-9])2\s*MeV/.test(x.energy||"")&&x.flux>=0&&isFinite(T(x.time_tag))).sort((p,q)=>T(p.time_tag)-T(q.time_tag));
+    const r=a[a.length-1];if(!r)throw 0;
+    const t=T(r.time_tag);
+    card("m-el",9,{label:"Électrons énergétiques (> 2 MeV)",val:fr(Math.round(r.flux)),unit:"pfu",lv:r.flux>=1e3?1:0,lab:r.flux>=1e3?"Seuil de 1 000 pfu dépassé":"Sous le seuil",
+      ex:"Flux d’électrons à haute énergie en orbite géostationnaire. Au-dessus du seuil, les satellites peuvent accumuler de la charge électrique interne.",
+      th:"Seuil d’alerte NOAA : 1 000 pfu",
+      meta:`NOAA SWPC · satellite GOES${r.satellite?"-"+r.satellite:""} · ${hhmm(t)} UTC · ${ago(t)}`,old:Date.now()-t>18e5});
+  }).catch(()=>drop("meas","m-el"));
+}
 
-try{if(window.Lenis){const l=new Lenis();(function r(t){l.raf(t);requestAnimationFrame(r)})(0)}
-if(window.gsap)gsap.from(".disk",{opacity:0,y:24,duration:.7,ease:"power2.out"})}catch(e){}
+function loadF107(){
+  J("/products/summary/10cm-flux.json").then(d=>{
+    const v=parseFloat(d.Flux);if(!isFinite(v))throw 0;
+    const t=T(d.TimeStamp);
+    card("m-f107",7,{label:"Flux solaire F10.7",val:Math.round(v),unit:"sfu",lv:v>=150?2:v>=100?1:0,labels:LR,
+      ex:"Intensité des ondes radio émises par le Soleil à 10,7 cm. Plus elle est haute, plus le Soleil est actif et plus la haute atmosphère terrestre se dilate, ce qui freine les satellites en orbite basse.",
+      th:"Faible : < 100 · Modéré : 100 à 149 · Fort : ≥ 150 sfu (repères indicatifs)",
+      meta:`NOAA SWPC · observatoire de Penticton (Canada) · ${dtu(t)} · ${ago(t)}`,old:Date.now()-t>864e5});
+  }).catch(()=>drop("meas","m-f107"));
+  J("/json/f107_cm_flux.json").then(d=>{
+    const m=new Map();
+    d.filter(x=>x.flux>0&&isFinite(T(x.time_tag))).forEach(x=>{const k=String(x.time_tag).slice(0,10);if(!m.has(k)||x.reporting_schedule==="Noon")m.set(k,x)});
+    const a=[...m.values()].map(x=>[T(x.time_tag),+x.flux]).sort((p,q)=>p[0]-q[0]).slice(-90);
+    if(a.length<2)throw 0;
+    const v=a.map(q=>q[1]),x0=a[0][0],x1=a[a.length-1][0];
+    put("c24","g-f107",4,`<small>Flux solaire F10.7 sur 90 jours</small><p class="ex">Une mesure par jour. Le flux monte quand de grandes régions actives passent face à la Terre et retombe quand elles disparaissent derrière le bord du Soleil (rotation en 27 jours).</p>`+chart({title:"Flux solaire F10.7 sur 90 jours",W:Math.min(1280,Math.max(640,$(".w").clientWidth-80)),H:$(".w").clientWidth-80>640?220:270,series:[{name:"F10.7 (mesure du jour)",color:"#7C3AED",pts:a}],
+      x0,x1,xt:ticksN(x0,x1,336),ymin:Math.min(...v,100)-10,ymax:Math.max(...v,150)+10,xtitle:"Date (UTC), 90 derniers jours",ytitle:"Flux (sfu)",fmt:q=>dtu(q[0]).slice(0,10)+" · "+Math.round(q[1])+" sfu"})+`<span class="meta">NOAA SWPC · observatoire de Penticton (Canada)</span>`);
+  }).catch(()=>drop("c24","g-f107"));
+}
+
+let ak="3-day";
+function ace(){
+  const u=`${N}/images/ace-mag-swepam-${ak}.gif`,im=$("#aceimg"),k=ak;
+  im.onload=()=>{$("#ace").hidden=false;sync("c24")};
+  im.onerror=()=>{$("#ace").hidden=true;sync("c24")};
+  im.src=u+"?t="+Math.floor(Date.now()/3e5);
+  $("#acem").textContent="NOAA SWPC · satellite ACE · image renouvelée toutes les 5 min";
+  fetch(u,{method:"HEAD",cache:"no-store"}).then(r=>{const lm=r.headers.get("last-modified");
+    if(lm&&ak===k)$("#acem").textContent="NOAA SWPC · satellite ACE · image générée à "+hhmm(Date.parse(lm))+" UTC, "+ago(Date.parse(lm))}).catch(()=>{});
+}
+$("#aceb").onclick=e=>{const a=e.target.dataset.a;if(!a)return;ak=a;document.querySelectorAll("#aceb button").forEach(b=>b.classList.toggle("on",b.dataset.a===a));ace()};
+
+loadXr();loadXr3();loadWind();loadKp();loadCycle();loadAl();loadPart();loadF107();ace();
+setInterval(()=>{loadXr();loadWind();loadPart()},6e4);
+setInterval(()=>{loadXr3();loadKp();loadAl();ace()},3e5);
+setInterval(loadF107,36e5);
+
 </script>
+<script>
+(function(){
+  var box=document.getElementById('cmes');
+  var utc=function(x){return x.slice(8,10)+'/'+x.slice(5,7)+' '+x.slice(11,16)+' UTC'};
+  var vide=function(t){box.innerHTML='<p class="n" style="margin:0">'+t+'</p>'};
+  fetch('etat_courant.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(e){
+    if(!e||!e.cme)return vide('Données du collecteur indisponibles pour le moment.');
+    var L=e.cme.attendues||[];
+    if(!L.length)return vide('Aucune CME dirigée vers la Terre dans les simulations en cours.');
+    box.innerHTML='<table class="tb"><tr><th>Départ du Soleil</th><th>Vitesse</th><th>Arrivée estimée</th><th>Dans</th><th>Type</th><th>Simulation</th></tr>'+L.map(function(c){
+      var h=Math.round((Date.parse(c.arrivee)-Date.now())/36e5), cm=c.cmes||[];
+      var lien=/^https:\/\/ccmc\.gsfc\.nasa\.gov\//.test(c.lien||'')?'<a href="'+c.lien+'" target="_blank" rel="noopener">DONKI</a>':'—';
+      return '<tr><td>'+cm.map(function(x){return utc(x.depart)}).join('<br>')+'</td><td>'+cm.map(function(x){return Math.round(x.vitesse)+' km/s'}).join('<br>')
+        +'</td><td>'+c.arrivee.slice(8,10)+'/'+c.arrivee.slice(5,7)+' '+hUP(c.arrivee)+' ± '+c.erreur_h+' h</td><td>'+(h>0?'≈ '+h+' h':'en cours ou passée')+'</td><td>'
+        +(c.effleurement?'effleurement':c.impact_mineur?'impact mineur':'impact')+'</td><td>'+lien+'</td></tr>'}).join('')+'</table>';
+  });
+})();
+</script>
+<script src="commun.js"></script>
 </body>
 </html>

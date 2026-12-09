@@ -3,107 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veille météo spatiale France</title>
+
+<title>Météo de l’espace jusqu’au sol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#F7F5EF;--surface:#fff;--ink:#1D2630;--muted:#667080;--line:#E3E0D6;--accent:#2563EB;--accent-soft:#E6EEFD}
-@media (prefers-color-scheme:dark){:root{--bg:#14181D;--surface:#1B2027;--ink:#E6E9ED;--muted:#9AA4B0;--line:#2A313A;--accent:#7FA9F5;--accent-soft:#232D3D}}
+:root{--bg:#FBF7EF;--card:#fff;--ink:#1D2630;--mut:#6B7280;--line:#EDE3CC;
+      --vert:#16A34A;--ambre:#F59E0B;--orange:#EA580C;--rouge:#DC2626}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
-h1{font-size:1rem;font-weight:600;margin:0 8px 0 0}
-nav{display:flex;gap:6px}
-nav button{font:inherit;font-weight:500;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.essai{background:var(--ink);color:#fff;font-size:12.5px;padding:5px 20px;text-align:center}
+.essai a{color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.nom{font-weight:700;font-size:15px;padding:12px 0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{font:inherit;font-size:14.5px;font-weight:500;min-height:48px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);cursor:pointer}
 nav button:hover{color:var(--ink)}
-nav button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.open{margin-left:auto;color:var(--muted);font-size:.85rem}
-.open a{color:var(--accent);text-decoration:none}
+nav button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.profil{margin-left:auto;display:flex;align-items:center;gap:0;font-size:13px;padding:8px 0}
+.profil>span{color:var(--mut);margin-right:10px}
+.profil button{font:inherit;min-height:34px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.profil button+button{border-left:0}
+.profil button:first-of-type{border-radius:6px 0 0 6px}.profil button:last-of-type{border-radius:0 6px 6px 0}
+.profil button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.etat{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:13px;color:var(--mut);padding:7px 0;border-top:1px solid var(--line)}
+.etat #e-kp{margin-left:auto}
+.alerte{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 20px;font-size:14px;border-bottom:1px solid}
+.alerte[hidden]{display:none}
+.alerte .in2{max-width:1180px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.alerte b{font-weight:700}
+.alerte button{font:inherit;font-weight:600;min-height:34px;padding:0 12px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.alerte.n-orange{background:#FFF1E6;border-color:#F3C9A8;color:#7C2D12}
+.alerte.n-rouge{background:#FDECEC;border-color:#F2B8B8;color:#7F1D1D}
+.alerte .carre{width:10px;height:10px;flex:none}
+.alerte.n-orange .carre{background:var(--orange)}.alerte.n-rouge .carre{background:var(--rouge)}
+.etat button{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:var(--mut);cursor:pointer}
+.etat button:hover{color:var(--ink)}
+.etat i{width:8px;height:8px;background:var(--line);flex:none}
+.etat b{font-weight:600;color:var(--ink)}
+.n-vert i{background:var(--vert)}.n-jaune i{background:var(--ambre)}.n-orange i{background:var(--orange)}.n-rouge i{background:var(--rouge)}
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 iframe[hidden]{display:none}
-/* Bandeau « état global » : une pastille par partie, cliquable */
-.etat{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 18px;background:var(--surface);border-bottom:1px solid var(--line);font-size:.85rem}
-.etat .t{color:var(--muted);margin-right:2px}
-.etat button{display:inline-flex;align-items:center;gap:7px;font:inherit;padding:4px 12px 4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
-.etat button:hover{border-color:var(--muted)}
-.etat i{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
-.etat b{font-weight:600}
-.etat .maj{margin-left:auto;color:var(--muted)}
-.n-vert i{background:#2E9E44}.n-jaune i{background:#E0A800}.n-orange i{background:#E8772E}.n-rouge i{background:#D03B3B}
-@media (max-width:560px){.etat .maj{margin-left:0;width:100%}}
+@media (max-width:720px){.profil{margin-left:0}.etat #e-kp{margin-left:0}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav button{white-space:nowrap}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Veille météo spatiale France</h1>
-  <nav role="tablist" aria-label="Parties du site">
-    <button role="tab" id="t-soleil" data-v="soleil" aria-selected="true">Soleil</button>
-    <button role="tab" id="t-telecom" data-v="telecom" aria-selected="false">Télécoms</button>
-    <button role="tab" id="t-cig" data-v="cig" aria-selected="false">CIG France</button>
-  </nav>
-  <span class="open">Ouvrir seule : <a href="soleil.html">Soleil</a> · <a href="telecom.html">Télécoms</a> · <a href="cig.html">CIG France</a></span>
+  <div class="in">
+    <span class="nom">Météo de l’espace jusqu’au sol</span>
+    <nav role="tablist" aria-label="Parties du site">
+      <button role="tab" id="t-soleil" data-v="soleil" aria-selected="true">Soleil</button>
+      <button role="tab" id="t-telecom" data-v="telecom" aria-selected="false">Télécoms</button>
+      <button role="tab" id="t-cig" data-v="cig" aria-selected="false">Réseau électrique</button>
+      <button role="tab" id="t-glossaire" data-v="glossaire" aria-selected="false">Glossaire et sources</button>
+    </nav>
+    <div class="profil" role="group" aria-label="Je suis">
+      <span>Je suis</span>
+      <button type="button" data-a="pub" aria-pressed="true">Grand public</button>
+      <button type="button" data-a="pro" aria-pressed="false">Professionnel</button>
+    </div>
+    <div class="etat" aria-live="polite">
+      <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
+      <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
+      <button type="button" id="e-cig" data-v="cig"><i></i><span>Réseau : <b>…</b></span></button>
+      <span id="e-kp" title="Indice Kp planétaire, le même pour les trois parties">Kp …</span>
+    </div>
+  </div>
 </header>
-<div class="etat" aria-live="polite">
-  <span class="t">En ce moment :</span>
-  <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
-  <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
-  <button type="button" id="e-cig" data-v="cig"><i></i><span>Réseau électrique : <b>…</b></span></button>
-  <span class="maj" id="e-maj"></span>
-</div>
+<div class="alerte" id="alerte" role="alert" hidden><div class="in2"></div></div>
 <main>
   <iframe id="f-soleil" title="État du Soleil" data-src="soleil.html" hidden></iframe>
-  <iframe id="f-telecom" title="Veille SWx Télécoms" data-src="telecom.html" hidden></iframe>
-  <iframe id="f-cig" title="Veille CIG France" data-src="cig.html" hidden></iframe>
+  <iframe id="f-telecom" title="Veille télécoms" data-src="telecom.html" hidden></iframe>
+  <iframe id="f-cig" title="Veille réseau électrique" data-src="cig.html" hidden></iframe>
+  <iframe id="f-glossaire" title="Glossaire et sources" data-src="comprendre.html" hidden></iframe>
 </main>
 <script>
 (function(){
-  var views = ["soleil","telecom","cig"];
-  function show(v){
+  // Version des pages : à changer à chaque mise en ligne, pour que le navigateur ne garde pas une ancienne page
+  // en mémoire (GitHub Pages autorise 10 min de cache, et F5 ne recharge pas toujours les pages intégrées).
+  var VERSION = "20261208-1920";
+  var views = ["soleil","telecom","cig","glossaire"];
+  // adresse « #page » ou « #page/partie » (ex. #cig/previsions) : la partie est transmise à la page
+  function show(adresse){
+    var morceaux = String(adresse || "").split("/"), v = morceaux[0], partie = morceaux[1] || "";
     if (views.indexOf(v) < 0) v = "soleil";
     views.forEach(function(k){
       var f = document.getElementById("f-" + k), b = document.getElementById("t-" + k);
       var on = k === v;
-      if (on && !f.src) f.src = f.getAttribute("data-src");
+      if (on) {
+        if (!f.src) f.src = f.getAttribute("data-src") + "?v=" + VERSION + (partie ? "#" + partie : "");
+        else if (partie) { try { f.contentWindow.location.hash = partie; } catch (e) {} }
+      }
       f.hidden = !on;
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    try { history.replaceState(null, "", "#" + v); } catch (e) {}
+    try { history.replaceState(null, "", "#" + v + (partie ? "/" + partie : "")); } catch (e) {}
   }
-  document.querySelectorAll("nav button").forEach(function(b){
+  window.montrer = show;
+  var PROFILS = ["pub","pro"], profil = "pub";
+  try { var lu = localStorage.getItem("veille-aud"); if (lu === "pre" || lu === "exp") lu = "pro"; if (PROFILS.indexOf(lu) >= 0) profil = lu; } catch (e) {}
+  function choisirProfil(a){
+    profil = a;
+    try { localStorage.setItem("veille-aud", a); } catch (e) {}
+    document.querySelectorAll(".profil [data-a]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-a") === a)); });
+    views.forEach(function(k){                       // les pages déjà ouvertes changent tout de suite
+      var f = document.getElementById("f-" + k);
+      try { if (f.src && f.contentWindow.choisirProfil) f.contentWindow.choisirProfil(a); } catch (e) {}
+    });
+  }
+  document.querySelectorAll(".profil [data-a]").forEach(function(b){
+    b.addEventListener("click", function(){ choisirProfil(b.getAttribute("data-a")); });
+  });
+  choisirProfil(profil);
+  document.querySelectorAll("nav button, .etat button").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
   });
   window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
   show(location.hash.slice(1));
-  document.querySelectorAll(".etat button").forEach(function(b){
-    b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
-  });
 })();
 
-/* ---------------------------------------------------------------- bandeau « état global »
-   Une ligne pour les trois parties, avec les mêmes sources que les pages :
-   - Soleil : classe du flux X du satellite GOES (NOAA), comme la légende de la page Soleil
-     (nominal sous M1, élevé de M1 à X1, inhabituel à partir de X1) ;
-   - Télécoms : échelles R, S, G de la NOAA (0 = rien à signaler, 5 = extrême) ;
-   - Réseau électrique : niveau de vigilance publié par le collecteur de la page CIG. */
+/* État des trois parties, mêmes sources et mêmes seuils que les pages :
+   - Soleil : flux X GOES, légende de la page Soleil (nominal sous M1, élevé de M1 à X1, inhabituel dès X1) ;
+   - Télécoms : échelles NOAA R, S, G (0 vert, 1-2 ambre, 3 orange, 4-5 rouge) ;
+   - Réseau : vigilance publiée par le collecteur (etat_courant.json, un dossier plus haut).
+   Kp : le dernier Kp observé que lit le collecteur (NOAA), affiché une seule fois pour tout le site. */
 var NOAA = "https://services.swpc.noaa.gov";
 var BRUT = "https://raw.githubusercontent.com/Rom1cmoi/veille-cig-france/main/docs/";
-var COULEUR = {vert: "vert", jaune: "jaune", orange: "orange", rouge: "rouge"};
 
 function lire(url){
   return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), {cache: "no-store"})
     .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
 }
+var NIV = {};                              // dernier état connu de chaque partie
+var NOMS = {"e-soleil": ["Soleil", "soleil"], "e-telecom": ["Télécoms", "telecom"], "e-cig": ["Réseau électrique", "cig"]};
+// ?demo=orange ou ?demo=rouge : montre le bandeau tel qu'il apparaîtrait pendant une tempête (pour une présentation)
+var DEMO = (location.search.match(/[?&]demo=(orange|rouge)/) || [])[1];
+function majAlerte(){
+  var liste = Object.keys(NIV).filter(function(id){ return NIV[id].niveau === "orange" || NIV[id].niveau === "rouge"; });
+  if (DEMO) liste = ["demo"];
+  var bandeau = document.getElementById("alerte"), zone = bandeau.querySelector(".in2");
+  if (!liste.length) { bandeau.hidden = true; return; }
+  var pire = DEMO || (liste.some(function(id){ return NIV[id].niveau === "rouge"; }) ? "rouge" : "orange");
+  bandeau.className = "alerte n-" + pire;
+  zone.textContent = "";
+  var carre = document.createElement("span"); carre.className = "carre"; zone.appendChild(carre);
+  var titre = document.createElement("b"); titre.textContent = pire === "rouge" ? "Alerte rouge" : "Vigilance orange"; zone.appendChild(titre);
+  (DEMO ? [{ nom: "Réseau électrique", texte: "vigilance " + DEMO + " (démonstration, données fictives)", v: "cig" }]
+        : liste.map(function(id){ return { nom: NOMS[id][0], texte: NIV[id].texte, v: NOMS[id][1] }; })
+  ).forEach(function(x){
+    var t = document.createElement("span"); t.textContent = x.nom + " : " + x.texte; zone.appendChild(t);
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Voir " + x.nom;
+    b.addEventListener("click", function(){ window.montrer(x.v + "/maintenant"); }); zone.appendChild(b);
+  });
+  bandeau.hidden = false;
+}
 function pastille(id, texte, niveau, detail){
+  NIV[id] = { niveau: niveau, texte: texte }; majAlerte();
   var b = document.getElementById(id);
   b.className = niveau ? "n-" + niveau : "";
   b.querySelector("b").textContent = texte;
   b.title = detail || "";
 }
-function classeX(flux){                      // 3,2e-6 W/m² -> « C3.2 »
-  var lettres = [["X", 1e-4], ["M", 1e-5], ["C", 1e-6], ["B", 1e-7], ["A", 1e-8]];
-  for (var i = 0; i < lettres.length; i++)
-    if (flux >= lettres[i][1]) return lettres[i][0] + (flux / lettres[i][1]).toFixed(1);
+function classeX(flux){
+  var l = [["X", 1e-4], ["M", 1e-5], ["C", 1e-6], ["B", 1e-7], ["A", 1e-8]];
+  for (var i = 0; i < l.length; i++) if (flux >= l[i][1]) return l[i][0] + (flux / l[i][1]).toFixed(1);
   return "A0.0";
+}
+function texteKp(x){                       // 1,67 -> « 2− », 1,33 -> « 1+ », 2 -> « 2 »
+  var n = Math.round(x * 3) / 3, e = Math.round(n), r = n - e;
+  return e + (r > 0.1 ? "+" : r < -0.1 ? "−" : "");
 }
 
 function etatSoleil(){
@@ -111,12 +181,10 @@ function etatSoleil(){
     var x = (d || []).filter(function(e){ return e.energy === "0.1-0.8nm" && e.flux > 0; });
     if (!x.length) return pastille("e-soleil", "indisponible", null, "Flux X de la NOAA illisible");
     var f = x[x.length - 1].flux;
-    var niv = f >= 1e-4 ? ["inhabituel", "rouge"] : f >= 1e-5 ? ["élevé", "orange"] : ["calme", "vert"];
-    pastille("e-soleil", niv[0] + " (" + classeX(f) + ")", niv[1],
-             "Flux X du satellite GOES (NOAA) : classe " + classeX(f));
+    var niv = f >= 1e-4 ? ["inhabituel", "rouge"] : f >= 1e-5 ? ["élevé", "jaune"] : ["nominal", "vert"];
+    pastille("e-soleil", niv[0] + " (" + classeX(f) + ")", niv[1], "Flux X du satellite GOES (NOAA)");
   });
 }
-
 function etatTelecom(){
   return lire(NOAA + "/products/noaa-scales.json").then(function(d){
     var c = d && d["0"];
@@ -124,33 +192,26 @@ function etatTelecom(){
     var n = function(k){ return parseInt((c[k] || {}).Scale, 10) || 0; };
     var pire = Math.max(n("R"), n("S"), n("G"));
     var niv = pire >= 4 ? "rouge" : pire === 3 ? "orange" : pire >= 1 ? "jaune" : "vert";
-    pastille("e-telecom", "R" + n("R") + " S" + n("S") + " G" + n("G"), niv,
-             "Échelles NOAA : R blackout radio, S tempête de radiation, G orage géomagnétique (0 à 5)");
+    pastille("e-telecom", "R" + n("R") + " S" + n("S") + " G" + n("G"), niv, "Échelles NOAA R, S, G (0 à 5)");
   });
 }
-
 function etatCig(){
   var age = function(e){ return e && e.genere ? (Date.now() - Date.parse(e.genere)) / 6e4 : 1e9; };
   return lire("etat_courant.json").then(function(e){
     if (age(e) <= 15) return e;
     return lire(BRUT + "etat_courant.json").then(function(r){ return age(r) < age(e) ? r : e; });
   }).then(function(e){
+    var kp = e && e.kp && e.kp.observe;
+    document.getElementById("e-kp").textContent = kp
+      ? "Kp " + texteKp(kp.kp) + " · NOAA · " + kp.t.slice(11, 13) + " h UTC" : "Kp indisponible";
     var b = e && e.bulletins;
     if (!b || !b.niveau || age(e) > 60)
       return pastille("e-cig", "indisponible", null, "Pas de données récentes du collecteur");
-    var accord = function(n){ return n === "vert" ? "verte" : n; };   // « vigilance verte », « jaune »…
-    var texte = "vigilance " + accord(b.niveau);
-    if (b.niveau_defavorable && b.niveau_defavorable !== b.niveau) texte += " (à surveiller : " + b.niveau_defavorable + ")";
-    pastille("e-cig", texte, COULEUR[b.niveau] || null, "Courants induits dans le réseau 400 kV, page CIG France");
+    var accord = function(n){ return n === "vert" ? "verte" : n; };
+    pastille("e-cig", "vigilance " + accord(b.niveau), b.niveau, "Courants induits dans le réseau 400 kV");
   });
 }
-
-function etat(){
-  Promise.all([etatSoleil(), etatTelecom(), etatCig()]).then(function(){
-    var h = new Date().toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris"});
-    document.getElementById("e-maj").textContent = "mis à jour à " + h;
-  });
-}
+function etat(){ etatSoleil(); etatTelecom(); etatCig(); }
 etat();
 setInterval(etat, 5 * 60 * 1000);
 </script>
