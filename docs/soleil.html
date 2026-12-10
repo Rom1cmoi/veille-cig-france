@@ -261,7 +261,9 @@ button.on:hover{background:var(--sun)}.mode button.on:hover{background:var(--blu
 </div>
 <script>
 const $=s=>document.querySelector(s),N="https://services.swpc.noaa.gov";
-const J=u=>fetch(N+u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const J1=u=>fetch(N+u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+// Données GOES : satellite principal, sinon satellite de secours (même format), si le principal échoue ou est vide.
+const J=u=>u.includes("/goes/primary/")?J1(u).then(d=>{if(Array.isArray(d)&&!d.length)throw 0;return d}).catch(()=>J1(u.replace("/goes/primary/","/goes/secondary/"))):J1(u);
 const T=s=>Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(s)?s:String(s).replace(" ","T")+"Z");
 const hhmm=t=>new Date(t).toISOString().slice(11,16);
 const dtu=t=>new Date(t).toISOString().slice(0,16).replace("T"," ")+" UTC";
