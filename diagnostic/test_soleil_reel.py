@@ -4,7 +4,7 @@ et dans diagnostic/sat_*.png."""
 import asyncio, time
 from playwright.async_api import async_playwright
 
-URL = "https://rom1cmoi.github.io/veille-cig-france/satellites.html?v=2"
+URL = "https://rom1cmoi.github.io/veille-cig-france/satellites.html?v=3"
 
 
 async def main():
@@ -24,16 +24,19 @@ async def main():
         t0 = time.time()
         await pg.wait_for_timeout(20000)
         await pg.screenshot(path="diagnostic/sat_accueil.png", full_page=True)
-        for nom in ("ISS", "ASTRA 1KR"):
+        for nom in ("ISS (ZARYA)", "ASTRA 1KR"):
             await pg.fill("#recherche", nom)
-            await pg.wait_for_timeout(6000)
+            for _ in range(12):
+                await pg.wait_for_timeout(3000)
+                if "Recherche" not in (await pg.inner_text("#resultats")): break
             items = await pg.eval_on_selector_all("#resultats li", "l=>l.slice(0,5).map(x=>x.innerText.replace(/\\s+/g,' '))")
             print("RECHERCHE", nom, "->", items)
             if items:
                 await pg.click("#resultats li >> nth=0")
                 await pg.wait_for_timeout(15000)
         await pg.screenshot(path="diagnostic/sat_choix.png", full_page=True)
-        print("TEXTE", (await pg.inner_text("body"))[:1800].replace("\n", " | "))
+        await pg.wait_for_timeout(10000)
+        print("CARTES", (await pg.inner_text("#grille-satellites")).replace("\n", " | "))
         for partie in ("previsions", "historique"):
             await pg.click(f'.parties [data-p="{partie}"]'); await pg.wait_for_timeout(3000)
             await pg.screenshot(path=f"diagnostic/sat_{partie}.png", full_page=True)

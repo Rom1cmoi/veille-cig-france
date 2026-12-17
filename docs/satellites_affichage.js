@@ -544,6 +544,7 @@ function htmlCarte(id, e) {
          <div class="sat-meta">Densité atmosphérique à la position actuelle</div>`
       : `<div class="sat-meta">Traînée non applicable (${esc(reg)}).</div>`;
     corps = `
+      <div class="sat-risques" data-bilan="${esc(id)}">${bilanSatellite(e)}</div>
       ${trainee}
       <div class="sat-ligne"><span>Périgée / Apogée</span><span>${o.perigee.toFixed(0)} / ${o.apogee.toFixed(0)} km</span></div>
       <div class="sat-ligne"><span>Inclinaison</span><span>${o.inclinaison.toFixed(1)}°</span></div>
@@ -563,6 +564,48 @@ function htmlCarte(id, e) {
       </header>
       ${corps}
     </article>`;
+}
+
+let hp30Courant = null;          // dernière valeur de Hp30 (collecteur du site)
+
+function bilanSatellite(e) {
+  if (e.etat !== "ok") return "";
+  const reg = regimeAffiche(e), L = [];
+  const ligne = (n, titre, txt) =>
+    `<div class="sat-r"><span class="sat-n n${n === null ? "x" : n}">${titre}</span><span>${txt}</span></div>`;
+  const S = niveauP10Courant ? parseInt(niveauP10Courant.slice(1), 10) : null;
+  const nS = S === null ? null : S === 0 ? 0 : S <= 2 ? (S === 1 ? 1 : 2) : 3;
+  if (reg === "LEO") {
+    const h = hp30Courant, hp = h === null ? "" : " (Hp30 " + h.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + ")";
+    if (h === null) L.push(ligne(null, "Traînée", "agitation géomagnétique indisponible pour le moment."));
+    else if (h < 4) L.push(ligne(0, "Traînée", "normale : pas d'orage en cours" + hp + "."));
+    else if (h < 5) L.push(ligne(1, "Traînée", "un peu accrue : champ magnétique agité" + hp + "."));
+    else if (h < 7) L.push(ligne(2, "Traînée", "accrue : orage en cours" + hp + ". La densité augmente, le satellite descend plus vite et sa position prévue devient moins précise."));
+    else L.push(ligne(3, "Traînée", "forte : orage fort" + hp + ". Forte hausse de la densité : surveiller l'orbite et les prévisions de position."));
+    const incl = e.orbite.inclinaison;
+    if (S === null) L.push(ligne(null, "Protons", "mesure indisponible pour le moment."));
+    else if (S === 0) L.push(ligne(0, "Protons", "calme (S0)."));
+    else L.push(ligne(nS, "Protons", `événement en cours (S${S}) : ` + (incl >= 50
+      ? `orbite inclinée de ${incl.toFixed(0)}°, exposée aux protons au-dessus des hautes latitudes.`
+      : `orbite peu inclinée (${incl.toFixed(0)}°), en grande partie protégée par le champ magnétique terrestre.`)));
+  } else {
+    if (S === null) L.push(ligne(null, "Protons", "mesure indisponible pour le moment."));
+    else L.push(ligne(nS, "Protons", S === 0 ? "calme (S0) : pas de risque particulier d'effets singuliers."
+      : `événement en cours (S${S}) : risque d'effets singuliers, voir le détail plus bas.`));
+    const nE = niveauFluenceE === "Fort" ? 3 : (niveauFluxE === "Fort" || niveauFluenceE === "Modéré") ? 2 : 0;
+    L.push(ligne(nE, "Charge interne", nE === 0 ? "risque faible (électrons de plus de 2 MeV)."
+      : nE === 2 ? "risque accru : électrons de plus de 2 MeV élevés, voir le détail plus bas."
+      : "risque fort : beaucoup d'électrons reçus ces trois derniers jours, voir le détail plus bas."));
+  }
+  return `<div class="sat-titre-r">Ce qui le concerne maintenant</div>` + L.join("");
+}
+
+// met à jour le bilan de chaque carte quand un niveau change (Hp30, protons, électrons)
+function majBilans() {
+  document.querySelectorAll("[data-bilan]").forEach((el) => {
+    const e = selection.get(el.dataset.bilan);
+    if (e) el.innerHTML = bilanSatellite(e);
+  });
 }
 
 function majCarte(id) {
@@ -614,6 +657,7 @@ let niveauP10Courant = null;
 let tendanceP10Courante = null;
 
 function majRecoProtons() {
+  majBilans();
   if (!niveauP10Courant) return;
   const reco = RECO_PROTONS[niveauP10Courant];
   const phrase = (tendanceP10Courante && niveauP10Courant !== "S0")
@@ -625,6 +669,7 @@ let niveauFluxE = "Calme";
 let niveauFluenceE = "Calme";
 
 function majRecoElectrons() {
+  majBilans();
   const reco = RECO_FLUENCE[niveauFluenceE] && niveauFluenceE === "Fort"
     ? RECO_FLUENCE.Rouge
     : (niveauFluxE === "Fort" ? RECO_ELECTRONS.Fort
@@ -1048,6 +1093,7 @@ function dessinerCourbe(idConteneur, donnees, options = {}) {
 
 async function afficherGraphHp30() {
   const donnees = await recupererSerieHp30();
+  if (donnees.length) { hp30Courant = donnees[donnees.length - 1].valeur; majBilans(); }
 
   afficherGraphiqueBarres({
     conteneur: "graph-hp30",
