@@ -1,29 +1,41 @@
-"""Test réel du site en service, depuis GitHub : chaque page s'ouvre sans erreur JavaScript, l'image du Soleil
-s'affiche, les quatre parties répondent. Sortie : journal du workflow."""
-import asyncio
+"""Test réel de la page Satellites du collègue (publiée seule dans /apercu/), depuis GitHub :
+chargement, erreurs, requêtes en échec, recherche d'un satellite LEO (ISS) et d'un GEO. Captures dans le journal
+et dans diagnostic/sat_*.png."""
+import asyncio, time
 from playwright.async_api import async_playwright
 
-BASE = "https://rom1cmoi.github.io/veille-cig-france/"
+URL = "https://rom1cmoi.github.io/veille-cig-france/apercu/satellites.html?v=1"
 
 
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for page in ("index.html", "soleil.html", "telecom.html", "cig.html", "comprendre.html", "apercu/"):
-            pg = await (await b.new_context(viewport={"width": 1280, "height": 900})).new_page()
-            err = []
-            pg.on("pageerror", lambda e: err.append(str(e)[:160]))
-            await pg.goto(BASE + page + ("?v=mes" if not page.endswith("/") else ""), wait_until="load")
+        pg = await (await b.new_context(viewport={"width": 1366, "height": 900})).new_page()
+        err, rep = [], []
+        pg.on("pageerror", lambda e: err.append(str(e)[:200]))
+        pg.on("console", lambda m: err.append("console: " + m.text[:200]) if m.type == "error" else None)
+        t0 = time.time()
+        pg.on("requestfailed", lambda r: rep.append(f"ÉCHEC {r.url[:110]} {r.failure}"))
+        pg.on("response", lambda r: rep.append(f"{r.status} {time.time()-t0:5.1f}s {r.url[:110]}") if "github.io" not in r.url and "jsdelivr" not in r.url else None)
+        for _ in range(30):                     # attendre la mise en ligne par GitHub Pages
+            r = await pg.goto(URL, wait_until="load")
+            if r and r.ok: break
+            await pg.wait_for_timeout(10000)
+        t0 = time.time()
+        await pg.wait_for_timeout(20000)
+        await pg.screenshot(path="diagnostic/sat_accueil.png", full_page=True)
+        for nom in ("ISS", "ASTRA 1KR"):
+            await pg.fill("#recherche", nom)
             await pg.wait_for_timeout(6000)
-            info = {"adresse_finale": pg.url[-40:], "titre": await pg.title()}
-            if page != "index.html" and not page.endswith("/") and page != "comprendre.html":
-                info["menu"] = await pg.evaluate("[...document.querySelectorAll('.parties [data-p], .parties [data-tab]')].map(b=>b.textContent.trim())")
-            if page == "soleil.html":
-                info["image"] = await pg.evaluate("(()=>{const i=document.getElementById('sun');return i.complete&&i.naturalWidth>0})()")
-                info["legende"] = (await pg.text_content("#stamp"))[:120]
-                await pg.click('.parties [data-p="previsions"]'); await pg.wait_for_timeout(1500)
-                info["risque_eruption"] = await pg.evaluate("(()=>{const t=document.querySelector('.prob');return t?t.innerText.replace(/\\s+/g,' ').slice(0,200):null})()")
-            print("PAGE", page, info, "| erreurs :", err)
+            items = await pg.eval_on_selector_all("#resultats li", "l=>l.slice(0,5).map(x=>x.innerText.replace(/\\s+/g,' '))")
+            print("RECHERCHE", nom, "->", items)
+            if items:
+                await pg.click("#resultats li >> nth=0")
+                await pg.wait_for_timeout(15000)
+        await pg.screenshot(path="diagnostic/sat_choix.png", full_page=True)
+        print("TEXTE", (await pg.inner_text("body"))[:2500].replace("\n", " | "))
+        print("REQUETES", rep[:40])
+        print("ERREURS", err[:15])
         await b.close()
 
 asyncio.run(main())

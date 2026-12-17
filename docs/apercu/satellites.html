@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><title>Service opérateurs satellites</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="satellites_style.css">
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Service opérateurs satellites</h1>
+      <p class="sub">Visualisez les évènements météorologiques qui peuvent affecter votre satellite.</p>
+    </div>
+  </header>
+
+  <div id="bandeau-controle">
+    <div id="recherche-conteneur">
+      <button id="bouton-liste" type="button" aria-label="Afficher l'historique">▾</button>
+      <input id="recherche" type="text" placeholder="Ajouter un satellite…" autocomplete="off">
+      <ul id="resultats"></ul>
+    </div>
+    <div id="selection-info">
+      <span id="compteur-sat">0 satellite sélectionné</span>
+      <button id="actualiser-selection" type="button" hidden>Actualiser</button>
+      <button id="vider-selection" type="button" hidden>Supprimer la sélection</button>
+    </div>
+  </div>
+
+  <section id="section-satellites" class="card-section">
+    <p id="etat-vide" class="message">Aucun satellite sélectionné. Recherchez-en un pour afficher sa carte.</p>
+    <div id="grille-satellites" aria-live="polite"></div>
+  </section>
+
+  <!--<section class="card-section" aria-label="Section orbites GEO/MEO" id="section-leo" data-orbite="LEO">
+  <h1>LEO</h1>
+
+  Deuxième carte opérationnelle : traînée pour les missions LEO.
+  <section class="card" aria-label="Traînée en orbite basse" aria-live="polite">
+    <h2>Traînée atmosphérique</h2>
+    <p>Densité atmosphérique autour du satellite : <strong id="densite-valeur">-</strong> kg/m<sup>3</sup> (modèle NRLMSIS de la NASA)</p> 
+    <div class="see-card" id="drag-card"></div>
+  </section>
+  </section>-->
+
+  <!--<section id="section-carte" class="carte-densite">
+    <h2>Densité atmosphérique et position des satellites</h2>
+    <div class="carte-wrap">
+      <canvas id="carte-canvas" width="720" height="360"></canvas>
+      <div id="carte-legende"></div>
+    </div>
+    <div class="carte-curseur">
+      <div id="carte-regle"></div>
+      <input type="range" id="carte-alt" min="200" max="1000" step="5" value="500">
+      <output id="carte-alt-val">500 km</output>
+    </div>
+    <p id="carte-info" class="carte-info"></p>
+  </section>-->
+
+  <section class="card-section" aria-label="Section orbites GEO/MEO" id="section-geo" hidden>
+  <h1>GEO/MEO</h1>
+
+  <!--Première carte opérationnelle-->
+  <section class="card" aria-label="Protons énergétiques et risque SEE" aria-live="polite">
+    <h2>Protons énergétiques / risque SEE</h2>
+    <div class="cards-box">
+      <div class="card carte-indicateur">
+        <h2>Flux de protons > 10 MeV</h2>
+        <p class="source">Source : satellite GOES primary (NOAA SWPC)</p>
+
+        <!--Petite carte : valeur en temps réel-->
+        <div class="sous-carte">
+          <span class="sous-carte-titre">Flux mesuré</span>
+          <div class="valeur-flux">
+            <strong id="p10c-valeur">—</strong>
+            <span class="unite">pfu</span>
+          </div>
+        </div>
+
+        <!--Niveau NOAA-->
+        <div class="niveau">
+          <span id="p10c-badge" class="badge">—</span>
+          <span id="p10c-libelle">—</span>
+        </div>
+
+        <!--Heure de la dernière mesure-->
+        <p class="horodatage">
+          Dernière mesure : <span id="p10c-date">—</span>
+        </p>
+
+        <p id="p10c-message" class="message" role="status">Chargement…</p>
+      </div>
+
+
+      <!----------------------------- TENDANCE Protons -------------------------------->
+      <div class="card carte-indicateur">
+        <h2>Tendance protons > 10 MeV</h2>
+
+        <div class="sous-carte">
+          <span class="sous-carte-titre">Evolution</span>
+          <div class="evolution-box">
+            <p style="font-size:2.5rem; margin:0;"><span id="p10t-fleche">—</span></p>
+            <p style="font-size:25px;"><strong id="p10t-texte">—</strong></p>
+          </div>
+          <p style="font-size:1rem; margin:0; color: var(--muted);"><span id="evo-ratio">Ratio</span></p>
+          <p style="font-size:0.8rem; margin:0; color: var(--muted);">par rapport à 3 heures auparavant</p>
+        </div>
+
+        <p id="p10t-message" class ="message" role="status"></p>
+      
+      </div>
+
+      <div class="card carte-indicateur">
+        <h2>Impact et recommandation</h2>
+        <div id="reco-protons" class="reco-card"></div>
+      </div>
+
+    </div>
+    <p class="sub">Indications automatiques à titre informatif, non validées par un opérateur. Se référer aux bulletins officiels.</p>
+
+  </section>
+
+  <section class="card" aria-label="Charge interne">
+    <h2>Electrons énergétiques - Charge interne</h2>
+    <div class="cards-box">
+      <div class="card carte-indicateur">
+        <h2>Flux d'électrons > 2 MeV</h2>
+        <p class="source">Source : satellite GOES primary (NOAA SWPC)</p>
+
+        <!-- Petite carte : valeur en temps réel -->
+        <div class="sous-carte">
+          <span class="sous-carte-titre">Flux mesuré</span>
+          <div class="valeur-flux">
+            <span id="e2c-badge" class="badge"><strong id="e2c-valeur">—</strong>
+            <span id="e2c-unite" class="unite">pfu</span></span>
+          </div>
+        </div>
+
+        <!-- Heure de la dernière mesure -->
+        <p class="horodatage">
+          Dernière mesure : <span id="e2c-date">—</span>
+        </p>
+
+        <p id="e2c-message" class="message" role="status">Chargement…</p>
+      </div>
+
+      <div class="card carte-indicateur">
+        <h2>Accumulation sur les 3 derniers jours</h2>
+        <p class="source">Source : satellite GOES primary (NOAA SWPC)</p>
+
+        <!-- Petite carte : valeur en temps réel -->
+        <div class="sous-carte">
+          <span class="sous-carte-titre">Flux cumulé sur 3 jours</span>
+          <div class="valeur-flux">
+            <span id="fluencec-badge" class="badge"><strong id="fluencec-valeur">—</strong>
+            <span id="fluencec-unite" class="unite">pfu</span></span>
+          </div>
+        </div>
+
+        <!-- Date de début et de fin de l'intervalle de mesure -->
+        <p class="horodatage">
+          Date de début : <span id="fluencec-date-debut">—</span>
+        </p>
+        <p class="horodatage">
+          Date de fin : <span id="fluencec-date-fin">—</span>
+        </p>
+
+        <p id="fluencec-message" class="message" role="status">Chargement…</p>
+      </div>
+
+      <div class="card carte-indicateur">
+        <h2>Impact et recommandations</h2>
+        <div id="reco-electrons" class="reco-card"></div>
+      </div>
+    
+    </div>
+    <p class="sub">Indications automatiques à titre informatif, non validées par un opérateur. Se référer aux bulletins officiels.</p>
+  </section>
+  </section>
+
+  <!--Troisième carte opérationnelle : conditions ionosphériques au-dessus d'une station polaire.
+  <section class="card" aria-label="Ionosphère, GNSS et liaisons" aria-live="polite">
+    <h2>Ionosphère / GNSS et liaisons</h2>
+    <div class="see-card" id="iono-card"></div>
+  </section>-->
+
+  <!---<section class="card" aria-label="Conditions 24H">
+    <h2>Conditions des dernières 24 heures</h2>
+    <ul class="events" id="events"></ul>
+  </section>--->
+
+  <section class="card" aria-label="Evolution des indices">
+    <h2>Evolution des indices</h2>
+    <ul class="events" id="events"></ul>
+
+    <div class="graphs">
+      <h2>Hp30</h2>
+      <div id="graph-hp30" class="bloc-graph bloc-large"></div>
+    </div>
+    <div class="graphs">
+      <div id="courbe-vent-vitesse" class="bloc-graph"></div>
+      <div id="courbe-vent-temperature" class="bloc-graph"></div>
+      <div id="courbe-vent-densite" class="bloc-graph"></div>
+      <div id="courbe-bz" class="bloc-graph"></div>
+      <div id="courbe-dst" class="bloc-graph"></div>
+      <div id="courbe-f107" class="bloc-graph"></div>
+      <div id="courbe-p3days" class="bloc-graph"></div>
+      <div id="courbe-e3days" class="bloc-graph"></div>
+
+
+      <!-- prochaines courbes : même modèle, elles se rangent seules par deux -->
+      <!-- <div id="courbe-vitesse" class="bloc-graph"></div> -->
+    </div>
+  </section>
+
+  <!---<section class="card" aria-label="Activité solaire">
+    <h2>Activité solaire</h2>
+    <ul class="events" id="events"></ul>
+  </section>--->
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@6.0.0/dist/satellite.min.js"></script>
+<!-- satellite.js : bibliotheque pour propager l'orbite d'un satellite à partir des données CelesTrak -->
+
+<script src="satellites_donnees.js"></script>
+<script src="satellites_affichage.js"></script>
+<!--<script src="carte_densite.js"></script>-->
+
+</body>
+</html>
