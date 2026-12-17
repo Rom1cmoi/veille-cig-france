@@ -57,6 +57,7 @@ iframe[hidden]{display:none}
       <button role="tab" id="t-soleil" data-v="soleil" aria-selected="true">Soleil</button>
       <button role="tab" id="t-telecom" data-v="telecom" aria-selected="false">Télécoms</button>
       <button role="tab" id="t-cig" data-v="cig" aria-selected="false">Réseau électrique</button>
+      <button role="tab" id="t-sat" data-v="sat" aria-selected="false">Satellites</button>
       <button role="tab" id="t-glossaire" data-v="glossaire" aria-selected="false">Glossaire et sources</button>
     </nav>
     <div class="profil" role="group" aria-label="Je suis">
@@ -68,7 +69,8 @@ iframe[hidden]{display:none}
       <button type="button" id="e-soleil" data-v="soleil"><i></i><span>Soleil : <b>…</b></span></button>
       <button type="button" id="e-telecom" data-v="telecom"><i></i><span>Télécoms : <b>…</b></span></button>
       <button type="button" id="e-cig" data-v="cig"><i></i><span>Réseau : <b>…</b></span></button>
-      <span id="e-kp" title="Indice Kp planétaire, le même pour les trois parties">Kp …</span>
+      <button type="button" id="e-sat" data-v="sat"><i></i><span>Satellites : <b>…</b></span></button>
+      <span id="e-kp" title="Indice Kp planétaire, le même pour toutes les parties">Kp …</span>
     </div>
   </div>
 </header>
@@ -77,14 +79,15 @@ iframe[hidden]{display:none}
   <iframe id="f-soleil" title="État du Soleil" data-src="soleil.html" hidden></iframe>
   <iframe id="f-telecom" title="Veille télécoms" data-src="telecom.html" hidden></iframe>
   <iframe id="f-cig" title="Veille réseau électrique" data-src="cig.html" hidden></iframe>
+  <iframe id="f-sat" title="Satellites" data-src="satellites.html" hidden></iframe>
   <iframe id="f-glossaire" title="Glossaire et sources" data-src="comprendre.html" hidden></iframe>
 </main>
 <script>
 (function(){
   // Version des pages : à changer à chaque mise en ligne, pour que le navigateur ne garde pas une ancienne page
   // en mémoire (GitHub Pages autorise 10 min de cache, et F5 ne recharge pas toujours les pages intégrées).
-  var VERSION = "20261210-0840";
-  var views = ["soleil","telecom","cig","glossaire"];
+  var VERSION = "20261217-1500";
+  var views = ["soleil","telecom","cig","sat","glossaire"];
   // adresse « #page » ou « #page/partie » (ex. #cig/previsions) : la partie est transmise à la page
   function show(adresse){
     var morceaux = String(adresse || "").split("/"), v = morceaux[0], partie = morceaux[1] || "";
@@ -124,10 +127,11 @@ iframe[hidden]{display:none}
   show(location.hash.slice(1));
 })();
 
-/* État des trois parties, mêmes sources et mêmes seuils que les pages :
+/* État des quatre parties, mêmes sources et mêmes seuils que les pages :
    - Soleil : flux X GOES, légende de la page Soleil (nominal sous M1, élevé de M1 à X1, inhabituel dès X1) ;
    - Télécoms : échelles NOAA R, S, G (0 vert, 1-2 ambre, 3 orange, 4-5 rouge) ;
-   - Réseau : vigilance publiée par le collecteur (etat_courant.json, un dossier plus haut).
+   - Réseau : vigilance publiée par le collecteur (etat_courant.json) ;
+   - Satellites : échelle S de la NOAA (protons) et électrons de plus de 2 MeV de GOES (alerte NOAA dès 1 000 pfu).
    Kp : le dernier Kp observé que lit le collecteur (NOAA), affiché une seule fois pour tout le site. */
 var NOAA = "https://services.swpc.noaa.gov";
 var BRUT = "https://raw.githubusercontent.com/Rom1cmoi/veille-cig-france/main/docs/";
@@ -137,7 +141,8 @@ function lire(url){
     .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
 }
 var NIV = {};                              // dernier état connu de chaque partie
-var NOMS = {"e-soleil": ["Soleil", "soleil"], "e-telecom": ["Télécoms", "telecom"], "e-cig": ["Réseau électrique", "cig"]};
+var NOMS = {"e-soleil": ["Soleil", "soleil"], "e-telecom": ["Télécoms", "telecom"], "e-cig": ["Réseau électrique", "cig"],
+            "e-sat": ["Satellites", "sat"]};
 // ?demo=orange ou ?demo=rouge : montre le bandeau tel qu'il apparaîtrait pendant une tempête (pour une présentation)
 var DEMO = (location.search.match(/[?&]demo=(orange|rouge)/) || [])[1];
 function majAlerte(){
@@ -215,7 +220,24 @@ function etatCig(){
     pastille("e-cig", "vigilance " + accord(b.niveau), b.niveau, "Courants induits dans le réseau 400 kV");
   });
 }
-function etat(){ etatSoleil(); etatTelecom(); etatCig(); }
+function etatSat(){
+  // échelle S (protons > 10 MeV) : 0 vert, 1-2 jaune, 3 orange, 4-5 rouge ; électrons > 2 MeV ≥ 1 000 pfu : jaune au moins
+  var elec = function(d){ return (d || []).filter(function(e){ return e.energy === ">=2 MeV" && e.flux > 0; }); };
+  return Promise.all([
+    lire(NOAA + "/products/noaa-scales.json"),
+    lire(NOAA + "/json/goes/primary/integral-electrons-6-hour.json").then(function(d){
+      return elec(d).length ? d : lire(NOAA + "/json/goes/secondary/integral-electrons-6-hour.json"); })
+  ]).then(function(r){
+    var c = r[0] && r[0]["0"], e = elec(r[1]);
+    if (!c && !e.length) return pastille("e-sat", "indisponible", null, "Données NOAA illisibles");
+    var S = c ? (parseInt((c.S || {}).Scale, 10) || 0) : null, f = e.length ? e[e.length - 1].flux : null;
+    var niv = S === null ? "vert" : S >= 4 ? "rouge" : S === 3 ? "orange" : S >= 1 ? "jaune" : "vert";
+    if (f !== null && f >= 1000 && niv === "vert") niv = "jaune";
+    var txt = (S === null ? "S ?" : "S" + S) + (f === null ? "" : f >= 1000 ? " · électrons élevés" : " · électrons normaux");
+    pastille("e-sat", txt, niv, "Protons (échelle S de la NOAA) et électrons de plus de 2 MeV (GOES)");
+  });
+}
+function etat(){ etatSoleil(); etatTelecom(); etatCig(); etatSat(); }
 etat();
 setInterval(etat, 5 * 60 * 1000);
 </script>

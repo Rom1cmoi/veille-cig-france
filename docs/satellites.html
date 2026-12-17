@@ -1,19 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><title>Service opérateurs satellites</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellites · Météo de l’espace jusqu’au sol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="satellites_style.css">
+<link rel="stylesheet" href="commun.css">
+<style>
+/* Habillage du site : mêmes couleurs de fond, de texte et de traits, même police, page claire comme les trois
+   autres (le cadre du site est clair). Les couleurs de niveau de la page sont gardées. */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --bg:#FBF7EF;--surface:#fff;--fg:#1D2630;--muted:#6B7280;--line:#EDE3CC;--accent:#5B21B6;--accent-soft:#F3EEFB;--on-accent:#fff;
+  --lv0-bg:#e7efe7;--lv0-fg:#2f5a30;--lv1-bg:#f2eed8;--lv1-fg:#6a5a14;--lv2-bg:#f2e3d4;--lv2-fg:#86481a;--lv3-bg:#efd9d9;--lv3-fg:#8a2b2b;
+  --err:#8a2b2b;--font-body:Inter,system-ui,sans-serif;color-scheme:light}
+.wrap{max-width:1180px}
+header{border-bottom:0;padding-bottom:0}
+header h1{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.1}
+header h1 span{color:#6D28D9}
+header .sub{margin-top:10px}
+.prob{border-collapse:collapse;width:100%;min-width:420px}
+.prob th,.prob td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.prob th small{display:block;font-weight:400;color:var(--muted)}
+.prob td b{display:block;font-variant-numeric:tabular-nums}
+.prob td s{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:4px;text-decoration:none}
+.prob td s i{display:block;height:100%;border-radius:3px;background:#6D28D9}
+.cmp p{max-width:75ch}.cmp ul{margin:6px 0 0;padding-left:18px}
+.seuils{border-collapse:collapse;margin-top:8px}.seuils td,.seuils th{padding:4px 12px 4px 0;text-align:left;border-top:1px solid var(--line)}
+</style>
 </head>
 
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Service opérateurs satellites</h1>
-      <p class="sub">Visualisez les évènements météorologiques qui peuvent affecter votre satellite.</p>
+      <h1>Les satellites,<br><span>face à la météo de l’espace</span></h1>
+      <p class="sub">Service pour les opérateurs : ajoutez vos satellites pour voir les risques qui les concernent. Heures en UTC.</p>
     </div>
   </header>
-
+<nav class="parties" aria-label="Parties de la page"><button type="button" data-p="maintenant">Maintenant</button><button type="button" data-p="comprendre">Comprendre</button><button type="button" data-p="previsions">Prévisions</button><button type="button" data-p="historique">Historique</button></nav>
+<div data-partie="maintenant">
   <div id="bandeau-controle">
     <div id="recherche-conteneur">
       <button id="bouton-liste" type="button" aria-label="Afficher l'historique">▾</button>
@@ -150,10 +176,10 @@
 
         <!-- Petite carte : valeur en temps réel -->
         <div class="sous-carte">
-          <span class="sous-carte-titre">Flux cumulé sur 3 jours</span>
+          <span class="sous-carte-titre">Fluence cumulée sur 3 jours</span>
           <div class="valeur-flux">
             <span id="fluencec-badge" class="badge"><strong id="fluencec-valeur">—</strong>
-            <span id="fluencec-unite" class="unite">pfu</span></span>
+            <span id="fluencec-unite" class="unite">e⁻/(cm²·sr)</span></span>
           </div>
         </div>
 
@@ -189,6 +215,41 @@
     <ul class="events" id="events"></ul>
   </section>--->
 
+</div>
+<div data-partie="comprendre" hidden>
+  <section class="card cmp">
+    <h2>Trois risques, trois orbites</h2>
+    <p>La page affiche ce qui menace chaque satellite selon son orbite : en orbite basse (LEO, sous 2 000 km), la traînée de l’atmosphère ; en orbite moyenne et géostationnaire (MEO, GEO), les particules énergétiques. La position et l’orbite sont calculées avec les éléments orbitaux publiés par CelesTrak et le modèle SGP4 (bibliothèque satellite.js).</p>
+  </section>
+  <section class="card cmp">
+    <h2>Protons énergétiques : effets singuliers (SEE)</h2>
+    <p>Après une grosse éruption ou une CME rapide, des protons de plus de 10 MeV arrivent en quelques dizaines de minutes à quelques heures. Un seul proton qui traverse un composant peut y déposer assez de charge pour faire basculer un bit de mémoire, ou provoquer un court-circuit interne (latch-up). Les orbites géostationnaires, moyennes et polaires sont les plus exposées ; en orbite basse peu inclinée, le champ magnétique terrestre protège en grande partie.</p>
+    <table class="seuils"><tr><th>Niveau NOAA</th><th>Flux de protons &gt; 10 MeV</th></tr>
+      <tr><td>S1</td><td>≥ 10 pfu</td></tr><tr><td>S2</td><td>≥ 100 pfu</td></tr><tr><td>S3</td><td>≥ 1 000 pfu</td></tr>
+      <tr><td>S4</td><td>≥ 10 000 pfu</td></tr><tr><td>S5</td><td>≥ 100 000 pfu</td></tr></table>
+    <p class="sub">pfu : particule par cm², par seconde et par stéradian (unité de flux de la NOAA).</p>
+  </section>
+  <section class="card cmp">
+    <h2>Électrons énergétiques : charge interne</h2>
+    <p>Les électrons de plus de 2 MeV de la ceinture de radiation externe traversent le blindage et s’accumulent dans les isolants (câbles, circuits imprimés). Quand la charge s’accumule pendant plusieurs jours, une décharge électrostatique peut endommager l’électronique. C’est donc la quantité reçue dans le temps, la fluence, qui compte plus que le flux d’un instant. GEO et MEO sont concernées. La NOAA émet une alerte quand le flux d’électrons de plus de 2 MeV dépasse 1 000 pfu.</p>
+    <p class="sub">La fluence affichée est la somme des fluences journalières de la NOAA sur les trois derniers jours complets, en électrons par cm² et par stéradian. Repères de la page : modéré dès 10⁸, fort dès 10⁹.</p>
+  </section>
+  <section class="card cmp">
+    <h2>Traînée atmosphérique (orbite basse)</h2>
+    <p>Sous 2 000 km, le satellite traverse les restes de l’atmosphère, qui le freinent. Pendant un orage géomagnétique, l’énergie déposée aux hautes latitudes chauffe et dilate la haute atmosphère : à une altitude donnée la densité augmente, parfois du double ou plus, et le satellite descend plus vite que prévu. En février 2022, jusqu’à 40 des 49 satellites Starlink d’un même lancement ont été perdus pour cette raison. Sur des semaines, c’est le rayonnement ultraviolet du Soleil, suivi par l’indice F10.7, qui fait varier la densité.</p>
+    <p class="sub">La densité affichée sur chaque carte est calculée à la position actuelle du satellite par le modèle d’atmosphère NRLMSIS (Naval Research Laboratory), sur le serveur de calcul du projet. Si ce serveur est en veille, la première demande peut prendre jusqu’à une minute.</p>
+  </section>
+  <p class="renvoi">Pour tout le site : <a href="./#glossaire" target="_top">glossaire et sources</a></p>
+</div>
+<div data-partie="previsions" hidden>
+  <section class="card">
+    <h2>Événement à protons dans les 3 prochains jours</h2>
+    <p class="sub">Chance qu’un événement à protons ait lieu dans la journée (jour UTC), c’est-à-dire un flux de protons de plus de 10 MeV au-dessus de 10 pfu (niveau S1), selon les prévisionnistes de la NOAA.</p>
+    <div id="prev-protons" style="overflow-x:auto;margin-top:10px"><p class="message">Chargement…</p></div>
+  </section>
+  <p class="renvoi">Les éruptions et les CME qui déclenchent ces événements : <a href="./#soleil/previsions" target="_top">Soleil › Prévisions</a></p>
+</div>
+<div data-partie="historique" hidden>
   <section class="card" aria-label="Evolution des indices">
     <h2>Evolution des indices</h2>
     <ul class="events" id="events"></ul>
@@ -213,6 +274,7 @@
     </div>
   </section>
 
+</div>
   <!---<section class="card" aria-label="Activité solaire">
     <h2>Activité solaire</h2>
     <ul class="events" id="events"></ul>
@@ -227,5 +289,23 @@
 <script src="satellites_affichage.js"></script>
 <!--<script src="carte_densite.js"></script>-->
 
+<script>
+// Prévision NOAA d'événement à protons (fichier des probabilités, rangé du plus récent au plus ancien :
+// on prend la date la plus récente ; « date » est le jour d'émission, le jour 1 est le lendemain).
+(function(){
+  var box=document.getElementById("prev-protons");
+  fetch("https://services.swpc.noaa.gov/json/solar_probabilities.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var jour=function(x){return String(x.date||"").slice(0,10)};
+    var r=d.slice().sort(function(a,b){return jour(a)<jour(b)?-1:1}).pop();if(!r)throw 0;
+    var t0=Date.parse(jour(r)+"T00:00:00Z"),auj=Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z");
+    var cel=function(i){var v=parseFloat(r["10mev_protons_"+i+"_day"]);return isFinite(v)?"<td><b>"+v+" %</b><s><i style=\"width:"+Math.min(100,v)+"%\"></i></s></td>":"<td>—</td>"};
+    var tete=function(i){var t=t0+i*864e5,k=Math.round((t-auj)/864e5),iso=new Date(t).toISOString();
+      return "<th>"+(k===0?"Aujourd’hui":k===1?"Demain":k===2?"Après-demain":"Le")+"<small>"+iso.slice(8,10)+"/"+iso.slice(5,7)+"</small></th>"};
+    box.innerHTML="<table class=\"prob\"><tr><th></th>"+[1,2,3].map(tete).join("")+"</tr><tr><th>Protons &gt; 10 MeV au-dessus de 10 pfu<small>niveau S1 ou plus</small></th>"+[1,2,3].map(cel).join("")+"</tr></table>"
+      +"<p class=\"sub\">NOAA SWPC · prévision émise le "+jour(r).split("-").reverse().join("/")+"</p>";
+  }).catch(function(){box.innerHTML="<p class=\"message\">Prévision de la NOAA indisponible pour le moment.</p>"});
+})();
+</script>
+<script src="commun.js"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
-"""Test réel de la page Satellites du collègue (publiée seule dans /apercu/), depuis GitHub :
+"""Test réel de la page Satellites intégrée au site, depuis GitHub :
 chargement, erreurs, requêtes en échec, recherche d'un satellite LEO (ISS) et d'un GEO. Captures dans le journal
 et dans diagnostic/sat_*.png."""
 import asyncio, time
 from playwright.async_api import async_playwright
 
-URL = "https://rom1cmoi.github.io/veille-cig-france/apercu/satellites.html?v=1"
+URL = "https://rom1cmoi.github.io/veille-cig-france/satellites.html?v=2"
 
 
 async def main():
@@ -33,7 +33,14 @@ async def main():
                 await pg.click("#resultats li >> nth=0")
                 await pg.wait_for_timeout(15000)
         await pg.screenshot(path="diagnostic/sat_choix.png", full_page=True)
-        print("TEXTE", (await pg.inner_text("body"))[:2500].replace("\n", " | "))
+        print("TEXTE", (await pg.inner_text("body"))[:1800].replace("\n", " | "))
+        for partie in ("previsions", "historique"):
+            await pg.click(f'.parties [data-p="{partie}"]'); await pg.wait_for_timeout(3000)
+            await pg.screenshot(path=f"diagnostic/sat_{partie}.png", full_page=True)
+            print("PARTIE", partie, (await pg.inner_text(f'[data-partie="{partie}"]'))[:700].replace("\n", " | "))
+        cadre = await (await b.new_context(viewport={"width": 1366, "height": 900})).new_page()
+        await cadre.goto("https://rom1cmoi.github.io/veille-cig-france/?v=2#sat", wait_until="load"); await cadre.wait_for_timeout(8000)
+        print("CADRE", (await cadre.inner_text(".etat")).replace("\n", " | "))
         print("REQUETES", rep[:40])
         print("ERREURS", err[:15])
         await b.close()

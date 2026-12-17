@@ -20,7 +20,7 @@ h2{font-size:1.35rem;margin:48px 0 14px;letter-spacing:-.01em}
 .chaine b{display:block;font-size:.95rem}
 .chaine span{font-size:.85rem;color:var(--mut)}
 .chaine i{font-style:normal;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.p1{color:#B45309}.p2{color:var(--blue)}.p3{color:var(--teal)}
+.p1{color:#B45309}.p2{color:var(--blue)}.p3{color:var(--teal)}.p4{color:#6D28D9}
 dl{margin:0;display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 dt,dd{margin:0;padding:11px 16px;border-top:1px solid var(--line)}
 dt{font-weight:600}
@@ -40,7 +40,7 @@ dd small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
 <body>
 <div class="w">
 <h1>Glossaire<br><span>et sources</span></h1>
-<p class="lead">Les mots qui reviennent sur les trois pages, et d'où viennent les données. Une seule page pour tout le site : chaque partie garde son détail technique dans son onglet « Comprendre ».</p>
+<p class="lead">Les mots qui reviennent sur les quatre pages, et d'où viennent les données. Une seule page pour tout le site : chaque partie garde son détail technique dans son onglet « Comprendre ».</p>
 
 <h2>La chaîne, du Soleil au sol</h2>
 <div class="chaine">
@@ -48,6 +48,7 @@ dd small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
   <div><i class="p1">Point L1</i><b>Vent solaire mesuré</b><span>1,5 million de km en amont : 20 à 60 min d'avance.</span></div>
   <div><i class="p2">Ionosphère</i><b>Radio HF, GNSS</b><span>Absorption, scintillation, coupures côté jour.</span></div>
   <div><i class="p3">Sol</i><b>Champ magnétique agité</b><span>Courants induits dans les lignes et les gazoducs.</span></div>
+  <div><i class="p4">Orbite</i><b>Particules, traînée</b><span>Pannes d'électronique en orbite haute ; orbites basses qui descendent.</span></div>
 </div>
 
 <h2>Glossaire</h2>
@@ -66,6 +67,10 @@ dd small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
   <dt>Courant induit (CIG)</dt><dd>Courant géomagnétiquement induit : courant lent, presque continu, qui circule dans les très longues lignes électriques et entre par le neutre des transformateurs. Quelques ampères suffisent à les faire chauffer et consommer de la puissance réactive. Sans effet sur les appareils de la maison.</dd>
   <dt>Magnétomètre</dt><dd>Instrument qui mesure le champ magnétique au sol. Le site lit les observatoires du réseau INTERMAGNET, dont Chambon-la-Forêt (Loiret) pour la France.</dd>
   <dt>Vigilance</dt><dd>Niveau d'alerte de la page Réseau électrique, sur quatre couleurs. Vert : rien à signaler. Jaune : effets possibles sur le réseau, sans conséquence pour les usagers. Orange : les gestionnaires prennent des précautions. Rouge : coupures localisées possibles.</dd>
+  <dt>Orbites LEO, MEO, GEO</dt><dd>Orbite basse (sous 2 000 km : ISS, Starlink, observation de la Terre), moyenne (GPS, Galileo, vers 20 000 km) et géostationnaire (35 786 km : télécommunications, météo), où le satellite reste au-dessus du même point de l'équateur.</dd>
+  <dt>Effet singulier (SEE)</dt><dd>Perturbation d'un composant électronique par une seule particule très énergétique : bit de mémoire qui bascule, voire court-circuit interne. Le risque suit le flux de protons de plus de 10 MeV (échelle S).</dd>
+  <dt>Charge interne</dt><dd>Accumulation d'électrons de plus de 2 MeV dans les isolants d'un satellite, jusqu'à une décharge électrostatique. Ce qui compte est la fluence, c'est-à-dire la quantité d'électrons reçue sur plusieurs jours.<small>pfu : particule par cm², par seconde et par stéradian, l'unité de flux de la NOAA.</small></dd>
+  <dt>Traînée atmosphérique</dt><dd>Freinage d'un satellite en orbite basse par les restes de l'atmosphère. Un orage géomagnétique chauffe et dilate la haute atmosphère : la densité augmente et le satellite descend plus vite.</dd>
   <dt>Médiane, P90</dt><dd>Deux lectures d'une même prévision. La médiane est la valeur la plus probable ; le P90 est un cas pessimiste, dépassé seulement une fois sur dix.</dd>
 </dl>
 
@@ -104,6 +109,20 @@ dd small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
       <li>GFZ Potsdam <span>· Hp30 et ap30</span></li>
       <li>ENTSO-E (GridKit / PyPSA-Eur) <span>· carte du réseau, non officielle</span></li>
       <li>EURHOM 1.0 <span>· conductivité du sous-sol</span></li>
+    </ul>
+  </div>
+</div>
+<div class="trois" style="margin-top:16px">
+  <div class="pan">
+    <h3 class="p4">Satellites</h3>
+    <p>Risques calculés pour chaque satellite ajouté, à partir de son orbite et des mesures en temps réel.</p>
+    <ul>
+      <li>CelesTrak <span>· catalogue des satellites et éléments orbitaux</span></li>
+      <li>satellite.js (SGP4) <span>· calcul de la position</span></li>
+      <li>NOAA SWPC, GOES <span>· protons, électrons, fluence, échelle S, probabilités</span></li>
+      <li>NOAA SWPC <span>· vent solaire, Bz, Dst, F10.7</span></li>
+      <li>NRLMSIS (Naval Research Laboratory) <span>· densité de l'atmosphère, serveur de calcul du projet</span></li>
+      <li>GFZ Potsdam <span>· Hp30 (relevé par le collecteur du site)</span></li>
     </ul>
   </div>
 </div>
