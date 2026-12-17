@@ -582,12 +582,12 @@ function bilanSatellite(e) {
     else if (h < 5) L.push(ligne(1, "Traînée", "un peu accrue : champ magnétique agité" + hp + "."));
     else if (h < 7) L.push(ligne(2, "Traînée", "accrue : orage en cours" + hp + ". La densité augmente, le satellite descend plus vite et sa position prévue devient moins précise."));
     else L.push(ligne(3, "Traînée", "forte : orage fort" + hp + ". Forte hausse de la densité : surveiller l'orbite et les prévisions de position."));
+    // Protons en orbite basse : on n'en parle que s'ils ont un impact, c'est-à-dire pendant un événement (S1 ou
+    // plus) et pour une orbite inclinée à plus de 50° (orbites polaires, ISS), qui passe aux hautes latitudes où
+    // les protons d'éruption entrent. Une orbite peu inclinée reste protégée par le champ magnétique terrestre.
     const incl = e.orbite.inclinaison;
-    if (S === null) L.push(ligne(null, "Protons", "mesure indisponible pour le moment."));
-    else if (S === 0) L.push(ligne(0, "Protons", "calme (S0)."));
-    else L.push(ligne(nS, "Protons", `événement en cours (S${S}) : ` + (incl >= 50
-      ? `orbite inclinée de ${incl.toFixed(0)}°, exposée aux protons au-dessus des hautes latitudes.`
-      : `orbite peu inclinée (${incl.toFixed(0)}°), en grande partie protégée par le champ magnétique terrestre.`)));
+    if (S !== null && S >= 1 && incl >= 50)
+      L.push(ligne(nS, "Protons", `événement en cours (S${S}) : orbite inclinée de ${incl.toFixed(0)}°, exposée aux protons au-dessus des hautes latitudes (erreurs mémoire possibles).`));
   } else {
     if (S === null) L.push(ligne(null, "Protons", "mesure indisponible pour le moment."));
     else L.push(ligne(nS, "Protons", S === 0 ? "calme (S0) : pas de risque particulier d'effets singuliers."
