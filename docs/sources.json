@@ -4,11 +4,11 @@
   "issue": 14
  },
  "magnetometres": {
-  "derniere": "2026-12-21T12:25:26Z",
+  "derniere": "2026-12-21T12:30:39Z",
   "issue": null
  },
  "l1": {
-  "derniere": "2026-12-21T12:21:00Z",
+  "derniere": "2026-12-21T12:26:00Z",
   "issue": null
  },
  "kp": {
@@ -20,7 +20,7 @@
   "issue": null
  },
  "ap30": {
-  "derniere": "2026-12-21T11:30:00Z",
+  "derniere": "2026-12-21T12:00:00Z",
   "issue": null
  }
 }
