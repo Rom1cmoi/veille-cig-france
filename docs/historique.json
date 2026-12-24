@@ -13444,5 +13444,12 @@
 "prevu_med_brut": 4.1,
 "observe": null,
 "emise_min": 0
+},
+"2026-12-24T12:00:00Z": {
+"prevu_med": 2.2,
+"prevu_p90": 5.4,
+"prevu_med_brut": 4.2,
+"observe": null,
+"emise_min": 0
 }
 }
