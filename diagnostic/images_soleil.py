@@ -1,10 +1,34 @@
-"""Interface du serveur de calcul du collègue (densité NRLMSIS) : paramètres acceptés."""
-import json, urllib.request
-for u in ("https://outil-satellites-api.onrender.com/openapi.json", "https://outil-satellites-api.onrender.com/docs",
-          "https://outil-satellites-api.onrender.com/densite?lat=0&lon=0&alt=420&date=2026-12-17T12:00",
-          "https://outil-satellites-api.onrender.com/densite?lat=0&lon=0&alt=420&date=2026-12-17T12:00&ap=4&f107=70&f107a=70"):
+"""Captures du site en service et image SDO pour le rapport (aucune modification du site)."""
+import subprocess, sys, os, urllib.request
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=True)
+subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"], check=True)
+from playwright.sync_api import sync_playwright
+
+D = "diagnostic/rapport"
+os.makedirs(D, exist_ok=True)
+for nom, u in (("sdo_171", "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg"),
+               ("sdo_304", "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg")):
     try:
-        t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "veille-cig-france"}), timeout=90).read().decode()
-        print("API", u[40:], "->", t[:1500].replace("\n", " "))
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
+        open(f"{D}/{nom}.jpg", "wb").write(r.read()); print(nom, r.headers.get("Last-Modified"))
     except Exception as e:
-        print("API", u[40:], "-> échec", e)
+        print(nom, "échec", e)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for onglet in ("soleil", "telecom", "cig", "sat", "glossaire"):
+        c = b.new_context(viewport={"width": 1280, "height": 1000}, device_scale_factor=2)
+        c.add_init_script("try{localStorage.setItem('veille-aud','pro')}catch(e){}")
+        pg = c.new_page()
+        pg.goto(f"https://rom1cmoi.github.io/veille-cig-france/?r=1#{onglet}", wait_until="load")
+        pg.wait_for_timeout(25000)
+        if onglet == "sat":
+            try:
+                f = [x for x in pg.frames if "satellites" in x.url][0]
+                f.fill("#recherche", "ISS (ZARYA)"); pg.wait_for_timeout(12000)
+                f.click("#resultats li >> nth=0"); pg.wait_for_timeout(20000)
+            except Exception as e:
+                print("sat", str(e)[:200])
+        pg.screenshot(path=f"{D}/{onglet}.png")
+        print(onglet, pg.inner_text(".etat").replace("\n", " | "))
+        c.close()
+    b.close()
