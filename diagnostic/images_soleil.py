@@ -15,7 +15,7 @@ def main():
             print(nom, "échec", e)
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for onglet in ("soleil", "telecom", "cig", "sat", "glossaire"):
+        for onglet in ("sat",):
             c = b.new_context(viewport={"width": 1280, "height": 1000}, device_scale_factor=2)
             c.add_init_script("try{localStorage.setItem('veille-aud','pro')}catch(e){}")
             pg = c.new_page()
@@ -25,7 +25,7 @@ def main():
                 try:
                     f = [x for x in pg.frames if "satellites" in x.url][0]
                     f.fill("#recherche", "ISS (ZARYA)"); pg.wait_for_timeout(12000)
-                    f.click("#resultats li >> nth=0"); pg.wait_for_timeout(20000)
+                    f.click("#resultats li >> nth=0"); pg.wait_for_timeout(120000)
                 except Exception as e:
                     print("sat", str(e)[:200])
             pg.screenshot(path=f"{D}/{onglet}.png")
